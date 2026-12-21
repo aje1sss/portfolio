@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Angelica Lionny, portfolio</title>
+  <meta name="description" content="Angelica Lionny: marketing and engineering student at NUS. Campaigns, designs and videos.">
+  <link rel="icon" type="image/png" href="images/kimi.png">
+  <meta property="og:title" content="Angelica Lionny, portfolio">
+  <meta property="og:description" content="Marketing and engineering student at NUS. Campaigns, designs, videos and a little game.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#EAF5F6">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Gaegu:wght@700&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- All words and pictures live in content.js -->
+  <script src="content.js"></script>
+</head>
+<body data-view="room">
+
+  <!-- Opening screen: click the suitcase to unzip it -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <button class="intro-case" type="button" aria-label="Open the site">
+      <svg viewBox="0 0 400 360" class="intro-svg">
+        <ellipse cx="200" cy="332" rx="150" ry="14" fill="#26335F" opacity=".12"/>
+        <defs><clipPath id="introClip"><rect x="0" y="-200" width="400" height="392"/></clipPath></defs>
+        <g clip-path="url(#introClip)"><g class="intro-kimi"><g transform="translate(20 110) scale(.55)"><use href="#kimiArt"/><use href="#kimiEyes"/></g></g></g>
+        <g class="intro-body">
+          <rect x="60" y="180" width="280" height="140" rx="26" fill="var(--mango)" stroke="var(--ink)" stroke-width="6"/>
+          <circle cx="105" cy="326" r="12" fill="var(--ink)"/><circle cx="295" cy="326" r="12" fill="var(--ink)"/>
+        </g>
+        <g class="intro-lid">
+          <path d="M150 92 v-26 q0-14 14-14 h72 q14 0 14 14 v26" fill="none" stroke="var(--ink)" stroke-width="8" stroke-linecap="round"/>
+          <rect x="60" y="90" width="280" height="96" rx="26" fill="var(--mango)" stroke="var(--ink)" stroke-width="6"/>
+          <path d="M72 184 H328" stroke="var(--ink)" stroke-width="5" stroke-dasharray="10 7"/>
+          <rect x="300" y="174" width="16" height="26" rx="5" fill="var(--paper)" stroke="var(--ink)" stroke-width="4"/>
+          <rect x="120" y="112" width="74" height="44" rx="8" fill="var(--pink)" stroke="var(--ink)" stroke-width="4" transform="rotate(-8 157 134)"/>
+          <text x="157" y="143" text-anchor="middle" class="sticker-t" transform="rotate(-8 157 134)">HI!</text>
+          <rect x="212" y="110" width="74" height="44" rx="22" fill="var(--sage)" stroke="var(--ink)" stroke-width="4" transform="rotate(6 249 132)"/>
+          <text x="249" y="141" text-anchor="middle" class="sticker-t" transform="rotate(6 249 132)">SIN</text>
+        </g>
+      </svg>
+      <span class="intro-label"><span data-fill="room.intro"></span> <span class="intro-pct">0%</span></span>
+    </button>
+    <div class="intro-pick">
+      <p data-fill="start.prompt"></p>
+      <div>
+        <button type="button" class="intro-go" data-go="room" data-fill="start.room"></button>
+        <button type="button" class="intro-go" data-go="journey" data-fill="start.game"></button>
+        <a class="intro-go" data-href="resume" target="_blank" rel="noopener" data-fill="start.resume"></a>
+        <button type="button" class="intro-go" data-go="contact" data-fill="start.hello"></button>
+      </div>
+    </div>
+    <button class="intro-skip" type="button">Skip intro</button>
+  </div>
+
+  <!-- The furniture is the way in. This bar only has the way back and the resume. -->
+  <header class="nav">
+    <a class="nav-back" href="#top" data-cursor="back">Back to the room</a>
+    <a class="nav-cv" data-href="resume" download>Resume</a>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="hero-text">
+        <h1 class="hero-name" data-fill="name"></h1>
+        <p class="hero-intro" data-fill="intro"></p>
+        <p class="hero-meta" data-fill="introMeta"></p>
+      </div>
+
+      <!-- Kimi's room. Each object links to a section. -->
+      <svg class="scene" viewBox="0 0 1600 900" role="group" aria-label="Kimi's room: click things to explore">
+        <defs>
+          <clipPath id="tvclip"><rect x="196" y="186" width="268" height="150" rx="14"/></clipPath>
+        </defs>
+        <!-- floor -->
+        <g class="floor">
+          <rect x="-3000" y="660" width="7600" height="600" fill="var(--sage)"/>
+          <g stroke="#fff" stroke-width="4" opacity=".7" fill="none">
+            <path d="M-3000 740 H4600"/><path d="M-3000 850 H4600"/>
+            <path d="M800 660 L800 1260"/><path d="M600 660 L-100 1260"/><path d="M1000 660 L1700 1260"/>
+            <path d="M400 660 L-1000 1260"/><path d="M1200 660 L2600 1260"/><path d="M200 660 L-1900 1260"/><path d="M1400 660 L3500 1260"/>
+          </g>
+          <path d="M-3000 660 C-1000 655 0 666 400 659 S1200 664 1600 658 S3000 664 4600 660" fill="none" stroke="var(--ink)" stroke-width="6"/>
+        </g>
+
+        <!-- plant (just for fun) -->
+        <g class="plant drag" data-cursor="drag me" aria-hidden="true"><g transform="translate(-30 0)">
+          <path d="M70 700 h70 l-10 -70 h-50 z" fill="#F6A07A" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round"/>
+          <g class="leaves" fill="var(--kimi)" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round">
+            <path d="M105 630 C60 600 40 560 50 520 C80 540 100 580 105 630Z"/>
+            <path d="M105 630 C150 590 170 550 165 505 C130 530 110 575 105 630Z"/>
+            <path d="M105 630 C100 580 105 530 120 480 C135 530 125 585 105 630Z"/>
+          </g>
+        </g></g>
+
+        <!-- TV on the wall: tiny people walking by -->
+        <a class="obj" href="#videos" data-label="tv" data-cursor="watch">
+          <title>Videos</title>
+          <g class="obj-wiggle">
+            <path d="M285 150 L330 176 L375 150" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
+            <rect x="180" y="172" width="300" height="180" rx="24" fill="var(--cobalt)" stroke="var(--ink)" stroke-width="6"/>
+            <g clip-path="url(#tvclip)">
+              <rect x="196" y="186" width="268" height="150" fill="#CFE9FF"/>
+              <circle cx="420" cy="218" r="16" fill="var(--mango)"/>
+              <path d="M196 300 Q260 290 330 298 T464 296 V336 H196Z" fill="#9FD3A8"/>
+              <g class="walkers">
+                <g class="walker" style="--d:0s"><g class="w-body"><circle cx="0" cy="-34" r="7" fill="var(--ink)"/><path d="M0 -27 V-10 M0 -10 L-6 2 M0 -10 L6 2 M0 -22 L-7 -14 M0 -22 L7 -14" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/></g></g>
+                <g class="walker" style="--d:-3s"><g class="w-body"><circle cx="0" cy="-34" r="7" fill="var(--pink)" stroke="var(--ink)" stroke-width="2"/><path d="M0 -27 V-10 M0 -10 L-6 2 M0 -10 L6 2 M0 -22 L-7 -14 M0 -22 L7 -14" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/></g></g>
+                <g class="walker" style="--d:-5.5s"><g class="w-body"><path d="M-14 -2 Q-6 -30 6 -24 Q22 -20 20 -6 Q16 2 4 0Z" fill="var(--kimi)" stroke="var(--ink)" stroke-width="3"/><circle cx="12" cy="-16" r="2.5" fill="var(--ink)"/></g></g>
+                <g class="walker" style="--d:-8s"><g class="w-body"><circle cx="0" cy="-34" r="7" fill="var(--mango)" stroke="var(--ink)" stroke-width="2"/><path d="M0 -27 V-10 M0 -10 L-6 2 M0 -10 L6 2 M0 -22 L-7 -14 M0 -22 L7 -14" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/></g></g>
+              </g>
+            </g>
+            <circle cx="452" cy="342" r="0" />
+          </g>
+          <text x="330" y="390" text-anchor="middle" class="obj-label" data-fill="room.tv"></text>
+        </a>
+
+        <!-- Little game console on the floor, plugged into the TV: opens Kimi's climb -->
+        <a class="obj" href="#journey" data-label="journey" data-cursor="play">
+          <title>Play Kimi's climb</title>
+          <path class="console-cable" d="M208 578 C196 530 262 520 246 468 S252 386 258 352" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
+          <g class="obj-wiggle"><g transform="translate(205 704) scale(1.25) translate(-205 -704) rotate(-6 204 652)">
+            <ellipse cx="206" cy="706" rx="44" ry="7" fill="var(--ink)" opacity=".12"/>
+            <rect x="168" y="600" width="74" height="104" rx="14" fill="var(--kimi)" stroke="var(--ink)" stroke-width="5"/>
+            <rect x="177" y="609" width="56" height="44" rx="6" fill="var(--ink)"/>
+            <rect x="181" y="613" width="48" height="36" rx="4" fill="var(--paper)"/>
+            <rect x="185" y="637" width="18" height="5" rx="2.5" fill="var(--white)" stroke="var(--ink)" stroke-width="1.5"/>
+            <rect x="207" y="624" width="18" height="5" rx="2.5" fill="var(--mango)" stroke="var(--ink)" stroke-width="1.5"/>
+            <g transform="translate(186 619) scale(.03)"><use href="#kimiArt"/><use href="#kimiEyes"/></g>
+            <rect x="182" y="664" width="9" height="24" rx="2" fill="var(--ink)"/><rect x="175" y="671" width="23" height="9" rx="2" fill="var(--ink)"/>
+            <circle cx="228" cy="668" r="6.5" fill="var(--mango)" stroke="var(--ink)" stroke-width="2.5"/>
+            <circle cx="215" cy="680" r="6.5" fill="var(--pink)" stroke="var(--ink)" stroke-width="2.5"/>
+          </g></g>
+          <text x="205" y="745" text-anchor="middle" class="obj-label" data-fill="room.journey"></text>
+        </a>
+
+        <!-- Photo frame: about -->
+        <a class="obj" href="#about" data-label="frame" data-cursor="about">
+          <title>About me</title>
+          <g class="obj-wiggle">
+            <path d="M1260 150 L1215 196 M1260 150 L1305 196" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="1260" cy="148" r="7" fill="var(--ink)"/>
+            <rect x="1170" y="190" width="180" height="210" rx="10" fill="var(--pink)" stroke="var(--ink)" stroke-width="6"/>
+            <rect x="1190" y="210" width="140" height="170" rx="4" fill="#fff" stroke="var(--ink)" stroke-width="4"/>
+            <g class="frame-doodle">
+              <path d="M1222 380 Q1260 318 1298 380" fill="var(--cobalt)" stroke="var(--ink)" stroke-width="4"/>
+              <path d="M1226 290 Q1222 240 1260 236 Q1300 240 1294 292 Q1300 330 1290 340 L1230 340 Q1220 330 1226 290Z" fill="var(--ink)"/>
+              <circle cx="1260" cy="292" r="28" fill="#F8D9C4" stroke="var(--ink)" stroke-width="4"/>
+              <path d="M1234 280 Q1250 258 1288 276" fill="none" stroke="var(--ink)" stroke-width="10" stroke-linecap="round"/>
+              <circle cx="1250" cy="294" r="3.5" fill="var(--ink)"/><circle cx="1272" cy="294" r="3.5" fill="var(--ink)"/>
+              <path d="M1252 306 Q1261 313 1270 306" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
+            </g>
+            <image class="frame-photo" x="1190" y="210" width="140" height="170" preserveAspectRatio="xMidYMid slice" href=""/>
+          </g>
+          <text x="1150" y="300" text-anchor="end" class="obj-label" data-fill="room.frame"></text>
+        </a>
+
+        <!-- Easel: art -->
+        <a class="obj drag" href="#art" data-label="easel" data-cursor="see designs">
+          <g transform="translate(-70 0)">
+          <title>My designs</title>
+          <g class="obj-wiggle">
+            <path d="M560 420 L500 700 M560 420 L620 700 M560 420 L560 690" stroke="#A0683C" stroke-width="10" stroke-linecap="round"/>
+            <path d="M500 610 H620" stroke="#A0683C" stroke-width="8" stroke-linecap="round"/>
+            <rect x="470" y="440" width="180" height="150" rx="6" fill="#fff" stroke="var(--ink)" stroke-width="6"/>
+            <circle cx="530" cy="500" r="30" fill="var(--pink)"/>
+            <path d="M560 560 Q590 470 630 520" fill="none" stroke="var(--cobalt)" stroke-width="12" stroke-linecap="round"/>
+            <path d="M488 570 Q520 545 545 575" fill="none" stroke="var(--mango)" stroke-width="10" stroke-linecap="round"/>
+          </g>
+          <text x="560" y="745" text-anchor="middle" class="obj-label" data-fill="room.easel"></text>
+          </g>
+        </a>
+
+        <!-- Shelf with a vase (careful...) -->
+        <g class="shelf" aria-hidden="true">
+          <path d="M1390 352 H1570" stroke="#A0683C" stroke-width="12" stroke-linecap="round"/>
+          <path d="M1410 352 l18 26 M1550 352 l-18 26" stroke="#A0683C" stroke-width="7" stroke-linecap="round"/>
+        </g>
+        <g class="vase drag" data-cursor="careful..." data-fragile="1" data-shelf="352" aria-hidden="true">
+          <path d="M1462 346 C1440 330 1440 296 1462 284 L1462 266 H1500 L1500 284 C1522 296 1522 330 1500 346Z" fill="var(--cobalt)" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M1458 300 Q1481 312 1504 300" fill="none" stroke="#fff" stroke-width="4" opacity=".8"/>
+          <path d="M1481 266 C1478 240 1466 226 1452 220 M1481 266 C1486 236 1500 224 1516 222" fill="none" stroke="#5C9A6B" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="1450" cy="218" r="10" fill="#F4B6C2" stroke="var(--ink)" stroke-width="4"/><circle cx="1518" cy="220" r="10" fill="var(--mango)" stroke="var(--ink)" stroke-width="4"/>
+        </g>
+        <g class="shards" aria-hidden="true"></g>
+
+        <!-- Beach ball -->
+        <g class="ball drag" data-cursor="kick!" aria-hidden="true">
+          <g class="ball-spin"><g transform="translate(356 655) scale(1.45) translate(-330 -668)">
+            <circle cx="330" cy="668" r="34" fill="#fff" stroke="var(--ink)" stroke-width="5"/>
+            <path d="M330 634 C312 650 312 686 330 702 C300 696 296 640 330 634Z" fill="#E0475B"/>
+            <path d="M330 634 C348 650 348 686 330 702 C360 696 364 640 330 634Z" fill="var(--cobalt)"/>
+            <circle cx="330" cy="668" r="34" fill="none" stroke="var(--ink)" stroke-width="5"/>
+            <circle cx="330" cy="668" r="6" fill="var(--mango)" stroke="var(--ink)" stroke-width="3"/>
+          </g></g>
+        </g>
+
+        <!-- Kimi -->
+        <g class="kimi drag" data-cursor="pet / drag" tabindex="0" role="button" aria-label="Kimi the komodo. Click to say hi.">
+          <ellipse cx="800" cy="708" rx="130" ry="16" fill="var(--ink)" opacity=".12"/>
+          <g class="kimi-doodle"><g transform="translate(554 300) scale(.75)">
+<g id="kimiArt" stroke="#16181C" stroke-width="16" stroke-linejoin="round" stroke-linecap="round">
+    <!-- tail and arms (behind the body) -->
+    <path d="M436 410 C468 402 490 388 503 370 C514 408 494 448 432 470Z" fill="#8FB39A"/>
+    <path d="M214 282 C186 290 162 298 144 304 C160 322 192 320 214 312Z" fill="#8FB39A"/>
+    <path d="M440 298 C472 308 504 318 526 334 C502 348 466 344 442 338Z" fill="#8FB39A"/>
+    <!-- body and head -->
+    <path d="M300 92 C252 92 220 118 208 150 C178 152 142 164 133 186 C126 206 146 222 172 223 L214 226 C208 262 204 302 210 342 C214 402 224 452 238 500 C244 524 254 536 274 536 C298 536 306 518 308 500 L344 500 C348 520 360 536 384 536 C408 536 420 520 424 500 C444 432 450 362 440 300 C432 242 420 190 402 152 C384 112 346 92 300 92Z" fill="#8FB39A"/>
+    <!-- belly -->
+    <ellipse cx="326" cy="362" rx="74" ry="98" fill="#F6E7C1" stroke-width="14"/>
+    <!-- mouth and tooth -->
+    <path d="M166 206 C214 214 262 210 304 200 C328 194 350 184 372 172" fill="none" stroke-width="12"/>
+    <path d="M318 198 L322 226 C326 238 342 236 346 222 L350 190" fill="#F4B6C2" stroke-width="10"/>
+  </g>
+  <g class="kimi-eyes" id="kimiEyes" fill="#16181C">
+    <circle cx="238" cy="150" r="11"/><circle cx="290" cy="146" r="11"/>
+  </g>
+          </g></g>
+          <image class="kimi-img kimi-pic" x="600" y="330" width="400" height="385" preserveAspectRatio="xMidYMax meet" href=""/>
+          <g class="kimi-angry" aria-hidden="true">
+            <path transform="translate(200 40)" d="M676 316 l14 14 M704 316 l-14 14 M690 304 v10 M690 332 v10 M676 323 h-10 M714 323 h-10" stroke="#E0475B" stroke-width="7" stroke-linecap="round"/>
+          </g>
+          <g class="kimi-bubble" aria-live="polite">
+            <path class="bub-tail" d="M748 318 L772 362 L790 318" fill="#fff" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round"/>
+            <rect class="bub-box" x="620" y="232" width="280" height="90" rx="26" fill="#fff" stroke="var(--ink)" stroke-width="5"/>
+            <path d="M752 320 H786" stroke="#fff" stroke-width="7"/>
+            <text x="760" y="290" text-anchor="middle" class="bubble-t"></text>
+          </g>
+        </g>
+
+        <!-- Suitcase: campaigns -->
+        <a class="obj drag" href="#work" data-label="suitcase" data-cursor="open">
+          <title>Campaigns</title>
+          <g class="obj-wiggle">
+            <path d="M1060 500 v-40 q0-16 16-16 h108 q16 0 16 16 v40" fill="none" stroke="var(--ink)" stroke-width="10" stroke-linecap="round"/>
+            <rect x="1010" y="496" width="240" height="190" rx="26" fill="var(--mango)" stroke="var(--ink)" stroke-width="6"/>
+            <path d="M1070 500 V682 M1190 500 V682" stroke="var(--ink)" stroke-width="4" opacity=".35"/>
+            <g class="stickers"></g>
+            <circle cx="1050" cy="694" r="13" fill="var(--ink)"/><circle cx="1210" cy="694" r="13" fill="var(--ink)"/>
+            <g class="case-tag">
+              <path d="M1236 520 C1262 530 1270 548 1262 566" fill="none" stroke="var(--ink)" stroke-width="3"/>
+              <path d="M1250 566 h50 v66 h-50 l-10 -14 v-38z" fill="#fff" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>
+              <circle cx="1252" cy="580" r="4" fill="var(--ink)"/>
+            </g>
+          </g>
+          <text x="1130" y="745" text-anchor="middle" class="obj-label" data-fill="room.suitcase"></text>
+        </a>
+
+        <!-- Postbox: contact -->
+        <a class="obj drag" href="#contact" data-label="postbox" data-cursor="write">
+          <title>Contact</title>
+          <g class="obj-wiggle">
+            <path d="M1440 700 V600" stroke="#A0683C" stroke-width="14" stroke-linecap="round"/>
+            <path d="M1385 600 V540 q0-50 55-50 q55 0 55 50 V600Z" fill="var(--pink)" stroke="var(--ink)" stroke-width="6" stroke-linejoin="round"/>
+            <path d="M1405 560 h70" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/>
+            <g class="flag"><path d="M1495 560 V505 h30 v18 h-30" fill="var(--mango)" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round"/></g>
+            <g class="letter"><rect x="1412" y="520" width="56" height="36" rx="4" fill="#fff" stroke="var(--ink)" stroke-width="4"/><path d="M1412 524 L1440 544 L1468 524" fill="none" stroke="var(--ink)" stroke-width="4"/></g>
+          </g>
+          <text x="1440" y="745" text-anchor="middle" class="obj-label" data-fill="room.postbox"></text>
+        </a>
+      </svg>
+      <div class="bubbles" aria-hidden="true"></div>
+      <svg class="wave" viewBox="0 0 1600 120" preserveAspectRatio="none" aria-hidden="true"><path class="wave-path" d="M0 60 Q200 20 400 60 T800 60 T1200 60 T1600 60 V120 H0Z" fill="var(--cobalt)"/></svg>
+    </section>
+
+    <section class="work" id="work" aria-labelledby="work-h">
+      <h2 id="work-h" class="section-title view-title">Campaigns</h2>
+      <ol class="work-list"></ol>
+    </section>
+
+    <section class="art" id="art" aria-labelledby="art-h">
+      <h2 id="art-h" class="section-title view-title">Things I designed</h2>
+      <div class="art-strip" tabindex="0" aria-label="Designs, scroll sideways"></div>
+    </section>
+
+    <section class="videos" id="videos" aria-labelledby="vid-h">
+      <h2 id="vid-h" class="section-title view-title">Videos from my campaigns</h2>
+      <p class="videos-intro"></p>
+      <div class="phones"></div>
+    </section>
+
+    <section class="journey" id="journey" aria-labelledby="jr-h">
+      <div class="con-wrap">
+        <div class="console">
+          <div class="con-bezel">
+            <div class="jr-stage" tabindex="-1">
+              <canvas class="jr-canvas" aria-hidden="true"></canvas>
+              <span class="jr-count" aria-live="polite"></span>
+              <div class="jr-bar" aria-hidden="true"><i></i></div>
+              <div class="jr-talk" aria-live="polite" hidden>
+                <span class="jr-plate"></span>
+                <b class="jr-ttl"></b>
+                <span class="jr-org"></span>
+                <p class="jr-say"></p>
+                <span class="jr-stat"></span>
+              </div>
+              <div class="jr-menu">
+                <h2 id="jr-h" class="jr-mtitle view-title"></h2>
+                <p class="jr-mtext"></p>
+                <ul class="jr-opts"></ul>
+              </div>
+            </div>
+          </div>
+          <p class="con-brand" data-fill="journey.title"></p>
+          <div class="con-pad" aria-hidden="true">
+            <div class="dpad">
+              <button class="jr-key d-up" data-key="up" type="button" aria-label="Up" tabindex="-1"></button>
+              <button class="jr-key d-left" data-key="left" type="button" aria-label="Left" tabindex="-1"></button>
+              <button class="jr-key d-right" data-key="right" type="button" aria-label="Right" tabindex="-1"></button>
+              <button class="jr-key d-down" data-key="down" type="button" aria-label="Down" tabindex="-1"></button>
+              <span class="d-mid"></span>
+            </div>
+            <div class="con-ab">
+              <span><button class="jr-key con-b" data-key="b" type="button" tabindex="-1">B</button><small>menu</small></span>
+              <span><button class="jr-key con-a" data-key="a" type="button" tabindex="-1">A</button><small>jump</small></span>
+            </div>
+          </div>
+          <div class="con-pills" aria-hidden="true">
+            <span><button class="jr-key con-pill" data-key="select" type="button" tabindex="-1" aria-label="Sound on or off"></button><small>sound</small></span>
+            <span><button class="jr-key con-pill" data-key="start" type="button" tabindex="-1" aria-label="Menu"></button><small>menu</small></span>
+          </div>
+        </div>
+        <div class="con-side">
+          <p class="con-help"></p>
+        </div>
+      </div>
+      <div class="jr-read" hidden>
+        <div class="jr-read-in">
+          <div class="jr-read-top">
+            <h3 class="section-title" tabindex="-1">My journey so far</h3>
+            <button class="jr-link jr-toplay" type="button">Back to the game</button>
+          </div>
+          <p class="jr-read-hint">Scroll down to follow the story</p>
+          <div class="jr-path">
+            <img class="jr-walker" src="images/kimi.png" alt="">
+            <ol class="jr-list"></ol>
+          </div>
+          <div class="jr-btns">
+            <a class="btn" data-href="resume" target="_blank" rel="noopener">Download my resume</a>
+            <button class="btn jr-alt jr-toplay" type="button">Back to the game</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-h">
+      <div class="about-photo"></div>
+      <div class="about-body">
+        <h2 id="about-h" class="section-title view-title">Hi, I'm <span data-fill="nickname"></span></h2>
+        <div class="about-text"></div>
+        <h3>Lived in</h3>
+        <ul class="stamps"></ul>
+        <h3>Speaks</h3>
+        <ul class="chips langs"></ul>
+        <p class="looking" data-fill="about.lookingFor"></p>
+        <a class="btn" data-href="resume" download>Download my resume (PDF)</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="contact" id="contact">
+    <div class="contact-grid">
+      <div class="contact-main">
+        <h2 class="contact-lead view-title">Say hello</h2>
+        <p class="contact-when" data-fill="contact.when"></p>
+        <a class="contact-mail" data-href="mailto"></a>
+        <ul class="socials"></ul>
+      </div>
+      <!-- Kimi at her laptop: the screen types the lines in content.js (contact.typing) -->
+      <div class="desk" aria-hidden="true">
+        <div class="desk-bubble"></div>
+        <div class="laptop">
+          <div class="laptop-screen"><p class="laptop-text"><span class="typed"></span><i class="caret"></i></p></div>
+          <div class="laptop-base"></div>
+        </div>
+        <img class="desk-kimi" src="images/kimi.png" alt="">
+      </div>
+    </div>
+    <p class="small">© <span class="year"></span> <span data-fill="name"></span></p>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+  <dialog class="lightbox" aria-label="Design">
+    <button class="lb-close" aria-label="Close" data-cursor="close">×</button>
+    <button class="lb-prev" aria-label="Previous design" data-cursor="back">‹</button>
+    <figure class="lb-fig"><div class="lb-pic"></div><figcaption class="lb-cap"></figcaption></figure>
+    <button class="lb-next" aria-label="Next design" data-cursor="next">›</button>
+  </dialog>
+  <div class="cursor" aria-hidden="true"><span class="lens"><span class="lens-in"></span></span><span class="cursor-label"></span></div>
+  <div class="pt" aria-hidden="true"><svg class="pt-wave" viewBox="0 0 1600 120" preserveAspectRatio="none"><path d="M0 120 V60 Q200 10 400 60 T800 60 T1200 60 T1600 60 V120Z"/></svg><img class="pt-kimi" src="images/kimi.png" alt=""></div>
+
+  <!-- Little Kimi who keeps you company outside the room -->
+  <button class="mini-kimi" type="button" aria-label="Kimi. Click to hear what Kimi says.">
+    <span class="mini-bubble" aria-live="polite"></span>
+    <svg viewBox="110 70 440 490" aria-hidden="true"><use href="#kimiArt"/><use href="#kimiEyes"/></svg>
+  </button>
+  <div class="peek" aria-hidden="true"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="icons.js"></script>
+  <script src="script.js"></script>
+  <script src="motion.js"></script>
+  <script src="room.js"></script>
+  <script src="ui.js"></script>
+  <script src="journey.js"></script>
+  <script src="views.js"></script>
+  <script src="shared.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campaign</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Gaegu:wght@700&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- This page shows one campaign. Its words come from the "work" list in content.js -->
+  <script src="content.js"></script>
+</head>
+<body class="case-page">
+  <a class="skip" href="#story">Skip to the story</a>
+  <header class="nav">
+    <a class="nav-back" href="index.html#top" data-cursor="back">Back to the room</a>
+    <a class="nav-cv" data-href="resume" download>Resume</a>
+  </header>
+
+  <main>
+    <section class="case-hero">
+      <a class="case-back" href="index.html#work" data-cursor="back">All campaigns</a>
+      <h1 class="case-title"></h1>
+      <p class="case-client"></p>
+      <p class="case-result"></p>
+      <a class="case-scroll" href="#story" data-cursor="scroll">Scroll for the story <span aria-hidden="true">↓</span></a>
+      <svg class="wave case-wave" viewBox="0 0 1600 120" preserveAspectRatio="none" aria-hidden="true"><path class="wave-path" d="M0 60 Q200 20 400 60 T800 60 T1200 60 T1600 60 V120 H0Z" fill="var(--paper)"/></svg>
+    </section>
+
+    <!-- Scroll story: the picture on the right stays put and changes as you read each step -->
+    <section class="case-story" id="story">
+      <div class="story-steps">
+        <div class="case-block" data-step="0"><h2>The brief</h2><p class="c-brief"></p></div>
+        <div class="case-block" data-step="1"><h2>What I did</h2><p class="c-did"></p></div>
+        <div class="case-block" data-step="2"><h2>What happened</h2><p class="c-outcome"></p><p class="c-video"></p></div>
+      </div>
+      <div class="story-stage" aria-hidden="true">
+        <div class="story-frame"><div class="story-pics"></div></div>
+        <p class="story-cap"></p>
+        <p class="story-count"><span class="story-n">1</span> / 3</p>
+        <img class="story-kimi" src="images/kimi.png" alt="">
+      </div>
+    </section>
+
+    <section class="case-pics" aria-label="Pictures"></section>
+
+    <a class="case-next">
+      <span class="case-next-small">Next campaign</span>
+      <span class="case-next-title"></span>
+      <img class="case-next-kimi" src="images/kimi.png" alt="">
+    </a>
+  </main>
+
+  <footer class="contact" id="contact">
+    <p class="contact-lead">Say hello</p>
+    <a class="contact-mail" data-href="mailto"></a>
+    <p class="small">© <span class="year"></span> <span data-fill="name"></span></p>
+  </footer>
+
+  <div class="cursor" aria-hidden="true"><span class="lens"><span class="lens-in"></span></span><span class="cursor-label"></span></div>
+  <div class="pt" aria-hidden="true"><svg class="pt-wave" viewBox="0 0 1600 120" preserveAspectRatio="none"><path d="M0 120 V60 Q200 10 400 60 T800 60 T1200 60 T1600 60 V120Z"/></svg><img class="pt-kimi" src="images/kimi.png" alt=""></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="icons.js"></script>
+  <script src="case.js"></script>
+  <script src="shared.js"></script>
+</body>
+</html>
