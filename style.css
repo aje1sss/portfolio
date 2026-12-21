@@ -773,3 +773,25 @@ body[data-view="journey"] .mini-kimi, body[data-view="journey"] .peek { display:
 .desk-bubble { left: auto; right: 0; }
 body[data-view="contact"] .mini-kimi { display: none; }
 .contact .contact-lead { font-family: var(--display); font-size: var(--step-3); line-height: .95; }
+
+/* ===== Videos: real phones (body, notch, side button), with the words underneath ===== */
+.phones { justify-content: start; }
+.phone, .phone:nth-child(2) { background: none; padding: 0; border-radius: 0; color: var(--ink); transform: none; }
+.phone-screen, .phone-screen:has(img[src*="/ph-"]) {
+  position: relative; display: block; aspect-ratio: auto; overflow: visible;
+  background: var(--ink); padding: 9px; border-radius: 2.4rem;
+  box-shadow: inset 0 0 0 2px #3a4a5c, 6px 8px 0 rgba(22,35,58,.18);
+  transition: transform .3s cubic-bezier(.2,.8,.2,1);
+}
+
+.phone-screen img { display: block; width: 100%; height: auto; aspect-ratio: 469 / 1015; object-fit: cover; border-radius: 1.8rem; }
+.phone-screen::before { content: ""; position: absolute; z-index: 2; top: 17px; left: 50%; width: 30%; height: 15px; transform: translateX(-50%); background: var(--ink); border-radius: 999px; }
+.phone-screen::after { content: ""; position: absolute; right: -5px; top: 24%; width: 5px; height: 13%; background: var(--ink); border-radius: 0 4px 4px 0; box-shadow: -100% 0 0 transparent; }
+.phone-stat { top: 2.6rem; left: 1.1rem; }
+.phone-info { padding: 1rem .2rem 0; }
+.phone-info .phone-title { padding: 0; }
+.phone-info .phone-role { padding: .3rem 0 0; opacity: .8; }
+.phone-info .phone-actions { padding: .8rem 0 0; }
+.phone-actions a { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.phone-actions a + a { background: transparent; color: var(--ink); }
+.phone-actions a:hover { background: var(--mango); border-color: var(--ink); color: var(--ink); }

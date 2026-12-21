@@ -45,12 +45,12 @@
       ? `<a class="phone-screen" href="${esc(v.link)}" target="_blank" rel="noopener" data-cursor="watch" aria-label="Watch ${esc(v.title)} on ${esc(N[v.platform] || 'the web')}">${screen}</a>`
       : `<div class="phone-screen">${screen}</div>`;
     return `<article class="phone">${watch}
-      <div class="phone-title">${esc(v.title)}${v.from ? `<small>${esc(v.from)}</small>` : ''}</div>
+      <div class="phone-info"><div class="phone-title">${esc(v.title)}${v.from ? `<small>${esc(v.from)}</small>` : ''}</div>
       ${v.role ? `<p class="phone-role">${esc(v.role)}</p>` : ''}
       <div class="phone-actions">
         ${v.link ? `<a href="${esc(v.link)}" target="_blank" rel="noopener" data-cursor="watch">${I[v.platform] || ''}Watch</a>` : ''}
         ${camp ? `<a href="case.html?c=${encodeURIComponent(camp.id)}" data-cursor="read">The campaign</a>` : ''}
-      </div>
+      </div></div>
     </article>`;
   }).join('');
 

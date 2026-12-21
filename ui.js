@@ -86,7 +86,7 @@
   lb.addEventListener('close', () => document.documentElement.classList.remove('lb-open'));
 
   /* ---------- Phones tilt towards your mouse ---------- */
-  if (G && fine && !reduce) $$('.phone').forEach(p => {
+  if (G && fine && !reduce) $$('.phone-screen').forEach(p => {
     p.addEventListener('pointermove', e => {
       const r = p.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
       G.to(p, { rotateY: x * 22, rotateX: -y * 16, transformPerspective: 800, duration: .4 });
