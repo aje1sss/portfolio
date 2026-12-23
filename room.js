@@ -15,11 +15,13 @@
   const phoneSpots = [['.floor', 0, 140], ['[data-label="tv"]', -110, -110], ['[data-label="frame"]', -590, -110],
     ['.shelf', -720, 170], ['.vase', -720, 170], ['.shards', -720, 170], ['[data-label="easel"]', -310, 130],
     ['.kimi', -320, 170], ['[data-label="postbox"]', -665, 130], ['[data-label="suitcase"]', -590, 440],
-    ['.plant', 90, 430], ['.ball', -26, 430], ['[data-label="journey"]', -135, 425]];
+    ['.plant', 90, 430], ['.ball', -26, 430], ['[data-label="journey"]', -135, 425],
+    ['.clock', -565, 10], ['.lamp', -720, 170]];
   // On wide screens the furniture spreads out to use the empty space at the sides: [what, how far it moves out]
   // (-1 = all the way to the left edge, 1 = all the way to the right edge, 0 = stays put)
   const wideSpread = { '[data-label="tv"]': -.6, '.plant': -.75, '[data-label="journey"]': -.6, '.ball': -.4, '[data-label="easel"]': -.3,
-    '[data-label="frame"]': .4, '.shelf': .6, '.vase': .6, '.shards': .6, '[data-label="suitcase"]': .3, '[data-label="postbox"]': .7 };
+    '[data-label="frame"]': .4, '.shelf': .6, '.vase': .6, '.shards': .6, '[data-label="suitcase"]': .3, '[data-label="postbox"]': .7,
+    '.clock': .2, '.lamp': .6 };
   const spot = new Map();   // element -> how far it has been moved sideways
   let roomW = 1600, visL = 0, visR = 1600, lastP = null;
   const wraps = phoneSpots.map(([q, dx, dy]) => {
@@ -150,6 +152,7 @@
       gsap.fromTo(p, { y: FLOOR - 8 }, { keyframes: [{ y: FLOOR - gsap.utils.random(40, 90), duration: .25, ease: 'power2.out' }, { y: FLOOR - gsap.utils.random(2, 14), duration: .35, ease: 'bounce.out' }] });
     }
     shards.dataset.cursor = 'tidy up';
+    if (window.sfx) window.sfx('crash');
     angry(true);
     say(pick(K.angry));
     clearTimeout(smash.t); smash.t = setTimeout(tidy, 15000);

@@ -795,3 +795,111 @@ body[data-view="contact"] .mini-kimi { display: none; }
 .phone-actions a { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .phone-actions a + a { background: transparent; color: var(--ink); }
 .phone-actions a:hover { background: var(--mango); border-color: var(--ink); color: var(--ink); }
+
+/* ===================================================================
+   Added Dec 2026: sound button, clock, night lamp, swipeable designs,
+   story rail on campaign pages, and the 404 page.
+   =================================================================== */
+
+/* ---- Sound button in the top bar ---- */
+.nav-sound {
+  margin-left: auto; margin-right: .6rem; width: 2.5rem; height: 2.5rem; flex: none;
+  display: grid; place-items: center; border-radius: 50%; cursor: pointer;
+  border: 2px solid var(--ink); background: var(--white); color: var(--ink); padding: 0;
+}
+.nav-sound svg { width: 1.25rem; height: 1.25rem; }
+.nav-sound .wav { display: none; }
+.nav-sound.on { background: var(--mango); }
+.nav-sound.on .wav { display: inline; }
+.nav-sound.on .mute { display: none; }
+.nav-sound:hover { background: var(--mango); }
+.nav-sound + .nav-cv { margin-left: 0; }
+body[data-view="room"] .nav-sound { pointer-events: auto; }
+body[data-view="journey"] .nav-sound { display: none; }   /* the game has its own sound switch */
+
+/* ---- Clock on the wall ---- */
+.clock { cursor: pointer; outline: none; }
+.clock-body { transform-box: fill-box; transform-origin: 50% 0; transition: transform .35s cubic-bezier(.3,1.6,.5,1); }
+.clock:hover .clock-body, .clock:focus-visible .clock-body { transform: rotate(6deg); }
+.clock:focus-visible circle:first-child { stroke: var(--cobalt); }
+.clock-t { font: 700 15px var(--hand); fill: var(--ink); opacity: .6; }
+
+/* ---- Lamp on the shelf, and night mode ---- */
+.lamp { cursor: pointer; outline: none; }
+.lamp-glow { opacity: 0; pointer-events: none; mix-blend-mode: screen; transition: opacity .7s; }
+.lamp-body { transform-box: fill-box; transform-origin: 50% 100%; transition: transform .35s cubic-bezier(.3,1.6,.5,1); }
+.lamp:hover .lamp-body, .lamp:focus-visible .lamp-body { transform: rotate(-6deg) scale(1.06); }
+.lamp:focus-visible .lamp-shade { stroke: var(--cobalt); }
+.lamp-shade { transition: fill .4s; }
+body.night .lamp-glow { opacity: 1; }
+body.night .lamp-shade { fill: #FFE6A3; }
+
+.hero, .hero-text { transition: background-color .7s, color .7s; }
+body.night .hero {
+  background: radial-gradient(circle, rgba(255,236,190,.28) 2px, transparent 3px) 0 0 / 46px 46px, #22304D;
+  color: var(--white);
+}
+.scene :is(.floor, .plant, .obj-wiggle, .console-cable, .shelf, .vase, .shards, .ball, .clock-body, .kimi-img, .kimi-doodle) { transition: filter .7s; }
+.kimi > ellipse { transition: opacity .7s; }
+body.night .scene :is(.floor, .plant, .obj-wiggle, .console-cable, .shelf, .vase, .shards, .ball, .clock-body) { filter: brightness(.62) saturate(.8); }
+body.night .scene :is(.kimi-img, .kimi-doodle) { filter: brightness(.85); }
+body.night .scene [data-label="tv"] .obj-wiggle { filter: brightness(.95) drop-shadow(0 0 18px rgba(170, 215, 255, .55)); }   /* the TV glows */
+body.night .obj-label { fill: var(--white); }
+body.night .hero-meta { color: #9FD3E6; }
+body.night .obj:hover .obj-label { fill: var(--mango); }
+body.night .nav-cv { background: var(--white); color: var(--ink); }
+
+/* ---- Designs: swipe one at a time on phones ---- */
+.art-hint, .art-dots { display: none; }
+@media (max-width: 720px) {
+  .art-strip { scroll-snap-type: x mandatory; padding-inline: 11vw; gap: 6vw; scroll-padding-inline: 11vw; scrollbar-width: none; }
+  .art-strip::-webkit-scrollbar { display: none; }
+  .art-piece { width: 78vw; scroll-snap-align: center; scroll-snap-stop: always; }
+  .art-piece:nth-child(even) { transform: rotate(1.5deg); }
+  .art-dots { display: flex; justify-content: center; gap: .55rem; padding: .2rem var(--gutter) 0; }
+  .art-dots button { width: .7rem; height: .7rem; border-radius: 999px; border: 2px solid var(--ink); background: transparent; padding: 0; cursor: pointer; transition: width .3s, background .3s; }
+  .art-dots button.on { width: 1.8rem; background: var(--ink); }
+  .art-hint { display: block; margin: 0 var(--gutter) .2rem; text-align: right; font: 700 1.3rem var(--hand); transition: opacity .4s; }
+  .art-hint span { display: inline-block; animation: nudge 1.2s ease-in-out infinite; }
+  .art-hint.gone { opacity: 0; }
+}
+@keyframes nudge { 50% { transform: translateX(6px); } }
+
+/* ---- Campaign pages: story rail (big screens) and step tabs (phones) ---- */
+.story-steps { position: relative; padding-left: 3.4rem; }
+.story-rail { position: absolute; left: 1rem; top: 0; bottom: 0; width: 4px; background: color-mix(in srgb, var(--ink) 14%, transparent); border-radius: 4px; }
+.rail-fill { position: absolute; left: 0; top: 0; width: 100%; height: 0; background: var(--cobalt); border-radius: 4px; }
+.rail-dot { position: absolute; left: 50%; width: 1.1rem; height: 1.1rem; margin: -.55rem 0 0 -.55rem; border-radius: 50%; background: var(--paper); border: 3px solid var(--ink); transition: background .3s, transform .3s cubic-bezier(.3,1.6,.5,1); }
+.rail-dot.on { background: var(--mango); transform: scale(1.2); }
+.rail-kimi { position: absolute; left: 50%; width: 2.8rem; max-width: none; transform: translate(-50%, -110%) rotate(-6deg); pointer-events: none; }
+.story-tabs { display: none; }
+@media (max-width: 720px) {
+  .story-steps { padding-left: 0; }
+  .story-rail { display: none; }
+  .story-tabs {
+    display: flex; gap: .35rem; position: sticky; top: 4.4rem; z-index: 5; margin: 0 0 .5rem; padding: .35rem;
+    background: var(--white); border: 2px solid var(--ink); border-radius: 999px; box-shadow: 3px 3px 0 var(--ink);
+  }
+  .story-tabs button { flex: 1; border: 0; background: none; border-radius: 999px; padding: .45rem .2rem; font: 700 .98rem var(--hand); white-space: nowrap; color: var(--ink); cursor: pointer; }
+  .story-tabs button.on { background: var(--mango); }
+}
+
+/* ---- 404 page ---- */
+.lost-page { min-height: 100svh; display: grid; place-items: center;
+  background: radial-gradient(circle, rgba(255,255,255,.75) 5px, transparent 6px) 0 0 / 46px 46px, var(--paper); }
+.lost { text-align: center; padding: 2rem var(--gutter); max-width: 40rem; }
+.lost-art { position: relative; width: clamp(170px, 34vw, 240px); margin: 0 auto 1rem; }
+.lost-kimi { position: relative; animation: look 3.2s steps(1) infinite; }
+.lost-kimi img { width: 100%; }
+.lost-map { position: absolute; width: 62%; left: -26%; top: 44%; rotate: -12deg; filter: drop-shadow(3px 4px 0 rgba(22,35,58,.18)); }
+.lost-q { position: absolute; font: 400 2.6rem var(--display); color: var(--cobalt); animation: bob-q 1.6s ease-in-out infinite alternate; }
+.lost-q1 { right: -6%; top: -4%; }
+.lost-q2 { right: 12%; top: -18%; font-size: 1.8rem; animation-delay: -.8s; color: var(--mango); }
+@keyframes look { 0%, 45% { transform: scaleX(1); } 50%, 95% { transform: scaleX(-1); } }
+@keyframes bob-q { to { transform: translateY(-8px) rotate(8deg); } }
+.lost-code { margin: 0; font: 700 1.5rem var(--hand); opacity: .6; }
+.lost-title { font-family: var(--display); font-size: var(--step-2); line-height: 1.05; margin: .2rem 0 .8rem; }
+.lost-text { margin: 0 auto 1.6rem; max-width: 34ch; }
+.lost-btns { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
+.lost-alt { background: var(--white); }
+@media (prefers-reduced-motion: reduce) { .lost-kimi, .lost-q, .art-hint span { animation: none; } }

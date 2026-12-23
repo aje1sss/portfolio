@@ -58,6 +58,10 @@
   <!-- The furniture is the way in. This bar only has the way back and the resume. -->
   <header class="nav">
     <a class="nav-back" href="#top" data-cursor="back">Back to the room</a>
+    <!-- Sound effects: off until the visitor turns them on (shared.js) -->
+    <button class="nav-sound" type="button" aria-pressed="false" aria-label="Sound effects" data-cursor="sound on">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path class="wav" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="mute" d="M15.5 9.5l5 5M20.5 9.5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
     <a class="nav-cv" data-href="resume" download>Resume</a>
   </header>
 
@@ -73,6 +77,7 @@
       <svg class="scene" viewBox="0 0 1600 900" role="group" aria-label="Kimi's room: click things to explore">
         <defs>
           <clipPath id="tvclip"><rect x="196" y="186" width="268" height="150" rx="14"/></clipPath>
+          <radialGradient id="lampGlow"><stop offset="0" stop-color="#FFD98A" stop-opacity=".75"/><stop offset=".45" stop-color="#FFC96B" stop-opacity=".25"/><stop offset="1" stop-color="#FFC96B" stop-opacity="0"/></radialGradient>
         </defs>
         <!-- floor -->
         <g class="floor">
@@ -156,6 +161,18 @@
           </g>
           <text x="1150" y="300" text-anchor="end" class="obj-label" data-fill="room.frame"></text>
         </a>
+
+        <!-- Wall clock: shows the time in Singapore (extras.js). Point at it and Kimi tells you the time. -->
+        <g class="clock" data-label="clock" role="button" tabindex="0" aria-label="Clock: what time is it in Singapore?" data-cursor="what time?">
+          <g class="clock-body">
+            <circle cx="1040" cy="150" r="46" fill="var(--white)" stroke="var(--ink)" stroke-width="6"/>
+            <path d="M1040 112 v8 M1040 180 v8 M1002 150 h8 M1070 150 h8" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
+            <path class="clock-h" d="M1040 150 V124" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/>
+            <path class="clock-m" d="M1040 150 V114" stroke="var(--cobalt)" stroke-width="4.5" stroke-linecap="round"/>
+            <circle cx="1040" cy="150" r="6" fill="var(--mango)" stroke="var(--ink)" stroke-width="2.5"/>
+            <text x="1040" y="174" text-anchor="middle" class="clock-t">SG</text>
+          </g>
+        </g>
 
         <!-- Easel: art -->
         <a class="obj drag" href="#art" data-label="easel" data-cursor="see designs">
@@ -260,6 +277,18 @@
           </g>
           <text x="1440" y="745" text-anchor="middle" class="obj-label" data-fill="room.postbox"></text>
         </a>
+
+        <!-- Little lamp on the shelf: click it to switch the room to night (extras.js). Kept last so its glow sits on top. -->
+        <g class="lamp" data-label="lamp" role="button" tabindex="0" aria-pressed="false" aria-label="Lamp: switch the room to night" data-cursor="lights">
+          <circle class="lamp-glow" cx="1554" cy="292" r="330" fill="url(#lampGlow)"/>
+          <rect x="1522" y="238" width="66" height="112" fill="transparent"/>
+          <g class="lamp-body">
+            <path d="M1536 346 h36 l-5 -10 h-26z" fill="#A0683C" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M1554 336 V296" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
+            <path class="lamp-shade" d="M1530 298 L1578 298 L1566 254 L1542 254 Z" fill="var(--mango)" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M1570 298 v20" stroke="var(--ink)" stroke-width="2.5"/><circle class="lamp-pull" cx="1570" cy="322" r="4.5" fill="var(--pink)" stroke="var(--ink)" stroke-width="2"/>
+          </g>
+        </g>
       </svg>
       <div class="bubbles" aria-hidden="true"></div>
       <svg class="wave" viewBox="0 0 1600 120" preserveAspectRatio="none" aria-hidden="true"><path class="wave-path" d="M0 60 Q200 20 400 60 T800 60 T1200 60 T1600 60 V120 H0Z" fill="var(--cobalt)"/></svg>
@@ -273,6 +302,9 @@
     <section class="art" id="art" aria-labelledby="art-h">
       <h2 id="art-h" class="section-title view-title">Things I designed</h2>
       <div class="art-strip" tabindex="0" aria-label="Designs, scroll sideways"></div>
+      <!-- On phones: dots under the designs, and a little "swipe" hint (extras.js) -->
+      <p class="art-hint" aria-hidden="true">swipe <span>→</span></p>
+      <div class="art-dots" role="group" aria-label="Choose a design"></div>
     </section>
 
     <section class="videos" id="videos" aria-labelledby="vid-h">
@@ -404,6 +436,7 @@
   <script src="motion.js"></script>
   <script src="room.js"></script>
   <script src="ui.js"></script>
+  <script src="extras.js"></script>
   <script src="journey.js"></script>
   <script src="views.js"></script>
   <script src="shared.js"></script>

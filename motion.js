@@ -34,7 +34,7 @@
     }
   };
   $('.hero').addEventListener('click', e => {
-    if (e.target.closest('a, button, .drag')) return;
+    if (e.target.closest('a, button, .drag, [role="button"]')) return;
     const r = bubbleBox.getBoundingClientRect();
     blow(e.clientX - r.left, e.clientY - r.top, e.target.closest('.kimi') ? 4 : 7);
   });

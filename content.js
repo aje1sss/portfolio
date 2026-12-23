@@ -51,7 +51,22 @@ window.SITE = {
       about: "that's my person",
       contact: "go on, say hi",
       journey: "help me climb!"
-    }
+    },
+    // What Kimi says when you point at something in the room (Kimi also turns to look at it)
+    point: {
+      tv: "ooh, her videos!",
+      journey: "wanna play my game?",
+      frame: "that's angel!",
+      easel: "she designed those",
+      suitcase: "all her campaigns are in here",
+      postbox: "write to her!",
+      lamp: "click the lamp...",
+      night: "goodnight!",
+      day: "good morning!"
+    },
+    // The clock on the wall. {time} becomes the time in Singapore.
+    clock: "it's {time} in singapore",
+    clockLate: "{time} here... angel's asleep"   // used between midnight and 6am
   },
 
   /* The choices on the opening screen */

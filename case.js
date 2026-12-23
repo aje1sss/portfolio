@@ -54,6 +54,8 @@
   const setStep = n => {
     cur = n;
     $$('.case-block').forEach((b, k) => b.classList.toggle('on', k === n));
+    $$('.story-tabs button').forEach((b, k) => { b.classList.toggle('on', k === n); b.setAttribute('aria-current', k === n ? 'step' : 'false'); });
+    $$('.rail-dot').forEach((d, k) => d.classList.toggle('on', k <= n));
     if (!storyPics.length) return;
     const k2 = Math.min(n, storyPics.length - 1), p = storyPics[k2];
     storyPics.forEach((q, k) => q.classList.toggle('on', k === k2));
@@ -68,6 +70,32 @@
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setStep(+e.target.dataset.step); }),
       { rootMargin: '-45% 0px -45% 0px' });
     $$('.case-block').forEach(b => io.observe(b));
+  }
+
+  // Phone tabs: tap one to jump to that part of the story
+  $$('.story-tabs button').forEach(b => b.addEventListener('click', () => {
+    const block = $(`.case-block[data-step="${b.dataset.go}"]`);
+    const top = block.getBoundingClientRect().top + scrollY - (innerHeight * .25);
+    scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
+  }));
+
+  // Big screens: the line beside the story fills as you read, and Kimi walks down it
+  const steps3 = $('.story-steps'), rail = $('.story-rail');
+  if (steps3 && rail) {
+    const blocks = $$('.case-block'), dots = $$('.rail-dot'), fill = $('.rail-fill'), rk = $('.rail-kimi');
+    const placeDots = () => blocks.forEach((b, k) => { if (dots[k]) dots[k].style.top = (b.offsetTop + b.offsetHeight / 2) + 'px'; });
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const r = steps3.getBoundingClientRect(), first = blocks[0], last = blocks[blocks.length - 1];
+      const startY = first.offsetTop + first.offsetHeight / 2, endY = last.offsetTop + last.offsetHeight / 2;
+      const y = Math.min(endY, Math.max(startY, innerHeight / 2 - r.top));
+      fill.style.height = y + 'px'; rk.style.top = y + 'px';
+    };
+    placeDots(); update();
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    addEventListener('resize', () => { placeDots(); update(); });
+    addEventListener('load', () => { placeDots(); update(); });
   }
 
   const nx = $('.case-next');

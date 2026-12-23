@@ -15,6 +15,9 @@
   <a class="skip" href="#story">Skip to the story</a>
   <header class="nav">
     <a class="nav-back" href="index.html#top" data-cursor="back">Back to the room</a>
+    <button class="nav-sound" type="button" aria-pressed="false" aria-label="Sound effects" data-cursor="sound on">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path class="wav" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="mute" d="M15.5 9.5l5 5M20.5 9.5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
     <a class="nav-cv" data-href="resume" download>Resume</a>
   </header>
 
@@ -31,6 +34,12 @@
     <!-- Scroll story: the picture on the right stays put and changes as you read each step -->
     <section class="case-story" id="story">
       <div class="story-steps">
+        <!-- Phones: the three steps as tabs that stay at the top while you read -->
+        <nav class="story-tabs" aria-label="Story steps">
+          <button type="button" data-go="0">The brief</button><button type="button" data-go="1">What I did</button><button type="button" data-go="2">What happened</button>
+        </nav>
+        <!-- Big screens: a line that fills as you read, with Kimi walking down it -->
+        <div class="story-rail" aria-hidden="true"><i class="rail-fill"></i><b class="rail-dot"></b><b class="rail-dot"></b><b class="rail-dot"></b><img class="rail-kimi" src="images/kimi.png" alt=""></div>
         <div class="case-block" data-step="0"><h2>The brief</h2><p class="c-brief"></p></div>
         <div class="case-block" data-step="1"><h2>What I did</h2><p class="c-did"></p></div>
         <div class="case-block" data-step="2"><h2>What happened</h2><p class="c-outcome"></p><p class="c-video"></p></div>

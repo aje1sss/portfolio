@@ -21,6 +21,8 @@ Almost everything you see lives in **content.js**. Open it in Notepad (right-cli
 - **Opening choices** ("Explore the room", "Just the resume"...): under `start:`.
 - **Labels under the things in the room:** under `room:`.
 - **What Kimi says:** under `kimi:`.
+  - `point:` is what Kimi says when someone points at a thing in the room (Kimi also turns to look at it).
+  - `clock:` and `clockLate:` are the clock lines. `{time}` is swapped for the time in Singapore.
 
 Save the file, then refresh the page to see the change. If the page goes blank, a quote mark or comma is
 probably missing on the line you changed.
@@ -28,6 +30,20 @@ probably missing on the line you changed.
 **Your resume:** replace `resume.pdf` with a new file of the same name.
 
 **Colours and fonts:** at the very top of `style.css`.
+
+## The little extras in the room (added Dec 2026)
+
+- **Clock on the wall:** always shows Singapore time. Point at it (or tap it) and Kimi says the time.
+- **Lamp on the shelf:** click it to turn the room to night, click again for day.
+- **Speaker button** (top right, next to Resume): turns small click sounds on. Sounds are off until a
+  visitor presses it. The sounds are made by the browser, so there are no sound files.
+- **Designs on phones:** swipe one at a time, with dots underneath.
+- **Campaign pages:** a line beside the story fills as you read, with Kimi walking down it. On phones,
+  tabs at the top jump to The brief / What I did / What happened.
+- **404.html:** the page people see if they open a link that doesn't exist (Kimi with a map).
+
+These all live in `extras.js` (room), `shared.js` (sounds) and the bottom of `style.css`.
+To take one out, ask Claude, or delete its block (each starts with a `----------` line).
 
 **Magnifying glass cursor:** in `shared.js`, `ZOOM = 2` sets how much it zooms in.
 

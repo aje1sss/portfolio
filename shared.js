@@ -5,6 +5,55 @@
   const fine = matchMedia('(pointer: fine)').matches;
   const G = window.gsap;
 
+  /* ---------- Sound effects: off until the visitor presses the speaker button in the top bar ----------
+     The sounds are made by the browser itself (no sound files). The choice is remembered on that device. */
+  let ac = null, soundOn = false;
+  try { soundOn = localStorage.getItem('sound') === 'on'; } catch (e) {}
+  const tone = (f1, f2, dur, type = 'sine', vol = .12, delay = 0) => {
+    const t = ac.currentTime + delay, o = ac.createOscillator(), g = ac.createGain();
+    o.type = type; o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(g).connect(ac.destination); o.start(t); o.stop(t + dur + .02);
+  };
+  const noise = (dur, vol, freq) => {
+    const len = Math.floor(ac.sampleRate * dur), buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+    const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+    s.buffer = buf; f.type = 'bandpass'; f.frequency.value = freq; g.gain.value = vol;
+    s.connect(f).connect(g).connect(ac.destination); s.start();
+  };
+  const SOUNDS = {
+    pop:    () => tone(500, 900, .09, 'sine', .16),
+    squeak: () => { tone(900, 1500, .1, 'triangle', .1); tone(1200, 1700, .08, 'triangle', .08, .1); },
+    boing:  () => tone(320, 110, .4, 'sine', .2),
+    click:  () => tone(1400, 700, .05, 'square', .05),
+    tick:   () => { tone(1800, 1700, .03, 'square', .04); tone(1500, 1400, .03, 'square', .04, .12); },
+    crash:  () => { noise(.4, .5, 2600); tone(800, 180, .3, 'triangle', .1); },
+    whoosh: () => noise(.45, .35, 700)
+  };
+  window.sfx = name => {
+    if (!soundOn || !SOUNDS[name]) return;
+    try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); SOUNDS[name](); } catch (e) {}
+  };
+  const sbtn = $('.nav-sound');
+  const showSound = () => {
+    if (!sbtn) return;
+    sbtn.classList.toggle('on', soundOn); sbtn.setAttribute('aria-pressed', soundOn);
+    sbtn.dataset.cursor = soundOn ? 'sound off' : 'sound on';
+  };
+  if (sbtn) {
+    showSound();
+    sbtn.addEventListener('click', () => {
+      soundOn = !soundOn; try { localStorage.setItem('sound', soundOn ? 'on' : 'off'); } catch (e) {}
+      showSound(); window.sfx('pop');
+    });
+  }
+  document.addEventListener('click', e => {
+    const t = e.target.closest && e.target.closest('.ball, .kimi, .lamp, .clock, .art-piece, a, button, [role="button"]');
+    if (!t || t === sbtn || t.closest('.con-wrap')) return;     // the game has its own sounds
+    window.sfx(t.matches('.ball') ? 'boing' : t.matches('.kimi') ? 'squeak' : t.matches('.lamp') ? 'click' : t.matches('.clock') ? 'tick' : 'pop');
+  }, true);
+
   /* ---------- Bubble cursor (mouse only) ---------- */
   const cur = $('.cursor');
   if (cur && fine) {
@@ -88,6 +137,7 @@
     if (url.origin !== location.origin || (url.pathname === location.pathname && url.search === location.search)) return;
     e.preventDefault();
     sessionStorage.setItem('pt', 1); sessionStorage.setItem('seenIntro', 1);
+    window.sfx('whoosh');
     G.set(pt, { yPercent: 120, visibility: 'visible' });
     G.fromTo($('.pt-kimi', pt), { x: '-40vw', rotation: -10 }, { x: '0vw', rotation: 0, duration: .7, ease: 'power2.out' });
     G.to(pt, { yPercent: 0, duration: .65, ease: 'power3.inOut', onComplete: () => { location.href = url.href; } });

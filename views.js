@@ -44,6 +44,7 @@
     };
     const hide = () => { if (me === run) { G.killTweensOf(pt); G.set(pt, { visibility: 'hidden' }); } };
     G.set($('.pt-kimi'), { x: 0, rotation: 0 });
+    if (window.sfx) window.sfx('whoosh');
     G.fromTo(pt, { yPercent: 120, visibility: 'visible' }, { yPercent: 0, duration: .45, ease: 'power3.inOut', onComplete: swap });
     timers = [setTimeout(swap, 800), setTimeout(hide, 1700)];   // safety net if animation is paused
   }
