@@ -90,7 +90,11 @@ window.SITE = {
     // The letter that opens when you click the postbox in the room
     letterHi: "Dear you,",
     letterText: "Thanks for visiting my room! I'd love to hear from you.",
-    letterSign: "Angel (and Kimi)"
+    letterSign: "Angel (and Kimi)",
+    letterGo: "Write back ✉",          // button on the letter: opens the contact page
+    letterStay: "Back to the room",     // button on the letter: closes it
+    // First visit: a little tip under your name until someone taps something in the room
+    roomHint: "tap anything in the room to explore ✨"
   },
 
   /* Seasons: decorations and a hat for Kimi on these dates (month-day). Change the dates each year if needed.
@@ -386,3 +390,11 @@ window.SITE = {
     lookingFor: "Summer 2027 internships in fashion, luxury, beauty, entertainment and brand marketing."
   }
 };
+
+/* On phones and tablets, the hints say "tap" instead of "click" (you can keep writing "click" above) */
+(function () {
+  if (!matchMedia('(pointer: coarse)').matches || !window.SITE) return;
+  const swap = v => typeof v === 'string' ? v.replace(/\bclick(s|ed|ing)?\b/g, 'tap$1').replace(/\bClick(s|ed|ing)?\b/g, 'Tap$1')
+    : Array.isArray(v) ? v.map(swap) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, swap(x)])) : v;
+  ['kimi', 'fun', 'stickerBook', 'stars'].forEach(k => { if (window.SITE[k]) window.SITE[k] = swap(window.SITE[k]); });
+})();

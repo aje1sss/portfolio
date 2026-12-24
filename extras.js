@@ -533,18 +533,41 @@
     fx.innerHTML = `<div class="lt-env"><div class="lt-back"></div><div class="lt-paper"><p class="lt-hi">${F.letterHi || 'Dear you,'}</p><p>${F.letterText || ''}</p><p class="lt-sign">${F.letterSign || ''}</p></div><div class="lt-front"></div><div class="lt-flap"></div><div class="lt-heart">♥</div></div>`;
     document.body.appendChild(fx);
     const env = $('.lt-env', fx), sx0 = pr.left + pr.width / 2 - innerWidth / 2, sy0 = pr.top + pr.height * .3 - innerHeight / 2;
-    G.timeline({ onComplete: () => {
-        location.hash = '#contact';
-        G.to(fx, { opacity: 0, duration: .4, delay: .5, onComplete: () => fx.parentNode && fx.parentNode.removeChild(fx) });
-      } })
+    // the letter waits for you: "Write back" opens the contact page, "Back to the room" (or tapping outside) closes it
+    const btns = document.createElement('div'); btns.className = 'lt-btns';
+    btns.innerHTML = `<button type="button" class="lt-go">${F.letterGo || 'Write back ✉'}</button><button type="button" class="lt-stay">${F.letterStay || 'Back to the room'}</button>`;
+    fx.appendChild(btns);
+    let done = false;
+    const finish = go => {
+      if (done) return; done = true;
+      if (go) location.hash = '#contact';
+      G.to(fx, { opacity: 0, duration: .3, delay: go ? .4 : 0, onComplete: () => fx.parentNode && fx.parentNode.removeChild(fx) });
+    };
+    $('.lt-go', btns).addEventListener('click', () => finish(true));
+    $('.lt-stay', btns).addEventListener('click', () => finish(false));
+    env.addEventListener('click', () => finish(true));
+    fx.addEventListener('click', e => { if (e.target === fx) finish(false); });
+    const esc = e => { if (e.key === 'Escape') { finish(false); removeEventListener('keydown', esc); } };
+    addEventListener('keydown', esc);
+    G.timeline({ onComplete: () => { fx.classList.add('ready'); $('.lt-go', btns).focus({ preventScroll: true }); } })
       .fromTo(fx, { backgroundColor: 'rgba(27,43,58,0)' }, { backgroundColor: 'rgba(27,43,58,.45)', duration: .3 })
       .fromTo(env, { x: sx0, y: sy0, scale: .2, rotation: -20 }, { x: 0, y: 0, scale: 1, rotation: 0, duration: .6, ease: 'back.out(1.4)' }, 0)
       .to($('.lt-heart', fx), { scale: 0, duration: .2 })
       .to($('.lt-flap', fx), { rotationX: 180, duration: .35, ease: 'power2.in', transformOrigin: '50% 0%' })
       .set($('.lt-flap', fx), { zIndex: 0 })
       .to($('.lt-paper', fx), { y: '-62%', duration: .5, ease: 'power2.out' })
-      .to({}, { duration: 1.4 });
+      .fromTo(btns, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .35, ease: 'back.out(2)' });
   }, true);
+
+  /* ---------- 16. First visit: a tip under the name until something in the room is tapped ---------- */
+  (function () {
+    let seen = false; try { seen = localStorage.getItem('roomTapped') === '1'; } catch (e) {}
+    const ht = $('.hero-text'); if (seen || !ht || !scene) return;
+    const tip = document.createElement('p'); tip.className = 'room-hint'; tip.textContent = (F.roomHint || 'tap anything in the room to explore ✨').replace(/\btap\b/, matchMedia('(pointer: fine)').matches ? 'click' : 'tap');
+    ht.appendChild(tip);
+    const gone = () => { try { localStorage.setItem('roomTapped', '1'); } catch (e) {} tip.classList.add('gone'); setTimeout(() => tip.remove(), 500); scene.removeEventListener('click', gone, true); };
+    scene.addEventListener('click', gone, true);
+  })();
 
   /* ---------- 15. Visiting the game gives a sticker ---------- */
   const gameCheck = () => { if (document.body.dataset.view === 'journey') sticker('game'); };
