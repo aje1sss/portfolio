@@ -145,13 +145,13 @@
   try { got = JSON.parse(localStorage.getItem('stickers') || '[]'); } catch (e) {}
   const bookBtn = $('.book-btn'), book = $('.sticker-book');
   const renderBook = () => {
-    const starsN = window.starInfo ? window.starInfo().n : 0;
+    const starsN = window.starInfo ? window.starInfo().n : 0, have = STK.filter(r => got.includes(r[0])).length;
     if (bookBtn) {   // the button only appears once you've earned something, so first-time visitors see a clean page
-      bookBtn.querySelector('b').textContent = got.length; bookBtn.querySelector('i').textContent = STK.length;
-      bookBtn.classList.toggle('done', got.length >= STK.length); bookBtn.classList.toggle('show', got.length > 0 || starsN > 0);
+      bookBtn.querySelector('b').textContent = have; bookBtn.querySelector('i').textContent = STK.length;
+      bookBtn.classList.toggle('done', have >= STK.length); bookBtn.classList.toggle('show', have > 0 || starsN > 0);
     }
     if (!book) return;
-    $('.book-n', book).textContent = got.length; $('.book-total', book).textContent = STK.length;
+    $('.book-n', book).textContent = have; $('.book-total', book).textContent = STK.length;
     $('.book-grid', book).innerHTML = STK.map(([id, icon, name, hint], i) => got.includes(id)
       ? `<li><button type="button" class="stk on" data-i="${i}" style="--r:${(i % 2 ? 1 : -1) * (3 + i % 5)}deg"><span class="stk-ic">${icon}</span><b>${name}</b></button></li>`
       : `<li><button type="button" class="stk" data-i="${i}"><span class="stk-ic">?</span><b>${name}</b><small>${hint}${id === 'stars' ? ` (${starsN}/5)` : ''}</small></button></li>`).join('');
@@ -176,7 +176,7 @@
       } else setTimeout(done, 2600);
       if (bookBtn && G && !reduce) G.fromTo(bookBtn, { scale: 1.5, rotation: 10 }, { scale: 1, rotation: 0, duration: .7, ease: 'elastic.out(1, .4)', delay: .3 });
     }));
-    if (got.length === STK.length) setTimeout(() => { window.confetti(140); window.sfx('win'); }, 900);
+    if (STK.every(r => got.includes(r[0]))) setTimeout(() => { window.confetti(140); window.sfx('win'); }, 900);
   };
   const openBook = () => {
     if (!book) return; renderBook(); book.hidden = false;
@@ -194,7 +194,7 @@
       const b = e.target.closest('.stk'); if (!b) return;
       const [id, icon, name, hint] = STK[+b.dataset.i], have = got.includes(id);
       const si = id === 'stars' && !have && window.starInfo ? window.starInfo() : null;
-      $('.book-cap', book).textContent = have ? `${icon} ${name}: you got it by "${hint}"` : si ? `${si.n} of 5 stars found. Hint: ${si.hint}` : `${name}: ${hint}`;
+      $('.book-cap', book).textContent = have ? `${icon} ${name}: you got it by "${hint}"` : si ? `${si.n} of 5 stars found. Hint: ${si.hint.replace(/^hint:\s*/i, '')}` : `${name}: ${hint}`;
       window.sfx(have ? 'pop' : 'squeak');
       if (G && !reduce) G.fromTo(b, { rotation: -8, scale: 1.08 }, { rotation: 0, scale: 1, duration: .5, ease: 'elastic.out(1, .4)', clearProps: 'transform' });
     });
