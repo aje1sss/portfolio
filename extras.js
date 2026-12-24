@@ -54,9 +54,19 @@
   const sticker = id => window.sticker && window.sticker(id);
   const face = dir => {
     if (dir === facing) return; facing = dir;
-    if (G && !reduce) G.to(flipL(), { scaleX: dir, duration: .25, ease: 'power2.out' });
+    if (G && !reduce) G.to(flipL(), { scaleX: dir, duration: .25, ease: 'power2.out', overwrite: 'auto' });
     else if (G) G.set(flipL(), { scaleX: dir });
   };
+  // safety net: if a turn or squash ever gets stuck halfway (Kimi looks gone, or squished), put her back to normal
+  if (G && kimi) setInterval(() => {
+    const L = [flipL(), spinL(), bodyL()].filter(Boolean);
+    if (L.some(g => G.isTweening(g)) || kimi.classList.contains('dancing')) return;
+    const f = flipL();
+    if (f && Math.abs(Math.abs(G.getProperty(f, 'scaleX')) - 1) > .01) G.set(f, { scaleX: facing });
+    const sp = spinL(); if (sp && G.getProperty(sp, 'rotation') % 360 !== 0) G.set(sp, { rotation: 0 });
+    const bd = bodyL(); if (bd && !kimi.classList.contains('asleep') && (Math.abs(G.getProperty(bd, 'scaleY') - 1) > .2 || Math.abs(G.getProperty(bd, 'scaleX') - 1) > .2)) G.set(bd, { scaleX: 1, scaleY: 1 });
+    [kimi, ...L, art()].forEach(el => { if (el && el.style.opacity === '0') el.style.opacity = ''; });
+  }, 1500);
   window.kimiFace = dir => { face(dir); clearTimeout(backTimer); backTimer = setTimeout(() => face(1), 5000); };
   const hop = () => { if (G && !reduce) G.fromTo(bodyL(), { y: 0 }, { y: -18, duration: .15, yoyo: true, repeat: 1, ease: 'power2.out', overwrite: 'auto' }); };
   const lookAt = (el, line) => {
