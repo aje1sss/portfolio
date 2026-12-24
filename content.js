@@ -233,8 +233,8 @@ window.SITE = {
       client: "International Trading Case Competition, NTU x Trafigura",
       year: "2026",
       result: "Top 16 teams",
-      brief: "We played LNG traders at a Singapore trading company, holding a contract for one US gas cargo a month for six months. The boss wanted a plan by 3 PM the next day.",
-      did: "In a team of four we built an optimisation model for every cargo: take it or defer it, ship it to Singapore, China or Japan, and sell to a power plant, a ship-fuel supplier or another trader, or keep it in storage. It weighed price forecasts, freight and canal routes, buyers' credit risk and what could go wrong, like a cold snap or a ship stuck at the Panama Canal, and ended in a month-by-month profit plan.",   // the case pack is in Downloads > Telegram Desktop
+      brief: "Overnight, we became the new bosses of a fuel importer on an island that runs on diesel and jet fuel. The chairman gave us a capital budget and one big choice to defend the next morning: build a private jetty or more storage tanks. Doing nothing wasn't allowed.",
+      did: "In a team of four we pulled the business apart: ships stuck queueing behind container vessels, tanks too full to unload, fines for holding too little stock, and the risk of relying on a single supplier. We built the numbers (payback, NPV and what-ifs), picked an option and defended it in 15 minutes to a mock investment committee, with smaller quick wins on top.",   // the case pack is in Downloads > Telegram Desktop
       outcome: "We made the top 16 and presented on day two at the National Gallery Singapore, 5 September 2026.",
       images: [
         { src: "images/tf-team.jpg", caption: "My team of four at the competition" },

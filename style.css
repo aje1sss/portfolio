@@ -1276,3 +1276,6 @@ body[data-view] .hstar-art { top: calc(clamp(6.5rem, 11vw, 8.5rem) + .3rem); rig
 /* the room never scrolls, so touches on it go to dragging (no page bounce on iPhone) */
 body[data-view="room"] .scene .drag, body[data-view="room"] .scene .drag * { touch-action: none; -webkit-user-drag: none; }
 html:has(body[data-view="room"]) { overscroll-behavior: none; }
+/* iPhone Safari stops drawing Kimi's picture when it has a CSS filter, so she never gets one (night or nap) */
+.scene .kimi-img, body.night .scene .kimi-img, .kimi.asleep .kimi-img { filter: none !important; transition: none; }
+body.night .scene .kimi-doodle { filter: none; }
