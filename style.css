@@ -67,7 +67,7 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
   height: auto; max-height: 68svh; overflow: visible; -webkit-tap-highlight-color: transparent;
 }
 .obj { cursor: pointer; }
-.obj-wiggle, .kimi-doodle, .kimi-head { transform-box: fill-box; transform-origin: 50% 100%; transition: transform .35s cubic-bezier(.3,1.6,.5,1); }
+.obj-wiggle, .kimi-head { transform-box: fill-box; transform-origin: 50% 100%; transition: transform .35s cubic-bezier(.3,1.6,.5,1); }
 .obj:hover .obj-wiggle, .obj:focus-visible .obj-wiggle { transform: rotate(-3deg) scale(1.04); }
 .obj:focus { outline: none; }
 .obj:focus-visible .obj-label { text-decoration: underline; }
@@ -83,15 +83,12 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
 
 /* Kimi */
 .kimi { cursor: pointer; outline: none; }
-.kimi:hover .kimi-doodle { transform: translateY(-6px) rotate(-1deg); }
-.kimi:focus-visible .kimi-doodle { transform: translateY(-6px); }
 .kimi:focus-visible ellipse:first-child { fill: var(--cobalt); opacity: .5; }
-.kimi-eyes { transform-box: fill-box; transform-origin: 50% 50%; animation: blink 4.5s infinite; }
-@keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
 .kimi-bubble { opacity: 0; transform: translateY(10px); transform-box: fill-box; transform-origin: 80% 100%; transition: opacity .2s, transform .3s cubic-bezier(.3,1.6,.5,1); pointer-events: none; }
 .kimi-bubble.show { opacity: 1; transform: none; }
 .bubble-t { font: 700 36px var(--hand); fill: var(--ink); }
-.kimi.has-img .kimi-doodle { display: none; }
+/* Kimi appears only once her drawing has fully loaded (script.js adds "kimi-ready") */
+html:not(.kimi-ready) :is(.kimi, .mini-kimi, .kimi-pic) { visibility: hidden; }
 .frame-photo[href=""], .kimi-img[href=""] { display: none; }
 .flag { transform-box: fill-box; transform-origin: 0 100%; transition: transform .3s; }
 .obj:hover .flag { transform: rotate(-25deg); }
@@ -839,10 +836,10 @@ body.night .hero {
   background: radial-gradient(circle, rgba(255,236,190,.28) 2px, transparent 3px) 0 0 / 46px 46px, #22304D;
   color: var(--white);
 }
-.scene :is(.floor, .plant, .obj-wiggle, .console-cable, .shelf, .vase, .shards, .ball, .clock-body, .kimi-img, .kimi-doodle) { transition: filter .7s; }
+.scene :is(.floor, .plant, .obj-wiggle, .console-cable, .shelf, .vase, .shards, .ball, .clock-body, .kimi-img) { transition: filter .7s; }
 .kimi > ellipse { transition: opacity .7s; }
 body.night .scene :is(.floor, .plant, .obj-wiggle, .console-cable, .shelf, .vase, .shards, .ball, .clock-body) { filter: brightness(.62) saturate(.8); }
-body.night .scene :is(.kimi-img, .kimi-doodle) { filter: brightness(.85); }
+body.night .scene :is(.kimi-img) { filter: brightness(.85); }
 body.night .scene [data-label="tv"] .obj-wiggle { filter: brightness(.95) drop-shadow(0 0 18px rgba(170, 215, 255, .55)); }   /* the TV glows */
 body.night .obj-label { fill: var(--white); }
 body.night .hero-meta { color: #9FD3E6; }
@@ -1278,7 +1275,6 @@ body[data-view="room"] .scene .drag, body[data-view="room"] .scene .drag * { tou
 html:has(body[data-view="room"]) { overscroll-behavior: none; }
 /* iPhone Safari stops drawing Kimi's picture when it has a CSS filter, so she never gets one (night or nap) */
 .scene .kimi-img, body.night .scene .kimi-img, .kimi.asleep .kimi-img { filter: none !important; transition: none; }
-body.night .scene .kimi-doodle { filter: none; }
 
 /* ---- Dec 24 fixes ---- */
 /* the room stays drawn (just invisible) behind other pages, so iPhone never has to redraw Kimi from scratch when you come back */

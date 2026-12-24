@@ -40,9 +40,10 @@
   });
 
   /* ---------- Room: Kimi hops when clicked ---------- */
-  const kimi = $('.kimi-doodle');
+  const kimiPic = () => $('.kimi .k-body') || $('.kimi-img');
   $('.kimi').addEventListener('click', () => {
     if (reduce || $('.kimi').dataset.dragged) return;
+    const kimi = kimiPic();
     gsap.timeline()
       .to(kimi, { y: -40, scaleY: 1.05, duration: .22, ease: 'power2.out', transformOrigin: '50% 100%' })
       .to(kimi, { y: 0, scaleY: .92, duration: .2, ease: 'power2.in' })

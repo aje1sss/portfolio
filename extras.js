@@ -41,12 +41,12 @@
   setClock(); setInterval(setClock, 20000);
 
   /* ---------- 1. Kimi turns to look at what you point at ---------- */
-  const art = () => kimi.classList.contains('has-img') ? $('.kimi-img', kimi) : $('.kimi-doodle', kimi);
+  const art = () => $('.kimi-img', kimi);
   // Kimi's picture sits inside two extra layers, so each kind of movement has its own layer and they never drift:
   // flip layer = turning left/right, spin layer = spinning and dancing, the picture itself = hops, squashes and naps.
   const NS = 'http://www.w3.org/2000/svg';
   const layer = (el, cls) => { const g = document.createElementNS(NS, 'g'); g.setAttribute('class', cls); el.parentNode.insertBefore(g, el); g.appendChild(el); return g; };
-  if (kimi) [$('.kimi-img', kimi), $('.kimi-doodle', kimi)].filter(Boolean).forEach(el => layer(layer(layer(el, 'k-body'), 'k-spin'), 'k-flip'));
+  if (kimi) [$('.kimi-img', kimi)].filter(Boolean).forEach(el => layer(layer(layer(el, 'k-body'), 'k-spin'), 'k-flip'));
   const flipL = () => art().closest('.k-flip'), spinL = () => art().closest('.k-spin'), bodyL = () => art().closest('.k-body');
   if (G) $$('.k-body', kimi).forEach(g => G.set(g, { transformOrigin: '50% 100%' }));
   if (G) { $$('.k-flip', kimi).forEach(g => G.set(g, { transformOrigin: '50% 100%' })); $$('.k-spin', kimi).forEach(g => G.set(g, { transformOrigin: '50% 62%' })); }

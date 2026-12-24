@@ -123,7 +123,7 @@
           if (fragile) smash(); else backHome();
           if (el === kimi && !fragile) {
             say(pick(K.landed || ['boing!']));
-            const pic0 = kimi.classList.contains('has-img') ? $('.kimi-img') : $('.kimi-doodle');   // squash on landing
+            const pic0 = $('.kimi-img');   // squash on landing
             const pic = pic0.closest('.k-body') || pic0;
             gsap.timeline().to(pic, { scaleY: .78, scaleX: 1.15, duration: .1, ease: 'power2.out', transformOrigin: '50% 100%' })
               .to(pic, { scaleY: 1, scaleX: 1, duration: .6, ease: 'elastic.out(1.2, .35)' });
@@ -225,7 +225,7 @@
     gsap.to(mark, { opacity: on ? 1 : 0, scale: on ? 1 : .4, duration: .3, ease: 'back.out(3)', transformOrigin: '50% 50%' });
     if (on) {
       gsap.fromTo(mark, { scale: 1 }, { scale: 1.25, repeat: 7, yoyo: true, duration: .35 });
-      const art0 = $('.kimi-img') && kimi.classList.contains('has-img') ? $('.kimi-img') : $('.kimi-doodle');
+      const art0 = $('.kimi-img');
       const art = art0.closest('.k-body') || art0;
       gsap.fromTo(art, { x: -6 }, { x: 6, repeat: 9, yoyo: true, duration: .06, ease: 'none', onComplete: () => gsap.set(art, { x: 0 }) });
     }

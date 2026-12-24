@@ -77,22 +77,15 @@
 
   // your own Kimi drawing / photo in the frame
   const kimi = $('.kimi');
-  // Use Lionny's own Kimi drawing everywhere once the file exists (tries .png, then .jpg)
+  // Kimi stays hidden until her drawing has fully loaded, so nobody sees a half-loaded Kimi (see "kimi-ready" in style.css)
   const tryKimi = (list) => {
     if (!list.length) return;
     const img = new Image();
-    img.onload = () => {
-      const src = list[0];
-      $('.kimi-img').setAttribute('href', src); kimi.classList.add('has-img');
-      document.querySelectorAll('use[href="#kimiArt"]').forEach(u => {
-        const im = document.createElementNS(svgNS, 'image');
-        im.setAttribute('href', src); im.setAttribute('x', 110); im.setAttribute('y', 70);
-        im.setAttribute('width', 440); im.setAttribute('height', 490);
-        im.setAttribute('preserveAspectRatio', 'xMidYMax meet'); im.setAttribute('class', 'kimi-pic');
-        u.replaceWith(im);
-      });
-      document.querySelectorAll('use[href="#kimiEyes"]').forEach(u => u.remove());
+    const show = () => {
+      document.querySelectorAll('.kimi-pic').forEach(im => { if (im.getAttribute('href') !== list[0]) im.setAttribute('href', list[0]); });
+      document.documentElement.classList.add('kimi-ready');
     };
+    img.onload = () => { if (img.decode) img.decode().then(show, show); else show(); };
     img.onerror = () => tryKimi(list.slice(1));
     img.src = list[0];
   };
@@ -117,15 +110,6 @@
   window.kimiSay = say;
   kimi.addEventListener('click', () => { if (!kimi.dataset.dragged) say(); });
   kimi.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); say(); } });
-
-  // Kimi's eyes follow the mouse
-  const eyes = $('#kimiEyes'), scene = $('.scene');
-  addEventListener('pointermove', e => {
-    const r = scene.getBoundingClientRect(); if (!r.width) return; const k = 1600 / r.width;
-    const dx = (e.clientX - r.left) * k - 750, dy = (e.clientY - r.top) * k - 410;
-    const d = Math.hypot(dx, dy) || 1, m = Math.min(5, d / 40);
-    eyes.setAttribute('transform', `translate(${(dx / d * m).toFixed(1)} ${(dy / d * m).toFixed(1)})`);
-  }, { passive: true });
 
   // ===== Opening screen =====
   const intro = $('#intro');
