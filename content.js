@@ -209,19 +209,19 @@ window.SITE = {
     },
     {
       id: "replix",
-      title: "Replica Replix",
+      title: "Replica Remix",
       client: "L'Oréal Brandstorm 2026, for Maison Margiela",
       year: "2026",
       result: "1st runner-up, Singapore",
-      brief: "Brandstorm asked for a new idea for a luxury fragrance brand.",
-      did: "We designed a smart perfume device that blends your own scent, with an app for sharing scents over NFC and a marketplace for creators.",
+      brief: "Brandstorm asked for a new idea for a luxury fragrance brand: Maison Margiela, whose Replica perfumes bottle a memory, like a lazy Sunday morning.",
+      did: "The idea was mine: what if you could remix those memories yourself? Replica Remix is a smart device that blends three scent pods into your own fragrance, with an app to share scents with friends over NFC and a marketplace for creators. I did the market research behind it and designed our pitch deck.",
       outcome: "Placed 1st runner-up in Singapore.",
       images: [
         { src: "images/bs-team.jpg", caption: "My team at the Singapore final (I am on the right)" },
         { src: "images/d-bs-product.jpg", caption: "From our finals deck: three scent pods, one device and an app" },
         { src: "images/bs-award.jpg", caption: "Collecting 1st runner-up" },
         { src: "images/d-bs-why.jpg", caption: "From our finals deck: why the idea cuts packaging waste" },
-        { src: "images/bs-pitch.jpg", caption: "Pitching Replica Replix on stage" },
+        { src: "images/bs-pitch.jpg", caption: "Pitching Replica Remix on stage" },
         { src: "images/bs-judges.jpg", caption: "Walking the judges through our idea" },
         { src: "images/bs-certs.jpg", caption: "The three of us with our certificates" }
       ],
@@ -233,8 +233,8 @@ window.SITE = {
       client: "International Trading Case Competition, NTU x Trafigura",
       year: "2026",
       result: "Top 16 teams",
-      brief: "NTU's International Trading Club and Trafigura, a global commodities trader, ran a trading case competition.",
-      did: "I competed in a team of four.",   // add what the case was about and what you worked on
+      brief: "We played LNG traders at a Singapore trading company, holding a contract for one US gas cargo a month for six months. The boss wanted a plan by 3 PM the next day.",
+      did: "In a team of four we built an optimisation model for every cargo: take it or defer it, ship it to Singapore, China or Japan, and sell to a power plant, a ship-fuel supplier or another trader, or keep it in storage. It weighed price forecasts, freight and canal routes, buyers' credit risk and what could go wrong, like a cold snap or a ship stuck at the Panama Canal, and ended in a month-by-month profit plan.",   // the case pack is in Downloads > Telegram Desktop
       outcome: "We made the top 16 and presented on day two at the National Gallery Singapore, 5 September 2026.",
       images: [
         { src: "images/tf-team.jpg", caption: "My team of four at the competition" },

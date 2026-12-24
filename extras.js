@@ -388,6 +388,8 @@
   const CYCLE = ['beret', 'chef', 'grad', 'bucket', 'crown', ''];
   let hatG = null, hat = '';
   try { hat = localStorage.getItem('kimiHat'); } catch (e) {}
+  // phones have no hat rack, so a hat picked earlier on a computer can't get stuck there: phones only wear the season's hat
+  if (matchMedia('(max-width: 720px)').matches) hat = null;
   if (hat === null) hat = season && season.hat ? season.hat : '';
   const wearHat = (name, animate) => {
     if (!kimi || !kimi.classList.contains('has-img')) return;
