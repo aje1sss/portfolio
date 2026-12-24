@@ -16,12 +16,13 @@
     ['.shelf', -720, 170], ['.vase', -720, 170], ['.shards', -720, 170], ['[data-label="easel"]', -310, 130],
     ['.kimi', -320, 170], ['[data-label="postbox"]', -665, 130], ['[data-label="suitcase"]', -590, 440],
     ['.plant', 90, 430], ['.ball', -26, 430], ['[data-label="journey"]', -135, 425],
-    ['.clock', -565, 10], ['.lamp', -720, 170], ['.window', -405, 160], ['.hstar-room', -110, -110]];
+    ['.clock', -565, 10], ['.lamp', -720, 170], ['.window', -405, 160], ['.hstar-room', -110, -110],
+    ['.deco-tree', -110, -110], ['.hatrack', -720, 170], ['.snacks', -60, 175]];
   // On wide screens the furniture spreads out to use the empty space at the sides: [what, how far it moves out]
   // (-1 = all the way to the left edge, 1 = all the way to the right edge, 0 = stays put)
   const wideSpread = { '[data-label="tv"]': -.6, '.plant': -.75, '[data-label="journey"]': -.6, '.ball': -.4, '[data-label="easel"]': -.3,
     '[data-label="frame"]': .4, '.shelf': .6, '.vase': .6, '.shards': .6, '[data-label="suitcase"]': .3, '[data-label="postbox"]': .7,
-    '.clock': .2, '.lamp': .6, '.window': -.25, '.hstar-room': -.6 };
+    '.clock': .2, '.lamp': .6, '.window': -.25, '.hstar-room': -.6, '.deco-tree': -.6, '.hatrack': .6 };
   const spot = new Map();   // element -> how far it has been moved sideways
   let roomW = 1600, visL = 0, visR = 1600, lastP = null;
   const wraps = phoneSpots.map(([q, dx, dy]) => {
@@ -108,7 +109,8 @@
           if (fragile) smash();
           else if (el === kimi) {
             say(pick(K.landed || ['boing!']));
-            const pic = kimi.classList.contains('has-img') ? $('.kimi-img') : $('.kimi-doodle');   // squash on landing
+            const pic0 = kimi.classList.contains('has-img') ? $('.kimi-img') : $('.kimi-doodle');   // squash on landing
+            const pic = pic0.closest('.k-body') || pic0;
             gsap.timeline().to(pic, { scaleY: .78, scaleX: 1.15, duration: .1, ease: 'power2.out', transformOrigin: '50% 100%' })
               .to(pic, { scaleY: 1, scaleX: 1, duration: .6, ease: 'elastic.out(1.2, .35)' });
             if (window.sfx) window.sfx('land');
@@ -122,6 +124,30 @@
     // a drag shouldn't count as a click on links
     el.addEventListener('click', e => { if (el.dataset.dragged) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
   });
+
+  // ---- Kimi walks to a spot on the floor (used when you tap the floor, or a snack) ----
+  window.kimiWalk = (clientX, done) => {
+    const m = scene.getScreenCTM(); if (!m || kimi.dataset.dragged) return;
+    const b = home.get(kimi).box, sp = spot.get(kimi) || 0;
+    walkX(gsap.utils.clamp(minX(kimi, b), maxX(kimi, b), (clientX - m.e) / m.a - (b.x + b.width / 2) - sp), done);
+  };
+  // on phones the room is narrow, so Kimi waddles back to her own spot after a little while
+  let homeT;
+  window.kimiHomeLater = (wait = 3500) => {
+    clearTimeout(homeT);
+    if (!phone.matches) return;
+    homeT = setTimeout(() => { if (!kimi.dataset.dragged && Math.abs(gsap.getProperty(kimi, 'x')) > 20) walkX(0, () => window.kimiFace && window.kimiFace(1)); }, wait);
+  };
+  const walkX = (tx, done) => {
+    const cur = gsap.getProperty(kimi, 'x'), dist = Math.abs(tx - cur);
+    if (dist < 20) { if (done) done(); return; }
+    if (window.kimiFace) window.kimiFace(tx > cur ? -1 : 1);
+    gsap.killTweensOf(kimi);
+    const dur = gsap.utils.clamp(.5, 2.6, dist / 360), steps = Math.max(2, Math.round(dur / .2)) * 2;
+    gsap.to(kimi, { x: tx, duration: dur, ease: 'none', onComplete: () => { gsap.to(kimi, { y: 0, rotation: 0, duration: .15 }); if (done) done(); } });
+    gsap.fromTo(kimi, { rotation: -6 }, { rotation: 6, duration: dur / steps, repeat: steps - 1, yoyo: true, ease: 'sine.inOut', transformOrigin: '50% 100%' });   // waddle
+    gsap.fromTo(kimi, { y: 0 }, { y: -12, duration: dur / steps, repeat: steps - 1, yoyo: true, ease: 'sine.out' });   // little steps
+  };
 
   // ---- kick the ball ----
   ball.addEventListener('click', () => {
@@ -181,7 +207,8 @@
     gsap.to(mark, { opacity: on ? 1 : 0, scale: on ? 1 : .4, duration: .3, ease: 'back.out(3)', transformOrigin: '50% 50%' });
     if (on) {
       gsap.fromTo(mark, { scale: 1 }, { scale: 1.25, repeat: 7, yoyo: true, duration: .35 });
-      const art = $('.kimi-img') && kimi.classList.contains('has-img') ? $('.kimi-img') : $('.kimi-doodle');
+      const art0 = $('.kimi-img') && kimi.classList.contains('has-img') ? $('.kimi-img') : $('.kimi-doodle');
+      const art = art0.closest('.k-body') || art0;
       gsap.fromTo(art, { x: -6 }, { x: 6, repeat: 9, yoyo: true, duration: .06, ease: 'none', onComplete: () => gsap.set(art, { x: 0 }) });
     }
   }

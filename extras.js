@@ -46,16 +46,19 @@
   // flip layer = turning left/right, spin layer = spinning and dancing, the picture itself = hops, squashes and naps.
   const NS = 'http://www.w3.org/2000/svg';
   const layer = (el, cls) => { const g = document.createElementNS(NS, 'g'); g.setAttribute('class', cls); el.parentNode.insertBefore(g, el); g.appendChild(el); return g; };
-  if (kimi) [$('.kimi-img', kimi), $('.kimi-doodle', kimi)].filter(Boolean).forEach(el => layer(layer(el, 'k-spin'), 'k-flip'));
-  const flipL = () => art().closest('.k-flip'), spinL = () => art().closest('.k-spin');
+  if (kimi) [$('.kimi-img', kimi), $('.kimi-doodle', kimi)].filter(Boolean).forEach(el => layer(layer(layer(el, 'k-body'), 'k-spin'), 'k-flip'));
+  const flipL = () => art().closest('.k-flip'), spinL = () => art().closest('.k-spin'), bodyL = () => art().closest('.k-body');
+  if (G) $$('.k-body', kimi).forEach(g => G.set(g, { transformOrigin: '50% 100%' }));
   if (G) { $$('.k-flip', kimi).forEach(g => G.set(g, { transformOrigin: '50% 100%' })); $$('.k-spin', kimi).forEach(g => G.set(g, { transformOrigin: '50% 62%' })); }
-  let facing = 1, backTimer;                              // 1 = facing left (as drawn), -1 = facing right
+  let facing = 1, backTimer, napNow = () => {};           // 1 = facing left (as drawn), -1 = facing right
+  const sticker = id => window.sticker && window.sticker(id);
   const face = dir => {
     if (dir === facing) return; facing = dir;
     if (G && !reduce) G.to(flipL(), { scaleX: dir, duration: .25, ease: 'power2.out' });
     else if (G) G.set(flipL(), { scaleX: dir });
   };
-  const hop = () => { if (G && !reduce) G.fromTo(art(), { y: 0 }, { y: -18, transformOrigin: '50% 100%', duration: .15, yoyo: true, repeat: 1, ease: 'power2.out', overwrite: 'auto' }); };
+  window.kimiFace = dir => { face(dir); clearTimeout(backTimer); backTimer = setTimeout(() => face(1), 5000); };
+  const hop = () => { if (G && !reduce) G.fromTo(bodyL(), { y: 0 }, { y: -18, duration: .15, yoyo: true, repeat: 1, ease: 'power2.out', overwrite: 'auto' }); };
   const lookAt = (el, line) => {
     if (!kimi || kimi.dataset.dragged || document.body.classList.contains('grabbing')) return;
     const a = el.getBoundingClientRect(), k = art().getBoundingClientRect();
@@ -91,6 +94,7 @@
       if (theme) theme.content = night ? '#22304D' : '#EAF5F6';
       if (G && !reduce) G.fromTo($('.lamp-pull', lamp), { y: 0 }, { y: 8, duration: .12, yoyo: true, repeat: 1 });
       lookAt(lamp, night ? (P.night || 'goodnight!') : (P.day || 'good morning!'));
+      if (night) sticker('night');
     };
     lamp.addEventListener('click', toggle);
     lamp.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
@@ -167,6 +171,7 @@
         if (G && !reduce) G.fromTo($('.win-bird', win), { opacity: 1, x: 0, y: 0 }, { x: 160, y: -30, duration: 1.6, ease: 'none', onComplete: () => G.set($('.win-bird', win), { opacity: 0 }) });
         sfx('tweet'); lookAt(win, K.windowBird || 'tweet tweet!');
       }
+      sticker('peek');
       const r = win.getBoundingClientRect(); if (window.burst) window.burst(r.left + r.width / 2, r.top + r.height / 2, 8, ['✦', '★'], 70);
     };
     win.addEventListener('click', peek);
@@ -192,8 +197,8 @@
       if (petDist > 80) {
         petDist = 0; petHearts++; floatUp(e.clientX, e.clientY - 10, '♥', 'fx-heart'); sfx('heart');
         if (petHearts >= 6 && Date.now() > petCool) {
-          petHearts = 0; petCool = Date.now() + 4000; say(pick(K.pet));
-          if (G && !reduce) G.fromTo(art(), { scaleY: 1 }, { scaleY: .9, duration: .15, yoyo: true, repeat: 3, ease: 'sine.inOut', transformOrigin: '50% 100%' });
+          petHearts = 0; petCool = Date.now() + 4000; say(pick(K.pet)); sticker('pet');
+          if (G && !reduce) G.fromTo(bodyL(), { scaleY: 1 }, { scaleY: .9, duration: .15, yoyo: true, repeat: 3, ease: 'sine.inOut' });
         }
       }
     });
@@ -204,11 +209,12 @@
     kimi.addEventListener('click', e => {
       if (kimi.dataset.dragged) return;
       for (let i = 0; i < 3; i++) setTimeout(() => floatUp(e.clientX, e.clientY, '♥', 'fx-heart', (i - 1) * 30), i * 90);
+      if (!fine) sticker('pet');
       const now = Date.now(); clicks = clicks.filter(t => now - t < 2000); clicks.push(now);
       if (clicks.length >= 5) { clicks = []; dizzy(); }
     });
     function dizzy() {
-      sfx('dizzy');
+      sfx('dizzy'); sticker('dizzy');
       setTimeout(() => say(K.dizzy || 'so dizzy @_@'), 30);
       if (!G || reduce) return;
       G.timeline().to(spinL(), { rotation: 720, duration: 1, ease: 'power2.inOut' })
@@ -221,8 +227,8 @@
     var asleep = false; let idleT, zT, breath;
     const sleep = () => {
       if (asleep || document.body.dataset.view !== 'room' || document.hidden || kimi.dataset.dragged) return;
-      asleep = true; kimi.classList.add('asleep'); sfx('yawn');
-      if (G && !reduce) breath = G.to(art(), { scaleY: .95, duration: 1.4, yoyo: true, repeat: -1, ease: 'sine.inOut', transformOrigin: '50% 100%' });
+      asleep = true; kimi.classList.add('asleep'); sfx('yawn'); sticker('nap');
+      if (G && !reduce) breath = G.to(bodyL(), { scaleY: .95, duration: 1.4, yoyo: true, repeat: -1, ease: 'sine.inOut' });
       const z = () => {
         if (document.body.dataset.view !== 'room') { stopNap(); return; }   // left the room: stop quietly
         const h = head(); floatUp(h.x, h.y, 'z', 'fx-z', facing === 1 ? -30 : 30);
@@ -236,14 +242,15 @@
     };
     function stopNap() {
       asleep = false; kimi.classList.remove('asleep'); clearInterval(zT);
-      if (breath) { breath.kill(); breath = null; G.to(art(), { scaleY: 1, duration: .2, transformOrigin: '50% 100%' }); }
+      if (breath) { breath.kill(); breath = null; G.to(bodyL(), { scaleY: 1, duration: .2 }); }
     }
+    napNow = () => { clearTimeout(idleT); sleep(); };
     ['pointermove', 'pointerdown', 'keydown', 'wheel', 'touchstart', 'scroll'].forEach(ev => addEventListener(ev, wake, { passive: true }));
     wake();
 
     // Dance: type k-i-m-i anywhere
     document.addEventListener('kimi-dance', () => {
-      sfx('win');
+      sfx('win'); sticker('dance');
       if (document.body.dataset.view !== 'room') { if (window.confetti) window.confetti(60, innerWidth / 2, innerHeight * .7); if (window.miniTip) window.miniTip(K.dance); return; }
       say(K.dance || '♪ kimi kimi ♪');
       const h = head(); for (let i = 0; i < 8; i++) setTimeout(() => floatUp(h.x + (Math.random() - .5) * 140, h.y + 40, i % 2 ? '♪' : '♫', 'fx-note'), i * 180);
@@ -268,7 +275,7 @@
   };
   const tell = t => { if (document.body.dataset.view === 'room') say(t); else if (window.miniTip) window.miniTip(t); };
   const celebrate = () => {
-    sfx('win'); if (window.confetti) { window.confetti(120); setTimeout(() => window.confetti(80), 900); }
+    sfx('win'); sticker('stars'); if (window.confetti) { window.confetti(120); setTimeout(() => window.confetti(80), 900); }
     if (!winBox) return;
     winBox.hidden = false;
     if (G && !reduce) {
@@ -312,6 +319,7 @@
 
   /* ---------- 8. Copying the email posts a letter into a little postbox ---------- */
   document.addEventListener('mail-copied', () => {
+    sticker('letter');
     const mail = $('.contact-mail'); if (!mail || !G || reduce) return;
     const r = mail.getBoundingClientRect();
     const box = document.createElement('div'); box.className = 'fly-postbox';
@@ -334,4 +342,197 @@
       .add(() => { const q = box.getBoundingClientRect(); if (window.burst) window.burst(q.left + q.width / 2, q.top + 20, 10, ['♥', '✦'], 70); })
       .to(box, { y: 30, opacity: 0, duration: .4, delay: 1.2, onComplete: () => { box.remove(); env.remove(); } });
   });
+
+  /* ---------- 9. Seasons: decorations and a hat on special dates (content.js "seasons") ---------- */
+  const todayMD = () => {
+    const d = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Singapore', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+    const g = t => (d.find(x => x.type === t) || {}).value; return g('month') + '-' + g('day');
+  };
+  const md = todayMD();
+  const season = (S.seasons || []).find(z => z.from && z.to && (z.from <= z.to ? md >= z.from && md <= z.to : md >= z.from || md <= z.to));
+  if (season) {
+    document.body.classList.add('season-' + season.name);
+    if (season.name === 'christmas') {   // gentle snow over the room
+      const hero = $('.hero'), snow = document.createElement('div'); snow.className = 'snow'; snow.setAttribute('aria-hidden', 'true');
+      for (let i = 0; i < 18; i++) {
+        const f = document.createElement('i'); f.textContent = i % 3 ? '•' : '❄';
+        f.style.cssText = `left:${Math.random() * 100}%;animation-duration:${7 + Math.random() * 7}s;animation-delay:${-Math.random() * 14}s;font-size:${8 + Math.random() * 12}px;opacity:${.5 + Math.random() * .5}`;
+        snow.appendChild(f);
+      }
+      if (hero) hero.prepend(snow);
+    }
+    if (season.name === 'newyear' && !sessionStorage.getItem('nyConfetti')) { sessionStorage.setItem('nyConfetti', 1); setTimeout(() => window.confetti && window.confetti(90), 1200); }
+    if (season.name === 'birthday' && kimi) {   // balloons tied to Kimi
+      const b = document.createElementNS(NS, 'g'); b.setAttribute('class', 'k-balloons'); b.setAttribute('aria-hidden', 'true');
+      b.innerHTML = '<path d="M930 520 C920 440 900 380 880 300 M930 520 C940 430 960 360 975 290 M930 520 C930 450 925 390 930 250" fill="none" stroke="#1B2B3A" stroke-width="2.5"/>' +
+        '<ellipse cx="880" cy="270" rx="30" ry="36" fill="#F6A5B8" stroke="#1B2B3A" stroke-width="4"/><ellipse cx="978" cy="262" rx="28" ry="34" fill="#9FD3E6" stroke="#1B2B3A" stroke-width="4"/><ellipse cx="930" cy="218" rx="30" ry="36" fill="#F2C46B" stroke="#1B2B3A" stroke-width="4"/>';
+      kimi.insertBefore(b, kimi.firstChild);
+    }
+    if (season.line) setTimeout(() => { if (document.body.dataset.view === 'room') say(season.line); }, 2600);
+  }
+
+  /* ---------- 10. Hats: the hat rack cycles through hats; seasons can give a hat too ---------- */
+  const F = S.fun || {};
+  const HATS = {
+    beret:  '<ellipse cx="0" cy="-14" rx="62" ry="20" fill="#E0475B" stroke="#1B2B3A" stroke-width="5"/><path d="M0 -32 q4 -16 12 -12" fill="none" stroke="#1B2B3A" stroke-width="5" stroke-linecap="round"/>',
+    chef:   '<path d="M-36 2 V-30 h72 V2 Z" fill="#FFFDF8" stroke="#1B2B3A" stroke-width="5" stroke-linejoin="round"/><path d="M-42 -28 c-22 -8 -14 -46 10 -38 c4 -30 50 -30 54 -2 c24 -8 32 30 10 40 Z" fill="#FFFDF8" stroke="#1B2B3A" stroke-width="5" stroke-linejoin="round"/>',
+    grad:   '<path d="M-34 -30 V-6 q34 14 68 0 V-30" fill="#1B2B3A"/><path d="M0 -60 L74 -38 L0 -16 L-74 -38 Z" fill="#1B2B3A" stroke="#1B2B3A" stroke-width="4" stroke-linejoin="round"/><path d="M0 -38 L54 -30 V-2" fill="none" stroke="#F2C46B" stroke-width="4"/><circle cx="54" cy="2" r="6" fill="#F2C46B"/>',
+    bucket: '<ellipse cx="0" cy="-4" rx="68" ry="13" fill="#CDE6E4" stroke="#1B2B3A" stroke-width="5"/><path d="M-40 -6 Q-36 -52 0 -54 Q36 -52 40 -6 Z" fill="#CDE6E4" stroke="#1B2B3A" stroke-width="5" stroke-linejoin="round"/><path d="M-38 -16 Q0 -8 38 -16" fill="none" stroke="#2C6E8E" stroke-width="5"/>',
+    crown:  '<path d="M-46 0 L-52 -50 L-24 -24 L0 -60 L24 -24 L52 -50 L46 0 Z" fill="#F2C46B" stroke="#1B2B3A" stroke-width="5" stroke-linejoin="round"/><circle cx="0" cy="-16" r="6" fill="#E0475B" stroke="#1B2B3A" stroke-width="2.5"/><circle cx="-28" cy="-12" r="4.5" fill="#9FD3E6" stroke="#1B2B3A" stroke-width="2"/><circle cx="28" cy="-12" r="4.5" fill="#9FD3E6" stroke="#1B2B3A" stroke-width="2"/>',
+    party:  '<path d="M-34 0 L0 -84 L34 0 Z" fill="#F6A5B8" stroke="#1B2B3A" stroke-width="5" stroke-linejoin="round"/><path d="M-22 -28 L20 -20 M-12 -56 L12 -50" stroke="#FFFDF8" stroke-width="6"/><circle cx="0" cy="-88" r="10" fill="#F2C46B" stroke="#1B2B3A" stroke-width="4"/>',
+    santa:  '<path d="M-44 -6 Q-12 -84 48 -46 L38 -8 Z" fill="#E0475B" stroke="#1B2B3A" stroke-width="5" stroke-linejoin="round"/><circle cx="52" cy="-42" r="12" fill="#FFFDF8" stroke="#1B2B3A" stroke-width="4"/><rect x="-52" y="-18" width="100" height="22" rx="11" fill="#FFFDF8" stroke="#1B2B3A" stroke-width="4"/>'
+  };
+  const CYCLE = ['beret', 'chef', 'grad', 'bucket', 'crown', ''];
+  let hatG = null, hat = '';
+  try { hat = localStorage.getItem('kimiHat'); } catch (e) {}
+  if (hat === null) hat = season && season.hat ? season.hat : '';
+  const wearHat = (name, animate) => {
+    if (!kimi || !kimi.classList.contains('has-img')) return;
+    const body = bodyL(); if (!body) return;
+    if (!hatG) { hatG = document.createElementNS(NS, 'g'); hatG.setAttribute('class', 'k-hat'); body.appendChild(hatG); }
+    hatG.innerHTML = name && HATS[name] ? `<g transform="translate(762 366) rotate(-8) scale(.95)">${HATS[name]}</g>` : '';
+    if (G) { G.killTweensOf(hatG); G.set(hatG, { x: 0, y: 0, rotation: 0, opacity: 1, svgOrigin: '762 372', smoothOrigin: false }); }
+    if (animate && name && G && !reduce) G.fromTo(hatG, { y: -160, rotation: -30, opacity: 0 }, { y: 0, rotation: 0, opacity: 1, duration: .6, ease: 'bounce.out', svgOrigin: '762 372', smoothOrigin: false });
+  };
+  // the picture loads a moment after the page, so put the hat on once it's there
+  const hatReady = () => wearHat(hat, false);
+  if (kimi && kimi.classList.contains('has-img')) hatReady();
+  else if (kimi) new MutationObserver((m, o) => { if (kimi.classList.contains('has-img')) { o.disconnect(); hatReady(); } }).observe(kimi, { attributes: true, attributeFilter: ['class'] });
+  const rack = $('.hatrack');
+  const nextHat = () => {
+    const i = CYCLE.indexOf(hat); hat = CYCLE[(i + 1) % CYCLE.length];
+    try { localStorage.setItem('kimiHat', hat); } catch (e) {}
+    wearHat(hat, true); sfx(hat ? 'pop' : 'boing'); sticker('hat');
+    if (rack) lookAt(rack, (F.hats || {})[hat || 'off'] || 'new hat!');
+    if (G && !reduce && rack) G.fromTo($$('.rack-hat', rack), { rotation: -14 }, { rotation: 0, duration: .6, ease: 'elastic.out(1, .3)', transformOrigin: '50% 0%' });
+  };
+  if (rack) {
+    rack.addEventListener('click', nextHat);
+    rack.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); nextHat(); } });
+  }
+
+  /* ---------- 11. Tap the floor and Kimi walks there ---------- */
+  const floorEl = $('.floor', scene);
+  scene.addEventListener('click', e => {
+    if (!kimi || !window.kimiWalk || e.target.closest('a, .drag, [role="button"], .hstar, .snack, .snacks')) return;
+    const fl = floorEl.getBoundingClientRect();
+    if (e.clientY < fl.top) return;
+    window.kimiWalk(e.clientX, () => window.kimiHomeLater && window.kimiHomeLater());
+    say(pick(F.walk) || 'coming!'); sticker('walk');
+    if (window.burst) window.burst(e.clientX, e.clientY, 5, ['•'], 26);
+  });
+
+  /* ---------- 12. Feed Kimi: drag a snack to her, or tap a snack and she walks over ---------- */
+  let feeds = [];
+  const mouth = () => { const r = art().getBoundingClientRect(); return { x: r.left + r.width * (facing === 1 ? .1 : .9), y: r.top + r.height * .25 }; };
+  const unitS = () => 1 / scene.getScreenCTM().a;
+  const eat = sn => {
+    const r = sn.getBoundingClientRect(), mth = mouth(), k = unitS();
+    const dx = (mth.x - (r.left + r.width / 2)) * k, dy = (mth.y - (r.top + r.height / 2)) * k;
+    const x0 = G ? G.getProperty(sn, 'x') : 0, y0 = G ? G.getProperty(sn, 'y') : 0;
+    sn.classList.add('eaten');
+    const chomp = () => {
+      sfx('heart'); sticker('fed');
+      if (G && !reduce) G.fromTo(bodyL(), { scaleY: 1 }, { scaleY: .88, scaleX: 1.06, duration: .1, yoyo: true, repeat: 5, ease: 'sine.inOut' });
+      if (window.burst) window.burst(mth.x, mth.y, 8, ['•', '·', '♥'], 40);
+      const now = Date.now(); feeds = feeds.filter(t => now - t < 40000); feeds.push(now);
+      if (window.kimiHomeLater) window.kimiHomeLater(2600);
+      if (feeds.length >= 4) { feeds = []; say(F.full || 'so full...'); setTimeout(napNow, 1600); }
+      else say(pick(F.yum) || 'yum!');
+      setTimeout(() => {   // a fresh snack pops back onto the plate
+        sn.classList.remove('eaten');
+        if (G) { G.set(sn, { x: 0, y: 0, opacity: 1 }); if (!reduce) G.fromTo(sn, { scale: 0 }, { scale: 1, duration: .6, ease: 'elastic.out(1, .4)', transformOrigin: '50% 100%' }); else G.set(sn, { scale: 1 }); }
+      }, 1800);
+    };
+    if (G && !reduce) G.to(sn, { x: x0 + dx, y: y0 + dy, scale: .25, opacity: 0, duration: .35, ease: 'power2.in', transformOrigin: '50% 50%', onComplete: chomp });
+    else { if (G) G.set(sn, { opacity: 0 }); chomp(); }
+  };
+  $$('.snack', scene).forEach(sn => {
+    let sx, sy, moved = false, down = false;
+    sn.addEventListener('pointerdown', e => {
+      if (e.button || sn.classList.contains('eaten')) return;
+      e.stopPropagation(); e.preventDefault(); down = true; moved = false; sx = e.clientX; sy = e.clientY;
+    });
+    addEventListener('pointermove', e => {
+      if (!down) return;
+      const k = unitS(), dx = (e.clientX - sx) * k, dy = (e.clientY - sy) * k;
+      if (!moved && Math.hypot(dx, dy) < 6) return;
+      moved = true; if (G) G.set(sn, { x: dx, y: dy, rotation: Math.max(-20, Math.min(20, dx / 6)), transformOrigin: '50% 100%' });
+    });
+    const up = e => {
+      if (!down) return; down = false;
+      if (!moved) {   // a tap: Kimi walks over to the plate and eats it
+        const r = sn.getBoundingClientRect(), side = facing === 1 ? 1 : -1;
+        say(pick(F.walk) || 'coming!');
+        if (window.kimiWalk) window.kimiWalk(r.left + r.width / 2 + side * 40, () => { if (window.kimiFace) window.kimiFace(r.left > art().getBoundingClientRect().left + 40 ? -1 : 1); setTimeout(() => eat(sn), 280); });
+        else eat(sn);
+        return;
+      }
+      const a = sn.getBoundingClientRect(), b = art().getBoundingClientRect();
+      const hit = a.right > b.left && a.left < b.right && a.bottom > b.top && a.top < b.bottom;
+      if (hit) eat(sn);
+      else if (G) G.to(sn, { x: 0, y: 0, rotation: 0, duration: .6, ease: 'elastic.out(1, .5)' });
+    };
+    addEventListener('pointerup', up);
+    addEventListener('pointercancel', up);
+    sn.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); eat(sn); } });
+  });
+
+  /* ---------- 13. Shake your phone: the whole room jiggles ---------- */
+  let lastShake = 0, lastAcc = null;
+  const jiggle = () => {
+    if (document.body.dataset.view !== 'room' || Date.now() - lastShake < 1500) return;
+    lastShake = Date.now(); sticker('shake'); sfx('dizzy');
+    say(F.shake || 'whoa!');
+    if (!G || reduce) return;
+    $$('.obj-wiggle, .plant, .ball, .vase, .clock-body, .win-body, .lamp-body, .snacks, .deco-tree, .hatrack', scene).forEach(el => {
+      G.fromTo(el, { rotation: 0 }, { rotation: (Math.random() < .5 ? -1 : 1) * (4 + Math.random() * 6), duration: .08, yoyo: true, repeat: 7, ease: 'sine.inOut', transformOrigin: '50% 100%', onComplete: () => G.set(el, { rotation: 0 }) });
+    });
+    G.timeline().to(spinL(), { rotation: -14, duration: .1 }).to(spinL(), { rotation: 14, duration: .1, yoyo: true, repeat: 5 }).to(spinL(), { rotation: 0, duration: .2 });
+  };
+  const onMotion = e => {
+    const a = e.accelerationIncludingGravity; if (!a || a.x === null) return;
+    if (lastAcc) { const d = Math.abs(a.x - lastAcc.x) + Math.abs(a.y - lastAcc.y) + Math.abs(a.z - lastAcc.z); if (d > 28) jiggle(); }
+    lastAcc = { x: a.x, y: a.y, z: a.z };
+  };
+  const needsAsk = window.DeviceMotionEvent && typeof DeviceMotionEvent.requestPermission === 'function';
+  const startShake = () => addEventListener('devicemotion', onMotion);
+  const shakeBtn = $('.book-shake');
+  if (window.DeviceMotionEvent && !fine) {
+    if (!needsAsk) startShake();
+    else if (shakeBtn) {   // iPhones ask first: a button in the sticker book
+      shakeBtn.hidden = false;
+      shakeBtn.addEventListener('click', () => DeviceMotionEvent.requestPermission().then(r => {
+        if (r === 'granted') { startShake(); shakeBtn.textContent = 'Shaking is on! Go shake'; shakeBtn.disabled = true; }
+      }).catch(() => {}));
+    }
+  }
+
+  /* ---------- 14. The postbox in the room opens a letter before the contact page ---------- */
+  const postbox = $('[data-label="postbox"]', scene);
+  if (postbox) postbox.addEventListener('click', e => {
+    if (postbox.dataset.dragged || reduce || !G) { sticker('letter'); return; }
+    e.preventDefault(); e.stopPropagation(); sticker('letter'); sfx('mail');
+    const pr = postbox.getBoundingClientRect();
+    const fx = document.createElement('div'); fx.className = 'letter-fx';
+    fx.innerHTML = `<div class="lt-env"><div class="lt-back"></div><div class="lt-paper"><p class="lt-hi">${F.letterHi || 'Dear you,'}</p><p>${F.letterText || ''}</p><p class="lt-sign">${F.letterSign || ''}</p></div><div class="lt-front"></div><div class="lt-flap"></div><div class="lt-heart">♥</div></div>`;
+    document.body.appendChild(fx);
+    const env = $('.lt-env', fx), sx0 = pr.left + pr.width / 2 - innerWidth / 2, sy0 = pr.top + pr.height * .3 - innerHeight / 2;
+    G.timeline({ onComplete: () => {
+        location.hash = '#contact';
+        G.to(fx, { opacity: 0, duration: .4, delay: .5, onComplete: () => fx.parentNode && fx.parentNode.removeChild(fx) });
+      } })
+      .fromTo(fx, { backgroundColor: 'rgba(27,43,58,0)' }, { backgroundColor: 'rgba(27,43,58,.45)', duration: .3 })
+      .fromTo(env, { x: sx0, y: sy0, scale: .2, rotation: -20 }, { x: 0, y: 0, scale: 1, rotation: 0, duration: .6, ease: 'back.out(1.4)' }, 0)
+      .to($('.lt-heart', fx), { scale: 0, duration: .2 })
+      .to($('.lt-flap', fx), { rotationX: 180, duration: .35, ease: 'power2.in', transformOrigin: '50% 0%' })
+      .set($('.lt-flap', fx), { zIndex: 0 })
+      .to($('.lt-paper', fx), { y: '-62%', duration: .5, ease: 'power2.out' })
+      .to({}, { duration: 1.4 });
+  }, true);
+
+  /* ---------- 15. Visiting the game gives a sticker ---------- */
+  const gameCheck = () => { if (document.body.dataset.view === 'journey') sticker('game'); };
+  new MutationObserver(gameCheck).observe(document.body, { attributes: true, attributeFilter: ['data-view'] });
+  setTimeout(gameCheck, 1500);
 })();

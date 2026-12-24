@@ -13,9 +13,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Gaegu:wght@700&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=1224c">
+  <link rel="stylesheet" href="style.css?v=1224d">
   <!-- All words and pictures live in content.js -->
-  <script src="content.js?v=1224c"></script>
+  <script src="content.js?v=1224d"></script>
 </head>
 <body data-view="room">
 
@@ -187,6 +187,11 @@
               <!-- a little city at the bottom; its windows light up at night -->
               <path class="win-city" d="M503 327 V300 h12 v-14 h10 v14 h8 v-26 h14 v26 h6 v-10 h12 v-18 h9 v28 h10 v-20 h12 v20 h8 v-12 h13 V327Z" fill="#4E6E8A"/>
               <g class="win-lights" fill="#FFD98A"><rect x="527" y="290" width="3" height="3"/><rect x="537" y="281" width="3" height="3"/><rect x="541" y="292" width="3" height="3"/><rect x="567" y="296" width="3" height="3"/><rect x="571" y="286" width="3" height="3"/><rect x="586" y="300" width="3" height="3"/><rect x="595" y="304" width="3" height="3"/></g>
+              <g class="win-snow" fill="#FFFFFF">
+                <circle class="sf" cx="512" cy="190" r="3"/><circle class="sf" cx="534" cy="210" r="2.4"/><circle class="sf" cx="556" cy="186" r="3.2"/>
+                <circle class="sf" cx="578" cy="204" r="2.2"/><circle class="sf" cx="600" cy="192" r="3"/><circle class="sf" cx="612" cy="214" r="2.4"/>
+                <circle class="sf" cx="522" cy="236" r="2.6"/><circle class="sf" cx="590" cy="240" r="2.8"/>
+              </g>
               <path class="win-shoot" d="M512 196 l34 14" stroke="#FFF6D8" stroke-width="3" stroke-linecap="round" opacity="0"/>
               <path class="win-bird" d="M480 230 q6 -6 12 0 q6 -6 12 0" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" opacity="0"/>
             </g>
@@ -194,12 +199,26 @@
             <path class="curtain cur-l" d="M484 166 C506 220 492 280 500 344 L484 344 Z" fill="var(--pink)" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>
             <path class="curtain cur-r" d="M636 166 C614 220 628 280 620 344 L636 344 Z" fill="var(--pink)" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>
             <rect x="486" y="333" width="148" height="12" rx="5" fill="var(--mango)" stroke="var(--ink)" stroke-width="4"/>
+            <!-- Chinese New Year lanterns (only shown then, see seasons in content.js) -->
+            <g class="deco deco-cny" aria-hidden="true">
+              <path d="M528 170 v14 M592 170 v14" stroke="var(--ink)" stroke-width="2.5"/>
+              <g><rect x="516" y="184" width="24" height="7" rx="2" fill="var(--mango)" stroke="var(--ink)" stroke-width="2.5"/><ellipse cx="528" cy="204" rx="17" ry="14" fill="#E0475B" stroke="var(--ink)" stroke-width="3"/><path d="M528 191 v26" stroke="var(--ink)" stroke-width="1.5" opacity=".5"/><rect x="520" y="217" width="16" height="6" rx="2" fill="var(--mango)" stroke="var(--ink)" stroke-width="2.5"/><path d="M528 223 v10" stroke="var(--mango)" stroke-width="3"/></g>
+              <g><rect x="580" y="184" width="24" height="7" rx="2" fill="var(--mango)" stroke="var(--ink)" stroke-width="2.5"/><ellipse cx="592" cy="204" rx="17" ry="14" fill="#E0475B" stroke="var(--ink)" stroke-width="3"/><path d="M592 191 v26" stroke="var(--ink)" stroke-width="1.5" opacity=".5"/><rect x="584" y="217" width="16" height="6" rx="2" fill="var(--mango)" stroke="var(--ink)" stroke-width="2.5"/><path d="M592 223 v10" stroke="var(--mango)" stroke-width="3"/></g>
+            </g>
           </g>
         </g>
 
         <!-- Hidden star no. 1 (the star hunt, extras.js): peeking out from behind the TV -->
         <g class="hstar hstar-room" data-star="1" role="button" tabindex="0" aria-label="A hidden star!" data-cursor="ooh?">
           <path d="M186 140 l6 13 14 2 -10 10 2 14 -12 -7 -12 7 2 -14 -10 -10 14 -2z" fill="var(--mango)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
+        </g>
+
+        <!-- A tiny Christmas tree sitting on the TV (only in December, see seasons in content.js) -->
+        <g class="deco deco-christmas deco-tree" aria-hidden="true">
+          <path d="M448 104 L476 146 H464 L482 170 H414 L432 146 H420 Z" fill="#5E9C76" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M448 96 l3 6 7 1 -5 5 1 7 -6 -3 -6 3 1 -7 -5 -5 7 -1z" fill="var(--mango)" stroke="var(--ink)" stroke-width="2"/>
+          <circle class="bulb" cx="440" cy="134" r="4" fill="#E0475B"/><circle class="bulb" cx="458" cy="150" r="4" fill="var(--mango)"/>
+          <circle class="bulb" cx="432" cy="160" r="4" fill="#9FD3E6"/><circle class="bulb" cx="466" cy="164" r="4" fill="#F6A5B8"/><circle class="bulb" cx="448" cy="122" r="3.5" fill="#FFFDF8"/>
         </g>
 
         <!-- Wall clock: shows the time in Singapore (extras.js). Point at it and Kimi tells you the time. -->
@@ -231,6 +250,13 @@
         </a>
 
         <!-- Shelf with a vase (careful...) -->
+        <!-- Hat rack: two hooks under the shelf. Click it to change Kimi's hat (extras.js; words in content.js "hats") -->
+        <g class="hatrack" role="button" tabindex="0" aria-label="Hat rack: change Kimi's hat" data-cursor="try a hat">
+          <rect x="1400" y="352" width="150" height="80" fill="transparent"/>
+          <path d="M1428 356 v16 q0 9 8 9 M1512 356 v16 q0 9 8 9" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
+          <g class="rack-hat" transform="translate(1432 412) scale(.42)"><ellipse cx="0" cy="-14" rx="62" ry="20" fill="#E0475B" stroke="var(--ink)" stroke-width="8"/><path d="M0 -32 q4 -16 12 -12" fill="none" stroke="var(--ink)" stroke-width="8" stroke-linecap="round"/></g>
+          <g class="rack-hat" transform="translate(1516 416) scale(.42)"><ellipse cx="0" cy="-4" rx="66" ry="12" fill="#CDE6E4" stroke="var(--ink)" stroke-width="8"/><path d="M-40 -6 Q-36 -50 0 -52 Q36 -50 40 -6 Z" fill="#CDE6E4" stroke="var(--ink)" stroke-width="8"/></g>
+        </g>
         <g class="shelf" aria-hidden="true">
           <path d="M1390 352 H1570" stroke="#A0683C" stroke-width="12" stroke-linecap="round"/>
           <path d="M1410 352 l18 26 M1550 352 l-18 26" stroke="#A0683C" stroke-width="7" stroke-linecap="round"/>
@@ -284,6 +310,23 @@
             <rect class="bub-box" x="620" y="232" width="280" height="90" rx="26" fill="#fff" stroke="var(--ink)" stroke-width="5"/>
             <path d="M750 315 H788 L784 327 H755 Z" fill="#fff"/>
             <text x="760" y="290" text-anchor="middle" class="bubble-t"></text>
+          </g>
+        </g>
+
+        <!-- Snack plate: drag a snack to Kimi (or tap it) to feed her (extras.js; words in content.js "feed") -->
+        <g class="snacks" aria-label="Snacks for Kimi">
+          <ellipse cx="872" cy="800" rx="62" ry="15" fill="var(--white)" stroke="var(--ink)" stroke-width="4"/>
+          <ellipse cx="872" cy="797" rx="44" ry="8" fill="none" stroke="var(--ink)" stroke-width="2" opacity=".25"/>
+          <g class="snack" data-food="dumpling" role="button" tabindex="0" aria-label="A dumpling for Kimi" data-cursor="feed kimi">
+            <path d="M826 794 Q828 768 852 766 Q876 768 878 794 Z" fill="#FFF3DA" stroke="var(--ink)" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M836 772 q4 6 8 0 q4 6 8 0 q4 6 8 0 q4 6 8 0" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="845" cy="786" r="2.4" fill="var(--ink)"/><circle cx="860" cy="786" r="2.4" fill="var(--ink)"/><path d="M849 790 q3 3 6 0" fill="none" stroke="var(--ink)" stroke-width="2"/>
+          </g>
+          <g class="snack" data-food="boba" role="button" tabindex="0" aria-label="A bubble tea for Kimi" data-cursor="feed kimi">
+            <path d="M890 752 L922 752 L917 796 L895 796 Z" fill="#F3D9B8" stroke="var(--ink)" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M887 752 h38" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
+            <path d="M910 752 l8 -22" stroke="#E0475B" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="900" cy="789" r="3.2" fill="var(--ink)"/><circle cx="908" cy="785" r="3.2" fill="var(--ink)"/><circle cx="912" cy="791" r="3.2" fill="var(--ink)"/>
           </g>
         </g>
 
@@ -464,7 +507,20 @@
   <div class="toast" role="status" aria-live="polite"></div>
 
   <!-- Star hunt: the counter (bottom left) and the "you found them all" card. Words are in content.js (stars). -->
-  <button class="star-count" type="button" aria-label="Stars found" data-cursor="hint?"><span aria-hidden="true">★</span> <b>0</b>/5</button>
+  <div class="collect">
+    <button class="book-btn" type="button" aria-label="Kimi's sticker book" data-cursor="stickers"><span aria-hidden="true">📒</span> <b>0</b>/<i>14</i></button>
+    <button class="star-count" type="button" aria-label="Stars found" data-cursor="hint?"><span aria-hidden="true">★</span> <b>0</b>/5</button>
+  </div>
+  <!-- Sticker book: you earn a sticker for each fun thing you find. The list is in content.js (stickerBook). -->
+  <div class="sticker-book" role="dialog" aria-modal="true" aria-labelledby="book-h" hidden>
+    <div class="book-card">
+      <h2 id="book-h" class="book-title">Kimi's sticker book</h2>
+      <p class="book-sub"><b class="book-n">0</b> of <span class="book-total">14</span> stickers</p>
+      <ul class="book-grid"></ul>
+      <button class="btn book-shake" type="button" hidden>Turn on phone shaking</button>
+      <button class="star-close book-close" type="button" aria-label="Close" data-cursor="close">×</button>
+    </div>
+  </div>
   <div class="star-win" role="dialog" aria-modal="true" aria-labelledby="star-win-h" hidden>
     <div class="star-card">
       <img class="star-kimi" src="images/kimi.png" alt="">
@@ -495,14 +551,14 @@
   <div class="peek" aria-hidden="true"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script src="icons.js?v=1224c"></script>
-  <script src="script.js?v=1224c"></script>
-  <script src="motion.js?v=1224c"></script>
-  <script src="room.js?v=1224c"></script>
-  <script src="ui.js?v=1224c"></script>
-  <script src="extras.js?v=1224c"></script>
-  <script src="journey.js?v=1224c"></script>
-  <script src="views.js?v=1224c"></script>
-  <script src="shared.js?v=1224c"></script>
+  <script src="icons.js?v=1224d"></script>
+  <script src="script.js?v=1224d"></script>
+  <script src="motion.js?v=1224d"></script>
+  <script src="room.js?v=1224d"></script>
+  <script src="ui.js?v=1224d"></script>
+  <script src="extras.js?v=1224d"></script>
+  <script src="journey.js?v=1224d"></script>
+  <script src="views.js?v=1224d"></script>
+  <script src="shared.js?v=1224d"></script>
 </body>
 </html>

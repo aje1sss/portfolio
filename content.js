@@ -83,6 +83,47 @@ window.SITE = {
     windowBird: "tweet tweet!"
   },
 
+  /* Kimi's extra fun (the hat rack, snacks, walking, shaking, the postbox letter) */
+  fun: {
+    // What Kimi says when she puts on each hat from the hat rack
+    hats: { beret: "très chic", chef: "yes chef!", grad: "big brain energy", bucket: "festival ready", crown: "main character", off: "no hat today" },
+    yum: ["nom nom nom", "yummy!", "more please", "best snack ever"],
+    full: "so full... nap time",
+    walk: ["coming!", "waddle waddle", "on my way"],
+    shake: "whoa! earthquake?!",
+    // The letter that opens when you click the postbox in the room
+    letterHi: "Dear you,",
+    letterText: "Thanks for visiting my room! I'd love to hear from you.",
+    letterSign: "Angel (and Kimi)"
+  },
+
+  /* Seasons: decorations and a hat for Kimi on these dates (month-day). Change the dates each year if needed.
+     Chinese New Year moves every year: 2027 is 6 February. For your birthday, fill in from/to, e.g. "07-14". */
+  seasons: [
+    { name: "christmas", from: "12-01", to: "12-31", hat: "santa", line: "merry christmas!" },
+    { name: "newyear",   from: "01-01", to: "01-03", hat: "party", line: "happy new year!" },
+    { name: "cny",       from: "02-04", to: "02-12", hat: "",      line: "gong xi fa cai!" },
+    { name: "birthday",  from: "",      to: "",      hat: "party", line: "it's angel's birthday!" }
+  ],
+
+  /* Sticker book: one sticker for each fun thing. [id, sticker, name, hint] (the id must stay the same) */
+  stickerBook: [
+    ["pet", "💕", "Pet Kimi", "stroke or tap Kimi"],
+    ["dizzy", "😵", "Dizzy Kimi", "click Kimi lots, fast"],
+    ["nap", "💤", "Nap time", "leave Kimi alone for a bit"],
+    ["dance", "🎵", "Dance party", "type k-i-m-i"],
+    ["walk", "🐾", "Walkies", "tap the floor"],
+    ["fed", "🥟", "Snack time", "feed Kimi from the plate"],
+    ["hat", "🎩", "Dress up", "try the hat rack"],
+    ["night", "🌙", "Lights out", "click the lamp"],
+    ["peek", "🌠", "Peek outside", "click the window"],
+    ["stars", "⭐", "Star hunter", "find all 5 hidden stars"],
+    ["campaign", "📁", "Story time", "open a campaign"],
+    ["game", "🎮", "Gamer", "visit the game console"],
+    ["letter", "💌", "Pen pal", "open the postbox"],
+    ["shake", "📳", "Earthquake!", "shake your phone in the room"]
+  ],
+
   /* Hidden stars: 5 little stars are hidden around the site */
   stars: {
     found: "{n} of 5 stars found!",

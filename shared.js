@@ -1,6 +1,7 @@
 /* Used on every page: the bubble cursor and the watery page transition. */
 (function () {
   const $ = (q, el = document) => el.querySelector(q);
+  const $$ = (q, el = document) => [...el.querySelectorAll(q)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(pointer: fine)').matches;
   const G = window.gsap;
@@ -136,6 +137,58 @@
         onComplete: () => fromTop ? b.remove() : G.to(b, { y: innerHeight - sy + 60, duration: rnd(1.2, 2), ease: 'power1.in', onComplete: () => b.remove() }) });
     }
   };
+
+  /* ---------- Sticker book: a sticker for each fun thing you find (list in content.js "stickerBook") ---------- */
+  const STK = ((window.SITE || {}).stickerBook) || [];
+  let got = [];
+  try { got = JSON.parse(localStorage.getItem('stickers') || '[]'); } catch (e) {}
+  const bookBtn = $('.book-btn'), book = $('.sticker-book');
+  const renderBook = () => {
+    if (bookBtn) { bookBtn.querySelector('b').textContent = got.length; bookBtn.querySelector('i').textContent = STK.length; bookBtn.classList.toggle('done', got.length >= STK.length); }
+    if (!book) return;
+    $('.book-n', book).textContent = got.length; $('.book-total', book).textContent = STK.length;
+    $('.book-grid', book).innerHTML = STK.map(([id, icon, name, hint], i) => got.includes(id)
+      ? `<li class="stk on" style="--r:${(i % 2 ? 1 : -1) * (3 + i % 5)}deg"><span class="stk-ic">${icon}</span><b>${name}</b></li>`
+      : `<li class="stk"><span class="stk-ic">?</span><b>${name}</b><small>${hint}</small></li>`).join('');
+  };
+  let stkQueue = Promise.resolve();
+  window.sticker = id => {
+    const row = STK.find(r => r[0] === id);
+    if (!row || got.includes(id)) return;
+    got.push(id); try { localStorage.setItem('stickers', JSON.stringify(got)); } catch (e) {}
+    renderBook();
+    stkQueue = stkQueue.then(() => new Promise(res => {   // one little "new sticker" card at a time
+      const c = document.createElement('button'); c.type = 'button'; c.className = 'stk-pop';
+      c.innerHTML = `<span class="stk-ic">${row[1]}</span><span><small>New sticker!</small><b>${row[2]}</b></span>`;
+      c.addEventListener('click', () => openBook());
+      document.body.appendChild(c); window.sfx('star');
+      const done = () => { c.parentNode && c.parentNode.removeChild(c); res(); };
+      if (G && !reduce) {
+        G.fromTo(c, { y: -90, rotation: -8, scale: .6 }, { y: 0, rotation: 0, scale: 1, duration: .6, ease: 'back.out(2)' });
+        G.to(c, { y: -90, opacity: 0, duration: .35, delay: 2.4, ease: 'power2.in', onComplete: done });
+      } else setTimeout(done, 2600);
+      if (bookBtn && G && !reduce) G.fromTo(bookBtn, { scale: 1.5, rotation: 10 }, { scale: 1, rotation: 0, duration: .7, ease: 'elastic.out(1, .4)', delay: .3 });
+    }));
+    if (got.length === STK.length) setTimeout(() => { window.confetti(140); window.sfx('win'); }, 900);
+  };
+  const openBook = () => {
+    if (!book) return; renderBook(); book.hidden = false;
+    if (G && !reduce) {
+      G.fromTo($('.book-card', book), { scale: .5, rotation: 6, opacity: 0 }, { scale: 1, rotation: 0, opacity: 1, duration: .6, ease: 'back.out(1.8)' });
+      G.from($$('.stk', book), { scale: 0, rotation: -30, duration: .4, stagger: .04, ease: 'back.out(2.5)', delay: .15 });
+    }
+    $('.book-close', book).focus();
+  };
+  const closeBook = () => { if (book) book.hidden = true; };
+  window.openStickerBook = openBook;
+  if (bookBtn) bookBtn.addEventListener('click', openBook);
+  if (book) {
+    $('.book-close', book).addEventListener('click', closeBook);
+    book.addEventListener('click', e => { if (e.target === book) closeBook(); });
+    addEventListener('keydown', e => { if (e.key === 'Escape' && !book.hidden) closeBook(); });
+  }
+  renderBook();
+  if (/case\.html/.test(location.pathname)) setTimeout(() => window.sticker('campaign'), 2500);
 
   // Every click or tap on the page makes a tiny burst of sparkles
   document.addEventListener('pointerdown', e => {

@@ -58,10 +58,20 @@ Their words are in content.js under `kimi:` (pet, dizzy, wake, dance, window) an
 These all live in `extras.js` (room), `shared.js` (sounds) and the bottom of `style.css`.
 To take one out, ask Claude, or delete its block (each starts with a `----------` line).
 
-**After changing a .js or .css file:** in index.html, case.html and 404.html the file names end in `?v=1224c`.
+**After changing a .js or .css file:** in index.html, case.html and 404.html the file names end in `?v=1224d`.
 Change that number (to anything new, e.g. the date) so visitors' browsers fetch the new file instead of an old saved copy.
 
 **Magnifying glass cursor:** in `shared.js`, `ZOOM = 2` sets how much it zooms in.
+
+## Even more Kimi fun (added 24 Dec 2026)
+
+- **Seasons:** Kimi wears a Santa hat and snow falls in December, a party hat for New Year, lanterns in the window for Chinese New Year. The dates are in `content.js` under `seasons`. Chinese New Year moves every year, so update its dates. To add your birthday, fill in `from` and `to` on the birthday line (for example `"07-14"`).
+- **Hat rack** (under the shelf): each click gives Kimi the next hat (beret, chef, graduation cap, bucket hat, crown, none). Visitors' choices are remembered on their own device. Kimi's lines for each hat are in `content.js` under `fun.hats`.
+- **Tap the floor:** Kimi waddles to that spot. On phones she walks back to her place after a few seconds so she never covers anything.
+- **Snack plate** (on the floor): drag the dumpling or bubble tea to Kimi, or tap one and she walks over to eat it. After 4 snacks she gets full and naps. Lines: `fun.yum`, `fun.full`.
+- **Sticker book** (the 📒 button next to the stars): visitors earn a sticker for each fun thing they find. The list is in `content.js` under `stickerBook`. You can change the emoji, names and hints, but keep the first word (the id) the same.
+- **Shake your phone** in the room and everything jiggles. Android phones work straight away. iPhones need a tap on "Turn on phone shaking" in the sticker book first.
+- **Postbox letter:** clicking the postbox in the room opens a little letter before the contact page. The words are in `content.js` under `fun.letterHi`, `fun.letterText` and `fun.letterSign`.
 
 ## Looking at it on your computer
 
