@@ -13,9 +13,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Gaegu:wght@700&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=1224d">
+  <link rel="stylesheet" href="style.css?v=1224e">
   <!-- All words and pictures live in content.js -->
-  <script src="content.js?v=1224d"></script>
+  <script src="content.js?v=1224e"></script>
 </head>
 <body data-view="room">
 
@@ -77,8 +77,6 @@
       <svg class="scene" viewBox="0 0 1600 900" role="group" aria-label="Kimi's room: click things to explore">
         <defs>
           <clipPath id="tvclip"><rect x="196" y="186" width="268" height="150" rx="14"/></clipPath>
-          <linearGradient id="skyGrad" gradientUnits="userSpaceOnUse" x1="0" y1="183" x2="0" y2="327"><stop class="sky-top" offset="0" stop-color="#7EC8E8"/><stop class="sky-bot" offset="1" stop-color="#D4F1FA"/></linearGradient>
-          <clipPath id="winclip"><rect x="503" y="183" width="114" height="144" rx="10"/></clipPath>
           <radialGradient id="lampGlow"><stop offset="0" stop-color="#FFD98A" stop-opacity=".75"/><stop offset=".45" stop-color="#FFC96B" stop-opacity=".25"/><stop offset="1" stop-color="#FFC96B" stop-opacity="0"/></radialGradient>
         </defs>
         <!-- floor -->
@@ -164,50 +162,6 @@
           <text x="1150" y="300" text-anchor="end" class="obj-label" data-fill="room.frame"></text>
         </a>
 
-        <!-- Window: shows the real sky in Singapore right now (extras.js). Click it for a surprise. -->
-        <g class="window is-day" data-label="window" role="button" tabindex="0" aria-label="Window: the sky in Singapore right now" data-cursor="peek outside">
-          <g class="win-body">
-            <path d="M478 168 H642" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
-            <rect x="495" y="175" width="130" height="160" rx="16" fill="var(--white)" stroke="var(--ink)" stroke-width="6"/>
-            <g clip-path="url(#winclip)">
-              <rect class="sky" x="503" y="183" width="114" height="144" fill="url(#skyGrad)"/>
-              <g class="win-stars" fill="#FFF6D8">
-                <circle class="tw" cx="515" cy="196" r="2"/><circle class="tw" cx="548" cy="214" r="1.6"/><circle class="tw" cx="600" cy="199" r="2.2"/>
-                <circle class="tw" cx="580" cy="232" r="1.5"/><circle class="tw" cx="527" cy="240" r="1.8"/><circle class="tw" cx="609" cy="252" r="1.4"/>
-              </g>
-              <g class="win-moon"><circle cx="533" cy="210" r="13" fill="#FFF3C4"/><circle cx="540" cy="205" r="11" fill="url(#skyGrad)"/></g>
-              <circle class="win-sun" cx="592" cy="212" r="15" fill="#FFD45C" stroke="var(--ink)" stroke-width="3"/>
-              <g class="win-clouds" fill="var(--white)" stroke="var(--ink)" stroke-width="2.5">
-                <path class="cloud c1" d="M512 236 a10 10 0 0 1 16 -8 a12 12 0 0 1 22 4 a8 8 0 0 1 2 16 h-36 a7 7 0 0 1 -4 -12z"/>
-                <path class="cloud c2" d="M568 270 a9 9 0 0 1 14 -7 a11 11 0 0 1 20 4 a7 7 0 0 1 2 14 h-32 a6 6 0 0 1 -4 -11z"/>
-              </g>
-              <g class="win-rain" stroke="#BFE3F2" stroke-width="2" stroke-linecap="round">
-                <path d="M510 190 l-4 10 M530 205 l-4 10 M552 188 l-4 10 M574 210 l-4 10 M596 192 l-4 10 M612 214 l-4 10 M520 240 l-4 10 M545 255 l-4 10 M568 238 l-4 10 M590 258 l-4 10 M606 240 l-4 10"/>
-              </g>
-              <!-- a little city at the bottom; its windows light up at night -->
-              <path class="win-city" d="M503 327 V300 h12 v-14 h10 v14 h8 v-26 h14 v26 h6 v-10 h12 v-18 h9 v28 h10 v-20 h12 v20 h8 v-12 h13 V327Z" fill="#4E6E8A"/>
-              <g class="win-lights" fill="#FFD98A"><rect x="527" y="290" width="3" height="3"/><rect x="537" y="281" width="3" height="3"/><rect x="541" y="292" width="3" height="3"/><rect x="567" y="296" width="3" height="3"/><rect x="571" y="286" width="3" height="3"/><rect x="586" y="300" width="3" height="3"/><rect x="595" y="304" width="3" height="3"/></g>
-              <g class="win-snow" fill="#FFFFFF">
-                <circle class="sf" cx="512" cy="190" r="3"/><circle class="sf" cx="534" cy="210" r="2.4"/><circle class="sf" cx="556" cy="186" r="3.2"/>
-                <circle class="sf" cx="578" cy="204" r="2.2"/><circle class="sf" cx="600" cy="192" r="3"/><circle class="sf" cx="612" cy="214" r="2.4"/>
-                <circle class="sf" cx="522" cy="236" r="2.6"/><circle class="sf" cx="590" cy="240" r="2.8"/>
-              </g>
-              <path class="win-shoot" d="M512 196 l34 14" stroke="#FFF6D8" stroke-width="3" stroke-linecap="round" opacity="0"/>
-              <path class="win-bird" d="M480 230 q6 -6 12 0 q6 -6 12 0" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" opacity="0"/>
-            </g>
-            <path d="M560 183 V327 M503 255 H617" stroke="var(--ink)" stroke-width="5"/>
-            <path class="curtain cur-l" d="M484 166 C506 220 492 280 500 344 L484 344 Z" fill="var(--pink)" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>
-            <path class="curtain cur-r" d="M636 166 C614 220 628 280 620 344 L636 344 Z" fill="var(--pink)" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>
-            <rect x="486" y="333" width="148" height="12" rx="5" fill="var(--mango)" stroke="var(--ink)" stroke-width="4"/>
-            <!-- Chinese New Year lanterns (only shown then, see seasons in content.js) -->
-            <g class="deco deco-cny" aria-hidden="true">
-              <path d="M528 170 v14 M592 170 v14" stroke="var(--ink)" stroke-width="2.5"/>
-              <g><rect x="516" y="184" width="24" height="7" rx="2" fill="var(--mango)" stroke="var(--ink)" stroke-width="2.5"/><ellipse cx="528" cy="204" rx="17" ry="14" fill="#E0475B" stroke="var(--ink)" stroke-width="3"/><path d="M528 191 v26" stroke="var(--ink)" stroke-width="1.5" opacity=".5"/><rect x="520" y="217" width="16" height="6" rx="2" fill="var(--mango)" stroke="var(--ink)" stroke-width="2.5"/><path d="M528 223 v10" stroke="var(--mango)" stroke-width="3"/></g>
-              <g><rect x="580" y="184" width="24" height="7" rx="2" fill="var(--mango)" stroke="var(--ink)" stroke-width="2.5"/><ellipse cx="592" cy="204" rx="17" ry="14" fill="#E0475B" stroke="var(--ink)" stroke-width="3"/><path d="M592 191 v26" stroke="var(--ink)" stroke-width="1.5" opacity=".5"/><rect x="584" y="217" width="16" height="6" rx="2" fill="var(--mango)" stroke="var(--ink)" stroke-width="2.5"/><path d="M592 223 v10" stroke="var(--mango)" stroke-width="3"/></g>
-            </g>
-          </g>
-        </g>
-
         <!-- Hidden star no. 1 (the star hunt, extras.js): peeking out from behind the TV -->
         <g class="hstar hstar-room" data-star="1" role="button" tabindex="0" aria-label="A hidden star!" data-cursor="ooh?">
           <path d="M186 140 l6 13 14 2 -10 10 2 14 -12 -7 -12 7 2 -14 -10 -10 14 -2z" fill="var(--mango)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
@@ -219,6 +173,13 @@
           <path d="M448 96 l3 6 7 1 -5 5 1 7 -6 -3 -6 3 1 -7 -5 -5 7 -1z" fill="var(--mango)" stroke="var(--ink)" stroke-width="2"/>
           <circle class="bulb" cx="440" cy="134" r="4" fill="#E0475B"/><circle class="bulb" cx="458" cy="150" r="4" fill="var(--mango)"/>
           <circle class="bulb" cx="432" cy="160" r="4" fill="#9FD3E6"/><circle class="bulb" cx="466" cy="164" r="4" fill="#F6A5B8"/><circle class="bulb" cx="448" cy="122" r="3.5" fill="#FFFDF8"/>
+        </g>
+
+        <!-- Chinese New Year lanterns on the wall (only shown then, see seasons in content.js) -->
+        <g class="deco deco-cny" aria-hidden="true">
+          <path d="M528 150 v34 M592 150 v34" stroke="var(--ink)" stroke-width="2.5"/>
+          <g><rect x="516" y="184" width="24" height="7" rx="2" fill="var(--mango)" stroke="var(--ink)" stroke-width="2.5"/><ellipse cx="528" cy="204" rx="17" ry="14" fill="#E0475B" stroke="var(--ink)" stroke-width="3"/><path d="M528 191 v26" stroke="var(--ink)" stroke-width="1.5" opacity=".5"/><rect x="520" y="217" width="16" height="6" rx="2" fill="var(--mango)" stroke="var(--ink)" stroke-width="2.5"/><path d="M528 223 v10" stroke="var(--mango)" stroke-width="3"/></g>
+          <g><rect x="580" y="184" width="24" height="7" rx="2" fill="var(--mango)" stroke="var(--ink)" stroke-width="2.5"/><ellipse cx="592" cy="204" rx="17" ry="14" fill="#E0475B" stroke="var(--ink)" stroke-width="3"/><path d="M592 191 v26" stroke="var(--ink)" stroke-width="1.5" opacity=".5"/><rect x="584" y="217" width="16" height="6" rx="2" fill="var(--mango)" stroke="var(--ink)" stroke-width="2.5"/><path d="M592 223 v10" stroke="var(--mango)" stroke-width="3"/></g>
         </g>
 
         <!-- Wall clock: shows the time in Singapore (extras.js). Point at it and Kimi tells you the time. -->
@@ -517,6 +478,7 @@
       <h2 id="book-h" class="book-title">Kimi's sticker book</h2>
       <p class="book-sub"><b class="book-n">0</b> of <span class="book-total">14</span> stickers</p>
       <ul class="book-grid"></ul>
+      <p class="book-cap" aria-live="polite">Tap a sticker to see how to get it</p>
       <button class="btn book-shake" type="button" hidden>Turn on phone shaking</button>
       <button class="star-close book-close" type="button" aria-label="Close" data-cursor="close">×</button>
     </div>
@@ -551,14 +513,14 @@
   <div class="peek" aria-hidden="true"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script src="icons.js?v=1224d"></script>
-  <script src="script.js?v=1224d"></script>
-  <script src="motion.js?v=1224d"></script>
-  <script src="room.js?v=1224d"></script>
-  <script src="ui.js?v=1224d"></script>
-  <script src="extras.js?v=1224d"></script>
-  <script src="journey.js?v=1224d"></script>
-  <script src="views.js?v=1224d"></script>
-  <script src="shared.js?v=1224d"></script>
+  <script src="icons.js?v=1224e"></script>
+  <script src="script.js?v=1224e"></script>
+  <script src="motion.js?v=1224e"></script>
+  <script src="room.js?v=1224e"></script>
+  <script src="ui.js?v=1224e"></script>
+  <script src="extras.js?v=1224e"></script>
+  <script src="journey.js?v=1224e"></script>
+  <script src="views.js?v=1224e"></script>
+  <script src="shared.js?v=1224e"></script>
 </body>
 </html>

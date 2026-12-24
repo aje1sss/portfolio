@@ -98,7 +98,7 @@
     sbtn.addEventListener('click', () => {
       soundOn = !soundOn; try { localStorage.setItem('sound', soundOn ? 'on' : 'off'); } catch (e) {}
       showSound();
-      if (soundOn) { window.sfx('star'); startMusic(); } else stopMusic();
+      if (soundOn) { window.sfx('star'); startMusic(); setTimeout(() => document.dispatchEvent(new CustomEvent('kimi-dance')), 400); } else stopMusic();
     });
   }
   document.addEventListener('click', e => {
@@ -148,8 +148,9 @@
     if (!book) return;
     $('.book-n', book).textContent = got.length; $('.book-total', book).textContent = STK.length;
     $('.book-grid', book).innerHTML = STK.map(([id, icon, name, hint], i) => got.includes(id)
-      ? `<li class="stk on" style="--r:${(i % 2 ? 1 : -1) * (3 + i % 5)}deg"><span class="stk-ic">${icon}</span><b>${name}</b></li>`
-      : `<li class="stk"><span class="stk-ic">?</span><b>${name}</b><small>${hint}</small></li>`).join('');
+      ? `<li><button type="button" class="stk on" data-i="${i}" style="--r:${(i % 2 ? 1 : -1) * (3 + i % 5)}deg"><span class="stk-ic">${icon}</span><b>${name}</b></button></li>`
+      : `<li><button type="button" class="stk" data-i="${i}"><span class="stk-ic">?</span><b>${name}</b><small>${hint}</small></button></li>`).join('');
+    const cap = $('.book-cap', book); if (cap) cap.textContent = 'Tap a sticker to see how to get it';
   };
   let stkQueue = Promise.resolve();
   window.sticker = id => {
@@ -157,6 +158,7 @@
     if (!row || got.includes(id)) return;
     got.push(id); try { localStorage.setItem('stickers', JSON.stringify(got)); } catch (e) {}
     renderBook();
+    if (book && !book.hidden) { window.sfx('star'); return; }   // the book is open: it already shows the new sticker
     stkQueue = stkQueue.then(() => new Promise(res => {   // one little "new sticker" card at a time
       const c = document.createElement('button'); c.type = 'button'; c.className = 'stk-pop';
       c.innerHTML = `<span class="stk-ic">${row[1]}</span><span><small>New sticker!</small><b>${row[2]}</b></span>`;
@@ -183,6 +185,13 @@
   window.openStickerBook = openBook;
   if (bookBtn) bookBtn.addEventListener('click', openBook);
   if (book) {
+    book.addEventListener('click', e => {   // tap a sticker: it wiggles and the line below says how to get it
+      const b = e.target.closest('.stk'); if (!b) return;
+      const [id, icon, name, hint] = STK[+b.dataset.i], have = got.includes(id);
+      $('.book-cap', book).textContent = have ? `${icon} ${name}: you got it by "${hint}"` : `${name}: ${hint}`;
+      window.sfx(have ? 'pop' : 'squeak');
+      if (G && !reduce) G.fromTo(b, { rotation: -8, scale: 1.08 }, { rotation: 0, scale: 1, duration: .5, ease: 'elastic.out(1, .4)', clearProps: 'transform' });
+    });
     $('.book-close', book).addEventListener('click', closeBook);
     book.addEventListener('click', e => { if (e.target === book) closeBook(); });
     addEventListener('keydown', e => { if (e.key === 'Escape' && !book.hidden) closeBook(); });

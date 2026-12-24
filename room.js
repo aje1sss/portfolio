@@ -16,13 +16,13 @@
     ['.shelf', -720, 170], ['.vase', -720, 170], ['.shards', -720, 170], ['[data-label="easel"]', -310, 130],
     ['.kimi', -320, 170], ['[data-label="postbox"]', -665, 130], ['[data-label="suitcase"]', -590, 440],
     ['.plant', 90, 430], ['.ball', -26, 430], ['[data-label="journey"]', -135, 425],
-    ['.clock', -565, 10], ['.lamp', -720, 170], ['.window', -405, 160], ['.hstar-room', -110, -110],
+    ['.clock', -565, 10], ['.lamp', -720, 170], ['.hstar-room', -110, -110], ['.deco-cny', -405, 160],
     ['.deco-tree', -110, -110], ['.hatrack', -720, 170], ['.snacks', -60, 175]];
   // On wide screens the furniture spreads out to use the empty space at the sides: [what, how far it moves out]
   // (-1 = all the way to the left edge, 1 = all the way to the right edge, 0 = stays put)
   const wideSpread = { '[data-label="tv"]': -.6, '.plant': -.75, '[data-label="journey"]': -.6, '.ball': -.4, '[data-label="easel"]': -.3,
     '[data-label="frame"]': .4, '.shelf': .6, '.vase': .6, '.shards': .6, '[data-label="suitcase"]': .3, '[data-label="postbox"]': .7,
-    '.clock': .2, '.lamp': .6, '.window': -.25, '.hstar-room': -.6, '.deco-tree': -.6, '.hatrack': .6 };
+    '.clock': .2, '.lamp': .6, '.hstar-room': -.6, '.deco-cny': -.25, '.deco-tree': -.6, '.hatrack': .6 };
   const spot = new Map();   // element -> how far it has been moved sideways
   let roomW = 1600, visL = 0, visR = 1600, lastP = null;
   const wraps = phoneSpots.map(([q, dx, dy]) => {
@@ -54,6 +54,8 @@
   const minX = (el, b) => visL + 10 - b.x - spot.get(el), maxX = (el, b) => visR - 10 - (b.x + b.width) - spot.get(el);
   scene.addEventListener('dragstart', e => e.preventDefault());
   const kimi = $('.kimi'), vase = $('.vase'), shards = $('.shards'), ball = $('.ball');
+  // Kimi (and her speech bubble) is drawn last, so furniture never covers her or what she says
+  scene.appendChild(kimi.parentNode === scene ? kimi : kimi.parentNode);
   let broken = false;
 
   // where each item normally rests
@@ -64,11 +66,23 @@
   });
 
   $$('.drag', scene).forEach(el => {
-    let sx, sy, ox, oy, moved = false, lastX = 0, lastT = 0, vx = 0;
+    let sx, sy, ox, oy, moved = false, lastX = 0, lastT = 0, vx = 0, backT;
     const info = home.get(el);
+    // on phones the room is small, so anything you move slides back to its own spot after a few seconds (no overlaps)
+    const backHome = () => {
+      clearTimeout(backT);
+      if (!phone.matches) return;
+      if (el === kimi) { if (window.kimiHomeLater) window.kimiHomeLater(4000); return; }
+      backT = setTimeout(() => {
+        if (el.dataset.dragged || (el === vase && broken)) return;
+        gsap.to(el, { x: 0, y: 0, rotation: 0, duration: .9, ease: 'power2.inOut' });
+        if (el === ball) gsap.to($('.ball-spin'), { rotation: 0, duration: .9, ease: 'power2.inOut' });
+      }, 4000);
+    };
 
     el.addEventListener('pointerdown', e => {
       if (e.button !== 0 || (el === vase && broken)) return;
+      clearTimeout(backT);
       el.setPointerCapture(e.pointerId);
       gsap.killTweensOf(el);
       sx = e.clientX; sy = e.clientY; ox = gsap.getProperty(el, 'x'); oy = gsap.getProperty(el, 'y');
@@ -106,8 +120,8 @@
       gsap.to(el, { x: tx, duration: .6, ease: 'power2.out' });
       gsap.to(el, { y: ground, rotation: 0, duration: gsap.utils.clamp(.25, .8, Math.sqrt(Math.max(1, dist)) / 26),
         ease: fragile ? 'power2.in' : 'bounce.out', onComplete: () => {
-          if (fragile) smash();
-          else if (el === kimi) {
+          if (fragile) smash(); else backHome();
+          if (el === kimi && !fragile) {
             say(pick(K.landed || ['boing!']));
             const pic0 = kimi.classList.contains('has-img') ? $('.kimi-img') : $('.kimi-doodle');   // squash on landing
             const pic = pic0.closest('.k-body') || pic0;
@@ -162,6 +176,8 @@
     gsap.timeline().to(ball, { y: -160, duration: .35, ease: 'power2.out' }).to(ball, { y: 0, duration: .9, ease: 'bounce.out' });
     gsap.to($('.ball-spin'), { rotation: tx * 1.7, duration: 1.3, ease: 'power2.out', transformOrigin: '50% 50%' });
     if (Math.random() < .3) say('nice kick!');
+    if (phone.matches) gsap.to(ball, { x: 0, duration: 1.2, delay: 3.5, ease: 'power2.inOut', overwrite: false,
+      onStart: () => gsap.to($('.ball-spin'), { rotation: 0, duration: 1.2, ease: 'power2.inOut' }) });   // rolls back home on phones
   });
 
   // ---- the vase breaks ----

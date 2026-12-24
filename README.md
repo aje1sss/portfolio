@@ -43,29 +43,27 @@ probably missing on the line you changed.
   tabs at the top jump to The brief / What I did / What happened.
 - **404.html:** the page people see if they open a link that doesn't exist (Kimi with a map).
 
-- **The window:** shows the real sky over Singapore right now (sunrise, day, sunset or stars) and the live
-  weather (rain, clouds, storms) from Open-Meteo, a free weather service. Click it for a bird or a shooting star.
 - **Kimi:** stroke her with the mouse for hearts, click her 5 times fast and she gets dizzy, leave the room
-  alone for about 20 seconds and she naps, and type k-i-m-i anywhere for a dance.
+  alone for about 20 seconds and she naps. Turning the music on (or typing k-i-m-i) makes her dance.
 - **Hidden stars:** 5 stars are hidden around the site (room, designs, videos, about, say hello). A counter
   shows how many you've found; click it for a hint. Find all 5 for confetti and a card with your resume.
 - **Counting numbers:** results like 4.4M and 3,000+ count up when they come into view.
 - **Copying the email** sends a little letter flying into a postbox.
 - **Sparkles** pop out wherever anyone clicks.
 
-Their words are in content.js under `kimi:` (pet, dizzy, wake, dance, window) and `stars:`.
+Their words are in content.js under `kimi:` (pet, dizzy, wake, dance) and `stars:`.
 
 These all live in `extras.js` (room), `shared.js` (sounds) and the bottom of `style.css`.
 To take one out, ask Claude, or delete its block (each starts with a `----------` line).
 
-**After changing a .js or .css file:** in index.html, case.html and 404.html the file names end in `?v=1224d`.
+**After changing a .js or .css file:** in index.html, case.html and 404.html the file names end in `?v=1224e`.
 Change that number (to anything new, e.g. the date) so visitors' browsers fetch the new file instead of an old saved copy.
 
 **Magnifying glass cursor:** in `shared.js`, `ZOOM = 2` sets how much it zooms in.
 
 ## Even more Kimi fun (added 24 Dec 2026)
 
-- **Seasons:** Kimi wears a Santa hat and snow falls in December, a party hat for New Year, lanterns in the window for Chinese New Year. The dates are in `content.js` under `seasons`. Chinese New Year moves every year, so update its dates. To add your birthday, fill in `from` and `to` on the birthday line (for example `"07-14"`).
+- **Seasons:** Kimi wears a Santa hat and snow falls in December, a party hat for New Year, red lanterns on the wall for Chinese New Year. The dates are in `content.js` under `seasons`. Chinese New Year moves every year, so update its dates. To add your birthday, fill in `from` and `to` on the birthday line (for example `"07-14"`).
 - **Hat rack** (under the shelf): each click gives Kimi the next hat (beret, chef, graduation cap, bucket hat, crown, none). Visitors' choices are remembered on their own device. Kimi's lines for each hat are in `content.js` under `fun.hats`.
 - **Tap the floor:** Kimi waddles to that spot. On phones she walks back to her place after a few seconds so she never covers anything.
 - **Snack plate** (on the floor): drag the dumpling or bubble tea to Kimi, or tap one and she walks over to eat it. After 4 snacks she gets full and naps. Lines: `fun.yum`, `fun.full`.
@@ -94,3 +92,5 @@ To update it later: open the repository, click **Add file → Upload files**, dr
 commit. They replace the old ones.
 
 Cost: free. Anything in this folder becomes public, including your email address and the resume PDF.
+
+On phones, anything you drag (or Kimi after a walk) slides back to its own spot after a few seconds, so nothing stays on top of anything else. In the sticker book, tapping a sticker shows how to get it.
