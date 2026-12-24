@@ -135,6 +135,8 @@
     };
     el.addEventListener('pointerup', drop);
     el.addEventListener('pointercancel', drop);
+    // iPhones: stop Safari from treating an upward drag as scrolling the page, so you can lift things up
+    el.addEventListener('touchmove', e => { if (e.cancelable) e.preventDefault(); }, { passive: false });
     // a drag shouldn't count as a click on links
     el.addEventListener('click', e => { if (el.dataset.dragged) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
   });

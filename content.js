@@ -75,12 +75,8 @@ window.SITE = {
     dizzy: "woah... so dizzy @_@",
     // Leave the room alone for a bit and Kimi naps. Moving the mouse wakes her up.
     wake: ["huh?! i'm awake!", "i wasn't sleeping...", "oh hi again!"],
-    // Type k-i-m-i anywhere on the site
-    dance: "♪ kimi kimi kimi ♪",
-    // The window shows the real sky in Singapore. {temp} = temperature, {sky} = the weather.
-    window: "{temp} and {sky} in singapore",
-    windowWish: "a shooting star! make a wish",
-    windowBird: "tweet tweet!"
+    // Turn the music on (or type k-i-m-i on a computer) and Kimi dances
+    dance: "♪ kimi kimi kimi ♪"
   },
 
   /* Kimi's extra fun (the hat rack, snacks, walking, shaking, the postbox letter) */
@@ -176,7 +172,7 @@ window.SITE = {
       year: "2025",
       result: "4.4M views on one episode",
       brief: "A Korean BBQ restaurant in Singapore's business district wanted more people to find it online.",
-      did: "I produced a dating series set at the restaurant, made for TikTok and Instagram.",   // add more detail about the idea here
+      did: "I produced a blind-date series set around the restaurant for TikTok and Instagram: blindfolded first meetings, \"are you single?\" street interviews, a cliffhanger at the end of every part, and timely hooks like free soju for Lady Gaga ticket holders.",   // add more detail about the idea here
       outcome: "Episodes averaged 100K views and one hit 4.4M, with 140K+ engagements on Instagram. Across the account we added 6M+ views and 3,000+ followers.",
       images: [
         { src: "images/ph-bd-ep1.jpg", caption: "Episode 1 on TikTok: 836K views" },
@@ -313,10 +309,10 @@ window.SITE = {
   },
   videosIntro: "Short videos from my campaigns, with what I did on each. Swipe up on the phone for the next one, tap to play it, or open the campaign for the full story.",
   videos: [
-    { title: "Blind Date in CBD, episode 4", role: "I storyboarded and produced this episode for the restaurant.", campaign: "blind-date", from: "AJOOMMA Korean BBQ", platform: "tiktok", stat: "1.3M views", link: "https://www.tiktok.com/@ajoommabbq/video/7504641129237744903", file: "", cover: "images/ph-bd-ep4.jpg" },
-    { title: "Blind Date in CBD, episode 1", role: "I storyboarded and produced this episode for the restaurant.", campaign: "blind-date", from: "AJOOMMA Korean BBQ", platform: "tiktok", stat: "836K views", link: "https://www.tiktok.com/@ajoommabbq/video/7520597712018967816", file: "", cover: "images/ph-bd-ep1.jpg" },
-    { title: "Blind date: fruity vibes", role: "I storyboarded and produced this episode for the restaurant.", campaign: "blind-date", from: "AJOOMMA Korean BBQ", platform: "tiktok", stat: "787K views", link: "https://www.tiktok.com/@ajoommabbq/video/7528391268968320263", file: "", cover: "images/ph-bd-fruity.jpg" },
-    { title: "Fastpoke Mart x @ashleyowq_", role: "I set up this creator collab for the shop's opening week.", campaign: "fastpoke", from: "Fastpoke Mart opening", platform: "tiktok", stat: "29.9K views", link: "https://www.tiktok.com/@ashleyowq_/video/7564607743928093973", file: "", cover: "images/ph-fp-creator.jpg" }
+    { title: "Ep. 4: \"are you single?\"", role: "The series' biggest episode. I built it around one street question and timed it to Lady Gaga's concert week: show your ticket, get soju on the house.", campaign: "blind-date", from: "AJOOMMA Korean BBQ", platform: "tiktok", stat: "1.3M views", link: "https://www.tiktok.com/@ajoommabbq/video/7504641129237744903", file: "", cover: "images/ph-bd-ep4.jpg" },
+    { title: "Ep. 1: the first blind date", role: "Where it all started. Two strangers say yes to a date before they've seen each other. I storyboarded the format, from the blindfolds to the part 2 cliffhanger.", campaign: "blind-date", from: "AJOOMMA Korean BBQ", platform: "tiktok", stat: "836K views", link: "https://www.tiktok.com/@ajoommabbq/video/7520597712018967816", file: "", cover: "images/ph-bd-ep1.jpg" },
+    { title: "The \"fruity\" vibe check", role: "Her type? Someone \"fruity\". A blindfolded walk, one question: will he pass, or is he giving plain water? Ending on a cliffhanger kept viewers coming back for part 2.", campaign: "blind-date", from: "AJOOMMA Korean BBQ", platform: "tiktok", stat: "787K views", link: "https://www.tiktok.com/@ajoommabbq/video/7528391268968320263", file: "", cover: "images/ph-bd-fruity.jpg" },
+    { title: "Fastpoke Mart x @ashleyowq_", role: "Instead of another ad, I brought in local Pokémon creator @ashleyowq_ to show her own followers around the new shop in its opening week.", campaign: "fastpoke", from: "Fastpoke Mart opening", platform: "tiktok", stat: "29.9K views", link: "https://www.tiktok.com/@ashleyowq_/video/7564607743928093973", file: "", cover: "images/ph-fp-creator.jpg" }
   ],
 
   /* "My journey": the climbing game. Kimi jumps up, and every big platform is one chapter.
