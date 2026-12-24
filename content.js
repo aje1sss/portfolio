@@ -66,7 +66,35 @@ window.SITE = {
     },
     // The clock on the wall. {time} becomes the time in Singapore.
     clock: "it's {time} in singapore",
-    clockLate: "{time} here... angel's asleep"   // used between midnight and 6am
+    clockLate: "{time} here... angel's asleep",  // used between midnight and 6am
+    // Stroke Kimi with the mouse (or tap on phones) and hearts float up
+    pet: ["hehe that tickles", "more pets pls", "best day ever", "you're nice"],
+    // Click Kimi lots of times quickly
+    dizzy: "woah... so dizzy @_@",
+    // Leave the room alone for a bit and Kimi naps. Moving the mouse wakes her up.
+    wake: ["huh?! i'm awake!", "i wasn't sleeping...", "oh hi again!"],
+    // Type k-i-m-i anywhere on the site
+    dance: "♪ kimi kimi kimi ♪",
+    // The window shows the real sky in Singapore. {temp} = temperature, {sky} = the weather.
+    window: "{temp} and {sky} in singapore",
+    windowWish: "a shooting star! make a wish",
+    windowBird: "tweet tweet!"
+  },
+
+  /* Hidden stars: 5 little stars are hidden around the site */
+  stars: {
+    found: "{n} of 5 stars found!",
+    again: "you already found this one",
+    hints: {
+      1: "hint: look around the TV in the room",
+      2: "hint: peek at the designs",
+      3: "hint: the videos page hides one",
+      4: "hint: check the about page",
+      5: "hint: scroll to 'say hello'"
+    },
+    allTitle: "You found all 5 stars!",
+    allText: "Kimi is very impressed. Angel notices the small details like this too.",
+    reset: "Hide them again"
   },
 
   /* The choices on the opening screen */

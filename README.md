@@ -42,10 +42,22 @@ probably missing on the line you changed.
   tabs at the top jump to The brief / What I did / What happened.
 - **404.html:** the page people see if they open a link that doesn't exist (Kimi with a map).
 
+- **The window:** shows the real sky over Singapore right now (sunrise, day, sunset or stars) and the live
+  weather (rain, clouds, storms) from Open-Meteo, a free weather service. Click it for a bird or a shooting star.
+- **Kimi:** stroke her with the mouse for hearts, click her 5 times fast and she gets dizzy, leave the room
+  alone for about 20 seconds and she naps, and type k-i-m-i anywhere for a dance.
+- **Hidden stars:** 5 stars are hidden around the site (room, designs, videos, about, say hello). A counter
+  shows how many you've found; click it for a hint. Find all 5 for confetti and a card with your resume.
+- **Counting numbers:** results like 4.4M and 3,000+ count up when they come into view.
+- **Copying the email** sends a little letter flying into a postbox.
+- **Sparkles** pop out wherever anyone clicks.
+
+Their words are in content.js under `kimi:` (pet, dizzy, wake, dance, window) and `stars:`.
+
 These all live in `extras.js` (room), `shared.js` (sounds) and the bottom of `style.css`.
 To take one out, ask Claude, or delete its block (each starts with a `----------` line).
 
-**After changing a .js or .css file:** in index.html, case.html and 404.html the file names end in `?v=1224`.
+**After changing a .js or .css file:** in index.html, case.html and 404.html the file names end in `?v=1224b`.
 Change that number (to anything new, e.g. the date) so visitors' browsers fetch the new file instead of an old saved copy.
 
 **Magnifying glass cursor:** in `shared.js`, `ZOOM = 2` sets how much it zooms in.

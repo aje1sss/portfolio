@@ -29,7 +29,15 @@
     click:  () => tone(1400, 700, .05, 'square', .05),
     tick:   () => { tone(1800, 1700, .03, 'square', .04); tone(1500, 1400, .03, 'square', .04, .12); },
     crash:  () => { noise(.4, .5, 2600); tone(800, 180, .3, 'triangle', .1); },
-    whoosh: () => noise(.45, .35, 700)
+    whoosh: () => noise(.45, .35, 700),
+    heart:  () => { tone(880, 1320, .12, 'sine', .1); tone(1320, 1760, .12, 'sine', .08, .09); },
+    star:   () => [784, 988, 1175, 1568].forEach((f, i) => tone(f, f * 1.01, .18, 'triangle', .1, i * .07)),
+    win:    () => [523, 659, 784, 1047, 784, 1047].forEach((f, i) => tone(f, f, i === 5 ? .5 : .16, 'triangle', .12, i * .13)),
+    dizzy:  () => { for (let i = 0; i < 5; i++) tone(600 + (i % 2) * 300, 500 + (i % 2) * 300, .12, 'sine', .08, i * .1); },
+    tweet:  () => { tone(2200, 3200, .07, 'sine', .07); tone(2400, 3400, .07, 'sine', .07, .12); },
+    wish:   () => [1568, 1976, 2349, 2637, 3136].forEach((f, i) => tone(f, f, .3, 'sine', .05, i * .06)),
+    mail:   () => { noise(.25, .25, 1200); tone(1047, 1047, .35, 'sine', .12, .3); tone(1319, 1319, .5, 'sine', .1, .42); },
+    yawn:   () => tone(420, 200, .9, 'sine', .08)
   };
   window.sfx = name => {
     if (!soundOn || !SOUNDS[name]) return;
@@ -58,6 +66,94 @@
     if (!t || t === sbtn || t.closest('.con-wrap')) return;     // the game has its own sounds
     window.sfx(t.matches('.ball') ? 'boing' : t.matches('.kimi') ? 'squeak' : t.matches('.lamp') ? 'click' : t.matches('.clock') ? 'tick' : 'pop');
   }, true);
+
+  /* ---------- Confetti and sparkles (used by the star hunt, Kimi's dance, the postbox...) ---------- */
+  const COLORS = ['#F2C46B', '#F6A5B8', '#2C6E8E', '#8FB39A', '#FFFDF8', '#E0475B', '#9FD3E6'];
+  const SHAPES = ['♥', '✦', '★', '●', '■'];
+  const bit = (x, y, ch, size, color) => {
+    const b = document.createElement('span'); b.className = 'fx-bit'; b.textContent = ch;
+    Object.assign(b.style, { left: x + 'px', top: y + 'px', fontSize: size + 'px', color }); document.body.appendChild(b); return b;
+  };
+  const rnd = (a, b) => a + Math.random() * (b - a), pickOne = a => a[Math.floor(Math.random() * a.length)];
+  // A little burst of hearts and sparkles at a point on the screen
+  window.burst = (x, y, n = 8, chars = SHAPES, spread = 70) => {
+    if (!G || reduce) return;
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * Math.PI * 2, d = rnd(spread * .4, spread);
+      const b = bit(x, y, pickOne(chars), rnd(10, 20), pickOne(COLORS));
+      G.fromTo(b, { x: 0, y: 0, scale: .3, rotation: 0 }, { x: Math.cos(a) * d, y: Math.sin(a) * d - 20, scale: 1, rotation: rnd(-180, 180), duration: rnd(.5, .9), ease: 'power2.out' });
+      G.to(b, { opacity: 0, duration: .35, delay: rnd(.45, .7), onComplete: () => b.remove() });
+    }
+  };
+  // Confetti raining down from the top of the screen (or shooting out from a point)
+  window.confetti = (n = 80, x, y) => {
+    if (!G || reduce) return;
+    for (let i = 0; i < n; i++) {
+      const fromTop = x === undefined, sx = fromTop ? rnd(0, innerWidth) : x, sy = fromTop ? -30 : y;
+      const b = bit(sx, sy, pickOne(SHAPES), rnd(12, 26), pickOne(COLORS));
+      const dur = rnd(1.8, 3.2);
+      G.to(b, { x: fromTop ? rnd(-80, 80) : rnd(-260, 260), y: fromTop ? innerHeight + 60 : rnd(-320, -120), rotation: rnd(-540, 540), duration: fromTop ? dur : .7, ease: fromTop ? 'none' : 'power2.out', delay: fromTop ? rnd(0, .8) : 0,
+        onComplete: () => fromTop ? b.remove() : G.to(b, { y: innerHeight - sy + 60, duration: rnd(1.2, 2), ease: 'power1.in', onComplete: () => b.remove() }) });
+    }
+  };
+
+  // Every click or tap on the page makes a tiny burst of sparkles
+  document.addEventListener('pointerdown', e => {
+    if (e.button || (e.target.closest && e.target.closest('input, textarea, select, .con-wrap, .jr-play'))) return;
+    window.burst(e.clientX, e.clientY, 6, ['✦', '♥', '●'], 42);
+  }, { passive: true });
+
+  // Type "kimi" anywhere and Kimi dances
+  let typed = '';
+  document.addEventListener('keydown', e => {
+    if (e.target.closest && e.target.closest('input, textarea, [contenteditable]')) return;
+    if (e.key.length !== 1) return;
+    typed = (typed + e.key.toLowerCase()).slice(-4);
+    if (typed === 'kimi') { typed = ''; document.dispatchEvent(new CustomEvent('kimi-dance')); if (!document.querySelector('.scene')) { window.confetti(60, innerWidth / 2, innerHeight * .7); window.sfx('win'); } }
+  });
+
+  /* ---------- Numbers count up when they scroll into view (4.4M, 140K+, 3,000+...) ---------- */
+  const NUM = /(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)(\s?[KM](?![a-z]))?(\+)?/g;
+  const fmt = (v, dec, comma) => { const s = v.toFixed(dec); return comma ? Number(s).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) : s; };
+  const wrapNumbers = el => {
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(node => {
+      const text = node.textContent; let last = 0, frag = null;
+      text.replace(NUM, (m, num, suf, plus, at) => {
+        const after = text.slice(at + m.length, at + m.length + 2), val = parseFloat(num.replace(/,/g, ''));
+        const isYear = !suf && !plus && !num.includes(',') && val >= 1900 && val <= 2100;
+        const worth = suf || plus || num.includes(',') || val >= 20;
+        if (/^(st|nd|rd|th)/i.test(after) || isYear || !worth) return m;
+        frag = frag || document.createDocumentFragment();
+        frag.appendChild(document.createTextNode(text.slice(last, at)));
+        const s = document.createElement('span'); s.className = 'count';
+        s.dataset.to = val; s.dataset.dec = (num.split('.')[1] || '').length; s.dataset.comma = num.includes(',') ? 1 : '';
+        s.textContent = num; frag.appendChild(s);
+        frag.appendChild(document.createTextNode((suf || '') + (plus || '')));
+        last = at + m.length; return m;
+      });
+      if (frag) { frag.appendChild(document.createTextNode(text.slice(last))); node.replaceWith(frag); }
+    });
+  };
+  const runCount = s => {
+    if (s.dataset.done) return; s.dataset.done = 1;
+    const to = +s.dataset.to, dec = +s.dataset.dec, comma = !!s.dataset.comma, t0 = performance.now(), dur = 1500;
+    s.classList.add('counting');
+    const step = now => {
+      const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      s.textContent = fmt(to * e, dec, comma);
+      if (p < 1) requestAnimationFrame(step); else { s.textContent = fmt(to, dec, comma); s.classList.remove('counting'); s.classList.add('counted'); }
+    };
+    requestAnimationFrame(step);
+  };
+  window.countUp = (sel = '.case-result, .c-outcome, .watch-txt small, .work-result, .phone-stat') => {
+    if (reduce || !('IntersectionObserver' in window)) return;
+    document.querySelectorAll(sel).forEach(el => { if (!el.dataset.wrapped) { el.dataset.wrapped = 1; wrapNumbers(el); } });
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { runCount(e.target); io.unobserve(e.target); } }), { threshold: .6 });
+    document.querySelectorAll('.count:not([data-done])').forEach(s => io.observe(s));
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => window.countUp()); else window.countUp();
 
   /* ---------- Bubble cursor (mouse only) ---------- */
   const cur = $('.cursor');
