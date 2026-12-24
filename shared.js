@@ -5,65 +5,105 @@
   const fine = matchMedia('(pointer: fine)').matches;
   const G = window.gsap;
 
-  /* ---------- Sound effects: off until the visitor presses the speaker button in the top bar ----------
-     The sounds are made by the browser itself (no sound files). The choice is remembered on that device. */
-  let ac = null, soundOn = false;
+  /* ---------- Sound: a cute game tune and soft click sounds ----------
+     Off until the visitor presses the speaker button in the top bar (the choice is remembered on that device).
+     Everything is made by the browser itself, so there are no sound files. The tune's notes are in MELODY below. */
+  let ac = null, master = null, sfxBus = null, musicBus = null, soundOn = false;
   try { soundOn = localStorage.getItem('sound') === 'on'; } catch (e) {}
-  const tone = (f1, f2, dur, type = 'sine', vol = .12, delay = 0) => {
-    const t = ac.currentTime + delay, o = ac.createOscillator(), g = ac.createGain();
-    o.type = type; o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(f2, t + dur);
-    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
-    o.connect(g).connect(ac.destination); o.start(t); o.stop(t + dur + .02);
+  const setup = () => {
+    if (ac) return true;
+    try {
+      if (navigator.audioSession) navigator.audioSession.type = 'playback';   // lets iPhones play it even on silent
+      ac = new (window.AudioContext || window.webkitAudioContext)();
+      const soft = ac.createBiquadFilter(); soft.type = 'lowpass'; soft.frequency.value = 3800;   // takes the harsh edge off
+      master = ac.createGain(); master.gain.value = .9; master.connect(soft).connect(ac.destination);
+      sfxBus = ac.createGain(); sfxBus.gain.value = .7; sfxBus.connect(master);
+      musicBus = ac.createGain(); musicBus.gain.value = .55; musicBus.connect(master);
+      return true;
+    } catch (e) { return false; }
   };
-  const noise = (dur, vol, freq) => {
-    const len = Math.floor(ac.sampleRate * dur), buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0);
-    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
-    const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
-    s.buffer = buf; f.type = 'bandpass'; f.frequency.value = freq; g.gain.value = vol;
-    s.connect(f).connect(g).connect(ac.destination); s.start();
+  // One soft note: gentle start and fade so it never clicks or bangs
+  const note = (f1, f2, dur, type = 'sine', vol = .12, delay = 0, bus = sfxBus) => {
+    const t = ac.currentTime + delay, o = ac.createOscillator(), g = ac.createGain();
+    o.type = type; o.frequency.setValueAtTime(f1, t); if (f2 !== f1) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(g).connect(bus); o.start(t); o.stop(t + dur + .03);
   };
   const SOUNDS = {
-    pop:    () => tone(500, 900, .09, 'sine', .16),
-    squeak: () => { tone(900, 1500, .1, 'triangle', .1); tone(1200, 1700, .08, 'triangle', .08, .1); },
-    boing:  () => tone(320, 110, .4, 'sine', .2),
-    click:  () => tone(1400, 700, .05, 'square', .05),
-    tick:   () => { tone(1800, 1700, .03, 'square', .04); tone(1500, 1400, .03, 'square', .04, .12); },
-    crash:  () => { noise(.4, .5, 2600); tone(800, 180, .3, 'triangle', .1); },
-    whoosh: () => noise(.45, .35, 700),
-    heart:  () => { tone(880, 1320, .12, 'sine', .1); tone(1320, 1760, .12, 'sine', .08, .09); },
-    star:   () => [784, 988, 1175, 1568].forEach((f, i) => tone(f, f * 1.01, .18, 'triangle', .1, i * .07)),
-    win:    () => [523, 659, 784, 1047, 784, 1047].forEach((f, i) => tone(f, f, i === 5 ? .5 : .16, 'triangle', .12, i * .13)),
-    dizzy:  () => { for (let i = 0; i < 5; i++) tone(600 + (i % 2) * 300, 500 + (i % 2) * 300, .12, 'sine', .08, i * .1); },
-    tweet:  () => { tone(2200, 3200, .07, 'sine', .07); tone(2400, 3400, .07, 'sine', .07, .12); },
-    wish:   () => [1568, 1976, 2349, 2637, 3136].forEach((f, i) => tone(f, f, .3, 'sine', .05, i * .06)),
-    mail:   () => { noise(.25, .25, 1200); tone(1047, 1047, .35, 'sine', .12, .3); tone(1319, 1319, .5, 'sine', .1, .42); },
-    yawn:   () => tone(420, 200, .9, 'sine', .08)
+    pop:    () => { note(520, 1040, .09, 'sine', .14); note(780, 1400, .07, 'sine', .07, .05); },     // bubbly bloop
+    squeak: () => { note(880, 1320, .08, 'triangle', .09); note(1100, 1650, .1, 'triangle', .08, .09); },   // squeaky toy
+    boing:  () => { note(220, 560, .12, 'triangle', .14); note(560, 260, .3, 'triangle', .1, .11); },
+    click:  () => note(1250, 1150, .05, 'sine', .08),
+    tick:   () => { note(1600, 1600, .04, 'sine', .06); note(1200, 1200, .04, 'sine', .06, .15); },
+    crash:  () => [660, 520, 392, 330].forEach((f, i) => note(f, f * .97, .16, 'triangle', .1, i * .11)),   // "uh-oh!"
+    whoosh: () => [523, 659, 784, 1047].forEach((f, i) => note(f, f, .14, 'sine', .07, i * .045)),          // sparkly swoosh
+    heart:  () => { note(880, 1320, .12, 'sine', .09); note(1320, 1760, .12, 'sine', .07, .09); },
+    star:   () => [784, 988, 1175, 1568].forEach((f, i) => note(f, f, .2, 'triangle', .09, i * .07)),
+    win:    () => [523, 659, 784, 1047, 784, 1047].forEach((f, i) => note(f, f, i === 5 ? .5 : .16, 'triangle', .1, i * .13)),
+    dizzy:  () => { for (let i = 0; i < 6; i++) note(700 + (i % 2) * 250, 650 + (i % 2) * 250, .1, 'sine', .07, i * .09); },
+    tweet:  () => { note(2200, 3000, .07, 'sine', .06); note(2400, 3200, .07, 'sine', .06, .12); },
+    wish:   () => [1568, 1976, 2349, 2637, 3136].forEach((f, i) => note(f, f, .3, 'sine', .045, i * .06)),
+    mail:   () => { note(1047, 1047, .3, 'sine', .1); note(1319, 1319, .45, 'sine', .09, .16); },     // ding-dong
+    yawn:   () => note(440, 220, .9, 'sine', .07),
+    land:   () => { note(320, 160, .14, 'sine', .14); note(660, 990, .08, 'sine', .06, .12); }        // boop!
   };
   window.sfx = name => {
-    if (!soundOn || !SOUNDS[name]) return;
-    try {
-      // iPhones mute website sounds when the silent switch is on; this lets the sounds play once the visitor turns them on
-      if (navigator.audioSession) navigator.audioSession.type = 'playback';
-      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
-      if (ac.state === 'suspended') ac.resume().then(SOUNDS[name]); else SOUNDS[name]();
-    } catch (e) {}
+    if (!soundOn || !SOUNDS[name] || !setup()) return;
+    try { if (ac.state === 'suspended') ac.resume().then(SOUNDS[name]); else SOUNDS[name](); } catch (e) {}
   };
+
+  /* The background tune: a little 8-bar loop. Numbers are piano keys (60 = middle C, 72 = the C above), 0 = rest.
+     Each bar has 8 steps. To change the tune, change the numbers; to change the speed, change BEAT. */
+  const BEAT = .3;   // seconds per step
+  const MELODY = [
+    72, 0, 76, 0, 79, 76, 74, 72,   76, 0, 72, 0, 69, 0, 72, 74,
+    72, 0, 69, 72, 77, 0, 76, 74,   74, 0, 71, 74, 79, 0, 0, 0,
+    72, 76, 79, 84, 81, 79, 76, 79,  81, 0, 79, 76, 72, 0, 76, 0,
+    74, 77, 81, 77, 74, 0, 72, 74,   71, 74, 79, 0, 74, 0, 0, 0
+  ];
+  const CHORDS = [[48, 60, 64, 67], [45, 57, 60, 64], [41, 60, 65, 69], [43, 59, 62, 67],
+                  [48, 60, 64, 67], [45, 57, 60, 64], [50, 62, 65, 69], [43, 59, 62, 67]];   // [bass, then chord notes]
+  const hz = m => 440 * Math.pow(2, (m - 69) / 12);
+  let musicTimer = null, step = 0, nextT = 0;
+  const playStep = (s, t) => {
+    const bar = Math.floor(s / 8) % 8, i = s % 8, ch = CHORDS[bar], d = t - ac.currentTime;
+    const m = MELODY[s % 64]; if (m) note(hz(m), hz(m), BEAT * 1.6, 'square', .028, d, musicBus);    // chiptune lead
+    if (i === 0 || i === 4) note(hz(ch[0]), hz(ch[0]), BEAT * 1.8, 'triangle', .11, d, musicBus);     // bass
+    else { const a = ch[1 + (i % 3)]; note(hz(a), hz(a), BEAT * .9, 'triangle', .035, d, musicBus); } // twinkly chords
+    if (i === 2 || i === 6) note(2600, 2400, .03, 'sine', .012, d, musicBus);                          // tiny tick
+  };
+  const startMusic = () => {
+    if (musicTimer || !soundOn || !setup()) return;
+    if (ac.state === 'suspended') ac.resume();
+    nextT = ac.currentTime + .1;
+    musicTimer = setInterval(() => {   // plans the next few notes ahead so the tune stays smooth
+      while (nextT < ac.currentTime + .25) { playStep(step, nextT); step++; nextT += BEAT; }
+    }, 50);
+  };
+  const stopMusic = () => { clearInterval(musicTimer); musicTimer = null; };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stopMusic(); else startMusic(); });
+  // Browsers only allow sound after a tap or click, so if sound was left on, the tune starts on the first tap
+  ['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, () => startMusic(), { once: true }));
+
   const sbtn = $('.nav-sound');
   const showSound = () => {
     if (!sbtn) return;
     sbtn.classList.toggle('on', soundOn); sbtn.setAttribute('aria-pressed', soundOn);
-    sbtn.dataset.cursor = soundOn ? 'sound off' : 'sound on';
+    sbtn.dataset.cursor = soundOn ? 'sound off' : 'music on';
+    sbtn.setAttribute('aria-label', soundOn ? 'Turn music and sounds off' : 'Turn music and sounds on');
   };
   if (sbtn) {
     showSound();
     sbtn.addEventListener('click', () => {
       soundOn = !soundOn; try { localStorage.setItem('sound', soundOn ? 'on' : 'off'); } catch (e) {}
-      showSound(); window.sfx('pop');
+      showSound();
+      if (soundOn) { window.sfx('star'); startMusic(); } else stopMusic();
     });
   }
   document.addEventListener('click', e => {
-    const t = e.target.closest && e.target.closest('.ball, .kimi, .lamp, .clock, .art-piece, a, button, [role="button"]');
+    const t = e.target.closest && e.target.closest('.ball, .kimi, .lamp, .clock, .window, .hstar, .art-piece, a, button, [role="button"]');
     if (!t || t === sbtn || t.closest('.con-wrap')) return;     // the game has its own sounds
+    if (t.matches('.hstar, .window')) return;                    // these play their own sounds
     window.sfx(t.matches('.ball') ? 'boing' : t.matches('.kimi') ? 'squeak' : t.matches('.lamp') ? 'click' : t.matches('.clock') ? 'tick' : 'pop');
   }, true);
 

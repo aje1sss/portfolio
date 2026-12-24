@@ -998,3 +998,54 @@ button.hstar:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3
 .case-hero .count.counted { color: var(--mango); }
 @keyframes countPop { 40% { transform: scale(1.3); } }
 body[data-view="room"] .star-count { top: 1.1rem; bottom: auto; }
+
+/* ===================================================================
+   Phone tidy-up (24 Dec 2026): smaller, matching text sizes on phones,
+   no overlapping on the opening screen, tighter spacing.
+   =================================================================== */
+@media (max-width: 720px) {
+  :root {
+    --step--1: .8rem;
+    --step-0: .95rem;
+    --step-1: 1.08rem;
+    --step-2: 1.5rem;
+    --step-3: 2.05rem;
+    --step-4: 2.6rem;
+    --gutter: 1.1rem;
+  }
+  /* Opening screen: suitcase, then the question, then the buttons, stacked so nothing overlaps */
+  .intro { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1.4rem; padding: 2rem 1rem 4rem;
+    background: radial-gradient(circle, rgba(255,255,255,.75) 5px, transparent 6px) 0 0 / 46px 46px, var(--paper); }
+  .intro-svg { width: min(62vw, 260px); }
+  .intro-label { font-size: 1.15rem; }
+  .intro:has(.intro-pick) .intro-label { display: none; }   /* the buttons below already say what to do */
+  .intro-pick { position: static; padding: 0; }
+  .intro-pick p { font-size: 1.15rem; margin-bottom: .6rem; }
+  .intro-go { font-size: 1rem; padding: .25em .9em; }
+  .intro-skip { bottom: .6rem; right: .6rem; }
+
+  /* Room: smaller heading so the room gets more space */
+  .hero { padding-top: 4rem; }
+  .hero-name { font-size: 2.15rem; }
+  .hero-intro { font-size: 1rem; line-height: 1.35; margin-top: .55rem; }
+  .hero-meta { font-size: .78rem; line-height: 1.45; margin-top: .4rem; }
+  .nav-sound { width: 2.2rem; height: 2.2rem; margin-right: .45rem; }
+  .nav-cv { font-size: .9rem; }
+
+  /* Other pages */
+  .section-title { margin-bottom: 1.2rem; }
+  .contact-mail { font-size: 1.2rem !important; word-break: break-all; }
+  .videos-intro { margin-top: 0; }
+  .case-title { max-width: 14ch; }
+  .case-block { min-height: 0; padding: 1.2rem 0; }
+  .star-count { font-size: 1rem; padding: .35rem .75rem; }
+  .star-card { padding: 1.6rem 1.2rem 1.2rem; }
+  .star-kimi { width: 6.5rem; margin-top: -4rem; }
+}
+@media (max-width: 720px) {
+  /* little Kimi in the corner: smaller, and pages leave room for her at the bottom */
+  .mini-kimi { width: 58px; right: .6rem; }
+  .mini-bubble { font-size: .95rem; padding: .35em .9em .4em; }
+  body[data-view]:not([data-view="room"]) main > section { padding-bottom: 6.5rem; }
+  .desk { max-width: 20rem; }
+}

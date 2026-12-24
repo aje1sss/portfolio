@@ -35,8 +35,9 @@ probably missing on the line you changed.
 
 - **Clock on the wall:** always shows Singapore time. Point at it (or tap it) and Kimi says the time.
 - **Lamp on the shelf:** click it to turn the room to night, click again for day.
-- **Speaker button** (top right, next to Resume): turns small click sounds on. Sounds are off until a
-  visitor presses it. The sounds are made by the browser, so there are no sound files.
+- **Speaker button** (top right, next to Resume): turns on a little game tune plus soft, cute click sounds.
+  Off until a visitor presses it. The browser makes all the sounds, so there are no sound files. To change
+  the tune, edit the numbers in `MELODY` in `shared.js` (60 = middle C, 0 = a rest); `BEAT` sets the speed.
 - **Designs on phones:** swipe one at a time, with dots underneath.
 - **Campaign pages:** a line beside the story fills as you read, with Kimi walking down it. On phones,
   tabs at the top jump to The brief / What I did / What happened.
@@ -57,7 +58,7 @@ Their words are in content.js under `kimi:` (pet, dizzy, wake, dance, window) an
 These all live in `extras.js` (room), `shared.js` (sounds) and the bottom of `style.css`.
 To take one out, ask Claude, or delete its block (each starts with a `----------` line).
 
-**After changing a .js or .css file:** in index.html, case.html and 404.html the file names end in `?v=1224b`.
+**After changing a .js or .css file:** in index.html, case.html and 404.html the file names end in `?v=1224c`.
 Change that number (to anything new, e.g. the date) so visitors' browsers fetch the new file instead of an old saved copy.
 
 **Magnifying glass cursor:** in `shared.js`, `ZOOM = 2` sets how much it zooms in.

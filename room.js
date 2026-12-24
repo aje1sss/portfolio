@@ -106,7 +106,13 @@
       gsap.to(el, { y: ground, rotation: 0, duration: gsap.utils.clamp(.25, .8, Math.sqrt(Math.max(1, dist)) / 26),
         ease: fragile ? 'power2.in' : 'bounce.out', onComplete: () => {
           if (fragile) smash();
-          else if (el === kimi) say('hmph');
+          else if (el === kimi) {
+            say(pick(K.landed || ['boing!']));
+            const pic = kimi.classList.contains('has-img') ? $('.kimi-img') : $('.kimi-doodle');   // squash on landing
+            gsap.timeline().to(pic, { scaleY: .78, scaleX: 1.15, duration: .1, ease: 'power2.out', transformOrigin: '50% 100%' })
+              .to(pic, { scaleY: 1, scaleX: 1, duration: .6, ease: 'elastic.out(1.2, .35)' });
+            if (window.sfx) window.sfx('land');
+          }
         } });
       if (el === ball) gsap.to($('.ball-spin'), { rotation: tx * 1.7, duration: .6, ease: 'power2.out' });
       setTimeout(() => delete el.dataset.dragged, 60);

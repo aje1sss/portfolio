@@ -69,6 +69,8 @@ window.SITE = {
     clockLate: "{time} here... angel's asleep",  // used between midnight and 6am
     // Stroke Kimi with the mouse (or tap on phones) and hearts float up
     pet: ["hehe that tickles", "more pets pls", "best day ever", "you're nice"],
+    // When you drop Kimi and she lands on the floor
+    landed: ["boing!", "wheee!", "again again!", "safe landing"],
     // Click Kimi lots of times quickly
     dizzy: "woah... so dizzy @_@",
     // Leave the room alone for a bit and Kimi naps. Moving the mouse wakes her up.

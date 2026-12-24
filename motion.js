@@ -140,7 +140,8 @@
     view = v; miniBubble.classList.remove('show');
     gsap.set(peek, { opacity: 0 });
     gsap.to(mini, { bottom: v === 'room' ? -140 : -8, duration: reduce ? 0 : .5, ease: 'power3.out', overwrite: 'auto' });
-    if (v !== 'room') tip(tips[v]);
+    // On phones little Kimi only talks when tapped, so her bubble never sits on top of what you're reading
+    if (v !== 'room' && !matchMedia('(max-width: 720px)').matches) tip(tips[v]);
   };
   mini.addEventListener('click', () => tip(tips[view]));
 })();

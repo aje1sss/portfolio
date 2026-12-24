@@ -42,13 +42,20 @@
 
   /* ---------- 1. Kimi turns to look at what you point at ---------- */
   const art = () => kimi.classList.contains('has-img') ? $('.kimi-img', kimi) : $('.kimi-doodle', kimi);
+  // Kimi's picture sits inside two extra layers, so each kind of movement has its own layer and they never drift:
+  // flip layer = turning left/right, spin layer = spinning and dancing, the picture itself = hops, squashes and naps.
+  const NS = 'http://www.w3.org/2000/svg';
+  const layer = (el, cls) => { const g = document.createElementNS(NS, 'g'); g.setAttribute('class', cls); el.parentNode.insertBefore(g, el); g.appendChild(el); return g; };
+  if (kimi) [$('.kimi-img', kimi), $('.kimi-doodle', kimi)].filter(Boolean).forEach(el => layer(layer(el, 'k-spin'), 'k-flip'));
+  const flipL = () => art().closest('.k-flip'), spinL = () => art().closest('.k-spin');
+  if (G) { $$('.k-flip', kimi).forEach(g => G.set(g, { transformOrigin: '50% 100%' })); $$('.k-spin', kimi).forEach(g => G.set(g, { transformOrigin: '50% 62%' })); }
   let facing = 1, backTimer;                              // 1 = facing left (as drawn), -1 = facing right
   const face = dir => {
     if (dir === facing) return; facing = dir;
-    if (G && !reduce) G.to(art(), { scaleX: dir, duration: .25, ease: 'power2.out', transformOrigin: '50% 100%' });
-    else if (G) G.set(art(), { scaleX: dir, transformOrigin: '50% 100%' });
+    if (G && !reduce) G.to(flipL(), { scaleX: dir, duration: .25, ease: 'power2.out' });
+    else if (G) G.set(flipL(), { scaleX: dir });
   };
-  const hop = () => { if (G && !reduce) G.fromTo(art(), { y: 0 }, { y: -18, duration: .15, yoyo: true, repeat: 1, ease: 'power2.out', overwrite: 'auto' }); };
+  const hop = () => { if (G && !reduce) G.fromTo(art(), { y: 0 }, { y: -18, transformOrigin: '50% 100%', duration: .15, yoyo: true, repeat: 1, ease: 'power2.out', overwrite: 'auto' }); };
   const lookAt = (el, line) => {
     if (!kimi || kimi.dataset.dragged || document.body.classList.contains('grabbing')) return;
     const a = el.getBoundingClientRect(), k = art().getBoundingClientRect();
@@ -204,9 +211,9 @@
       sfx('dizzy');
       setTimeout(() => say(K.dizzy || 'so dizzy @_@'), 30);
       if (!G || reduce) return;
-      G.timeline().to(art(), { rotation: 720, duration: 1, ease: 'power2.inOut', transformOrigin: '50% 65%' })
-        .to(art(), { rotation: 8, duration: .25, ease: 'sine.inOut', yoyo: true, repeat: 5 })
-        .to(art(), { rotation: 0, duration: .3 });
+      G.timeline().to(spinL(), { rotation: 720, duration: 1, ease: 'power2.inOut' })
+        .to(spinL(), { rotation: 8, duration: .25, ease: 'sine.inOut', yoyo: true, repeat: 5 })
+        .to(spinL(), { rotation: 0, duration: .3 });
       const h = head(); for (let i = 0; i < 6; i++) setTimeout(() => floatUp(h.x + (Math.random() - .5) * 80, h.y, i % 2 ? '✦' : '@', 'fx-dizzy'), i * 150);
     }
 
@@ -229,7 +236,7 @@
     };
     function stopNap() {
       asleep = false; kimi.classList.remove('asleep'); clearInterval(zT);
-      if (breath) { breath.kill(); breath = null; G.to(art(), { scaleY: 1, duration: .2 }); }
+      if (breath) { breath.kill(); breath = null; G.to(art(), { scaleY: 1, duration: .2, transformOrigin: '50% 100%' }); }
     }
     ['pointermove', 'pointerdown', 'keydown', 'wheel', 'touchstart', 'scroll'].forEach(ev => addEventListener(ev, wake, { passive: true }));
     wake();
@@ -242,8 +249,8 @@
       const h = head(); for (let i = 0; i < 8; i++) setTimeout(() => floatUp(h.x + (Math.random() - .5) * 140, h.y + 40, i % 2 ? '♪' : '♫', 'fx-note'), i * 180);
       if (!G || reduce) return;
       const tl = G.timeline();
-      for (let i = 0; i < 6; i++) tl.to(art(), { rotation: i % 2 ? 12 : -12, y: -26, duration: .16, ease: 'power2.out', transformOrigin: '50% 100%' }).to(art(), { y: 0, duration: .16, ease: 'power2.in' });
-      tl.to(art(), { rotation: 0, duration: .2 });
+      for (let i = 0; i < 6; i++) tl.to(spinL(), { rotation: i % 2 ? 12 : -12, y: -26, duration: .16, ease: 'power2.out' }).to(spinL(), { y: 0, duration: .16, ease: 'power2.in' });
+      tl.to(spinL(), { rotation: 0, duration: .2 });
     });
   }
 
