@@ -45,6 +45,9 @@ probably missing on the line you changed.
 These all live in `extras.js` (room), `shared.js` (sounds) and the bottom of `style.css`.
 To take one out, ask Claude, or delete its block (each starts with a `----------` line).
 
+**After changing a .js or .css file:** in index.html, case.html and 404.html the file names end in `?v=1224`.
+Change that number (to anything new, e.g. the date) so visitors' browsers fetch the new file instead of an old saved copy.
+
 **Magnifying glass cursor:** in `shared.js`, `ZOOM = 2` sets how much it zooms in.
 
 ## Looking at it on your computer

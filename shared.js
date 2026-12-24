@@ -33,7 +33,12 @@
   };
   window.sfx = name => {
     if (!soundOn || !SOUNDS[name]) return;
-    try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); SOUNDS[name](); } catch (e) {}
+    try {
+      // iPhones mute website sounds when the silent switch is on; this lets the sounds play once the visitor turns them on
+      if (navigator.audioSession) navigator.audioSession.type = 'playback';
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      if (ac.state === 'suspended') ac.resume().then(SOUNDS[name]); else SOUNDS[name]();
+    } catch (e) {}
   };
   const sbtn = $('.nav-sound');
   const showSound = () => {
