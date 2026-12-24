@@ -29,7 +29,7 @@
     const el = $(q, scene), w = document.createElementNS('http://www.w3.org/2000/svg', 'g');
     el.before(w); w.append(el); return [el, w, dx, dy];
   });
-  const phone = matchMedia('(max-width: 720px)');
+  const phone = matchMedia('(max-width: 720px) and (orientation: portrait)');
   const arrange = () => {
     const p = phone.matches, modeChanged = p !== lastP; lastP = p; roomW = p ? 900 : 1600;
     scene.setAttribute('viewBox', p ? '0 0 900 1240' : '0 0 1600 900');
@@ -152,7 +152,7 @@
   window.kimiHomeLater = (wait = 3500) => {
     clearTimeout(homeT);
     if (!phone.matches) return;
-    homeT = setTimeout(() => { if (!kimi.dataset.dragged && Math.abs(gsap.getProperty(kimi, 'x')) > 20) walkX(0, () => window.kimiFace && window.kimiFace(1)); }, wait);
+    homeT = setTimeout(() => { if (document.body.dataset.view !== 'room') return; if (!kimi.dataset.dragged && Math.abs(gsap.getProperty(kimi, 'x')) > 20) walkX(0, () => window.kimiFace && window.kimiFace(1)); }, wait);
   };
   const walkX = (tx, done) => {
     const cur = gsap.getProperty(kimi, 'x'), dist = Math.abs(tx - cur);

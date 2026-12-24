@@ -67,6 +67,28 @@
     const bd = bodyL(); if (bd && !kimi.classList.contains('asleep') && (Math.abs(G.getProperty(bd, 'scaleY') - 1) > .2 || Math.abs(G.getProperty(bd, 'scaleX') - 1) > .2)) G.set(bd, { scaleX: 1, scaleY: 1 });
     [kimi, ...L, art()].forEach(el => { if (el && el.style.opacity === '0') el.style.opacity = ''; });
   }, 1500);
+  // whenever you come back to (or leave) the room, Kimi is put straight back at her spot, facing forward, fully drawn
+  if (G && kimi) {
+    let keep = null;   // keeps her picture loaded in memory so the phone never has to fetch it again
+    const holdPic = () => { const im = $('.kimi-img', kimi), h = im && im.getAttribute('href'); if (h && !keep) { keep = new Image(); keep.src = h; if (keep.decode) keep.decode().catch(() => {}); } };
+    const resetKimi = () => {
+      holdPic();
+      if (kimi.dataset.dragged) return;
+      G.killTweensOf(kimi); G.set(kimi, { x: 0, y: 0, rotation: 0 });
+      const f = flipL(), sp = spinL(), bd = bodyL();
+      if (f) { G.killTweensOf(f); G.set(f, { scaleX: 1 }); } facing = 1;
+      if (sp) { G.killTweensOf(sp); G.set(sp, { rotation: 0, y: 0 }); }
+      if (bd && !kimi.classList.contains('asleep')) { G.killTweensOf(bd); G.set(bd, { scaleX: 1, scaleY: 1, y: 0 }); }
+      [kimi, f, sp, bd, art()].forEach(el => { if (el) { el.style.opacity = ''; el.style.visibility = ''; } });
+      // nudge the picture so iPhone Safari redraws it right away
+      const im = $('.kimi-img', kimi);
+      if (im && kimi.classList.contains('has-img')) { im.setAttribute('x', '600.01'); setTimeout(() => im.setAttribute('x', '600'), 60); }
+    };
+    new MutationObserver(resetKimi).observe(document.body, { attributes: true, attributeFilter: ['data-view'] });
+    addEventListener('pageshow', resetKimi);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) resetKimi(); });
+    setTimeout(holdPic, 1500);
+  }
   window.kimiFace = dir => { face(dir); clearTimeout(backTimer); backTimer = setTimeout(() => face(1), 5000); };
   const hop = () => { if (G && !reduce) G.fromTo(bodyL(), { y: 0 }, { y: -18, duration: .15, yoyo: true, repeat: 1, ease: 'power2.out', overwrite: 'auto' }); };
   const lookAt = (el, line) => {
@@ -565,7 +587,7 @@
     const ht = $('.hero-text'); if (seen || !ht || !scene) return;
     const tip = document.createElement('p'); tip.className = 'room-hint'; tip.textContent = (F.roomHint || 'tap anything in the room to explore ✨').replace(/\btap\b/, matchMedia('(pointer: fine)').matches ? 'click' : 'tap');
     ht.appendChild(tip);
-    const gone = () => { try { localStorage.setItem('roomTapped', '1'); } catch (e) {} tip.classList.add('gone'); setTimeout(() => tip.remove(), 500); scene.removeEventListener('click', gone, true); };
+    const gone = () => { try { localStorage.setItem('roomTapped', '1'); } catch (e) {} tip.classList.add('gone'); /* it keeps its space, so the room doesn't jump */ scene.removeEventListener('click', gone, true); };
     scene.addEventListener('click', gone, true);
   })();
 

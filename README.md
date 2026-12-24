@@ -56,7 +56,7 @@ Their words are in content.js under `kimi:` (pet, dizzy, wake, dance) and `stars
 These all live in `extras.js` (room), `shared.js` (sounds) and the bottom of `style.css`.
 To take one out, ask Claude, or delete its block (each starts with a `----------` line).
 
-**After changing a .js or .css file:** in index.html, case.html and 404.html the file names end in `?v=1224m`.
+**After changing a .js or .css file:** in index.html, case.html and 404.html the file names end in `?v=1224n`.
 Change that number (to anything new, e.g. the date) so visitors' browsers fetch the new file instead of an old saved copy.
 
 **Magnifying glass cursor:** in `shared.js`, `ZOOM = 2` sets how much it zooms in.
