@@ -141,7 +141,16 @@
     gsap.set(peek, { opacity: 0 });
     gsap.to(mini, { bottom: v === 'room' ? -140 : -8, duration: reduce ? 0 : .5, ease: 'power3.out', overwrite: 'auto' });
     // On phones little Kimi only talks when tapped, so her bubble never sits on top of what you're reading
-    if (v !== 'room' && !matchMedia('(max-width: 720px)').matches) tip(tips[v]);
+    if (v !== 'room' && !matchMedia('(max-width: 720px)').matches && !wouldCover(v)) tip(tips[v]);
+  };
+  // on smaller laptops and tablets her bubble would land on top of words, so there she waits to be tapped
+  const wouldCover = v => {
+    const m = mini.offsetWidth, right = innerWidth - m * .85, left = right - 250, bottom = innerHeight - m * .8, top = bottom - 70;
+    return [...document.querySelectorAll('#' + v + ' :is(h2, h3, h4, p, li, a, button, dt, dd, figcaption, b, span)')].some(el => {
+      if (!el.textContent.trim()) return false;
+      const r = el.getBoundingClientRect();
+      return r.width && r.right > left && r.left < right && r.bottom > top && r.top < bottom;
+    });
   };
   mini.addEventListener('click', () => tip(tips[view]));
 })();
