@@ -139,17 +139,22 @@
   };
 
   /* ---------- Sticker book: a sticker for each fun thing you find (list in content.js "stickerBook") ---------- */
-  const STK = ((window.SITE || {}).stickerBook) || [];
+  const onPhone = matchMedia('(max-width: 720px), (pointer: coarse)').matches;
+  const STK = (((window.SITE || {}).stickerBook) || []).filter(r => !r[4] || (r[4] === 'phone') === onPhone);
   let got = [];
   try { got = JSON.parse(localStorage.getItem('stickers') || '[]'); } catch (e) {}
   const bookBtn = $('.book-btn'), book = $('.sticker-book');
   const renderBook = () => {
-    if (bookBtn) { bookBtn.querySelector('b').textContent = got.length; bookBtn.querySelector('i').textContent = STK.length; bookBtn.classList.toggle('done', got.length >= STK.length); }
+    const starsN = window.starInfo ? window.starInfo().n : 0;
+    if (bookBtn) {   // the button only appears once you've earned something, so first-time visitors see a clean page
+      bookBtn.querySelector('b').textContent = got.length; bookBtn.querySelector('i').textContent = STK.length;
+      bookBtn.classList.toggle('done', got.length >= STK.length); bookBtn.classList.toggle('show', got.length > 0 || starsN > 0);
+    }
     if (!book) return;
     $('.book-n', book).textContent = got.length; $('.book-total', book).textContent = STK.length;
     $('.book-grid', book).innerHTML = STK.map(([id, icon, name, hint], i) => got.includes(id)
       ? `<li><button type="button" class="stk on" data-i="${i}" style="--r:${(i % 2 ? 1 : -1) * (3 + i % 5)}deg"><span class="stk-ic">${icon}</span><b>${name}</b></button></li>`
-      : `<li><button type="button" class="stk" data-i="${i}"><span class="stk-ic">?</span><b>${name}</b><small>${hint}</small></button></li>`).join('');
+      : `<li><button type="button" class="stk" data-i="${i}"><span class="stk-ic">?</span><b>${name}</b><small>${hint}${id === 'stars' ? ` (${starsN}/5)` : ''}</small></button></li>`).join('');
     const cap = $('.book-cap', book); if (cap) cap.textContent = 'Tap a sticker to see how to get it';
   };
   let stkQueue = Promise.resolve();
@@ -188,7 +193,8 @@
     book.addEventListener('click', e => {   // tap a sticker: it wiggles and the line below says how to get it
       const b = e.target.closest('.stk'); if (!b) return;
       const [id, icon, name, hint] = STK[+b.dataset.i], have = got.includes(id);
-      $('.book-cap', book).textContent = have ? `${icon} ${name}: you got it by "${hint}"` : `${name}: ${hint}`;
+      const si = id === 'stars' && !have && window.starInfo ? window.starInfo() : null;
+      $('.book-cap', book).textContent = have ? `${icon} ${name}: you got it by "${hint}"` : si ? `${si.n} of 5 stars found. Hint: ${si.hint}` : `${name}: ${hint}`;
       window.sfx(have ? 'pop' : 'squeak');
       if (G && !reduce) G.fromTo(b, { rotation: -8, scale: 1.08 }, { rotation: 0, scale: 1, duration: .5, ease: 'elastic.out(1, .4)', clearProps: 'transform' });
     });
@@ -197,6 +203,10 @@
     addEventListener('keydown', e => { if (e.key === 'Escape' && !book.hidden) closeBook(); });
   }
   renderBook();
+  document.addEventListener('stars-changed', e => {
+    renderBook();
+    if (e.detail && e.detail.bounce && bookBtn && G && !reduce) G.fromTo(bookBtn, { scale: 1.5, rotation: -10 }, { scale: 1, rotation: 0, duration: .7, ease: 'elastic.out(1, .4)' });
+  });
   if (/case\.html/.test(location.pathname)) setTimeout(() => window.sticker('campaign'), 2500);
 
   // Every click or tap on the page makes a tiny burst of sparkles

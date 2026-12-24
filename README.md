@@ -56,7 +56,7 @@ Their words are in content.js under `kimi:` (pet, dizzy, wake, dance) and `stars
 These all live in `extras.js` (room), `shared.js` (sounds) and the bottom of `style.css`.
 To take one out, ask Claude, or delete its block (each starts with a `----------` line).
 
-**After changing a .js or .css file:** in index.html, case.html and 404.html the file names end in `?v=1224e`.
+**After changing a .js or .css file:** in index.html, case.html and 404.html the file names end in `?v=1224f`.
 Change that number (to anything new, e.g. the date) so visitors' browsers fetch the new file instead of an old saved copy.
 
 **Magnifying glass cursor:** in `shared.js`, `ZOOM = 2` sets how much it zooms in.
@@ -94,3 +94,16 @@ commit. They replace the old ones.
 Cost: free. Anything in this folder becomes public, including your email address and the resume PDF.
 
 On phones, anything you drag (or Kimi after a walk) slides back to its own spot after a few seconds, so nothing stays on top of anything else. In the sticker book, tapping a sticker shows how to get it.
+
+## Videos: the TikTok-style phone (added 24 Dec 2026)
+
+- The Videos page shows **one phone**. Visitors swipe up (or use the ↑ ↓ arrows) to go to the next video, tap to play it right inside the phone (TikTok's own free player), and double-tap for hearts. The words beside it (views, title, what you did, buttons) change with each video.
+- The list is still `videos` in `content.js`. Each video needs a `cover` (a phone screenshot) and, to play inside the phone, its TikTok `link`.
+- On **campaign pages on phones**, if a campaign has two or more phone screenshots (`images/ph-...`), they become one swipeable phone too. If a screenshot matches a video's `cover`, tapping plays that TikTok.
+- The code is in `swipe.js`.
+
+## Tidier first visit (added 24 Dec 2026)
+
+- The opening screen has a **"Just show me the work"** button that goes straight to Campaigns (words in `content.js` under `start`).
+- The 5 hidden stars now live inside the sticker book (the "Star hunter" sticker shows how many are found, and tapping it gives a hint). There's one 📒 button, and it only appears after a visitor earns their first sticker or star.
+- On phones the room is lighter: no snack plate or hat rack (computers keep them). Each sticker can be marked `"phone"` or `"computer"` in `content.js` so the book only lists what's possible on that device.

@@ -272,7 +272,10 @@
     counter.classList.toggle('show', found.length > 0);
     counter.classList.toggle('done', found.length >= 5);
     if (bounce && G && !reduce) G.fromTo(counter, { scale: 1.6, rotation: -10 }, { scale: 1, rotation: 0, duration: .7, ease: 'elastic.out(1, .4)' });
+    document.dispatchEvent(new CustomEvent('stars-changed', { detail: { bounce } }));
   };
+  // the sticker book shows how many stars you've found, and the next hint
+  window.starInfo = () => { const next = [1, 2, 3, 4, 5].find(n => !found.includes(n)); return { n: found.length, hint: next ? ((ST.hints || {})[next] || 'keep looking!') : '' }; };
   const tell = t => { if (document.body.dataset.view === 'room') say(t); else if (window.miniTip) window.miniTip(t); };
   const celebrate = () => {
     sfx('win'); sticker('stars'); if (window.confetti) { window.confetti(120); setTimeout(() => window.confetti(80), 900); }

@@ -1171,3 +1171,91 @@ body[data-view] .contact { padding-top: clamp(6.5rem, 11vw, 8.5rem); }
 .stk:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 2px; }
 .book-cap { text-align: center; font: 700 1rem/1.3 var(--hand); margin: 1rem .5rem 0; min-height: 2.6em; color: var(--cobalt); }
 @media (max-width: 720px) { .stk-pop { top: 4.6rem; width: 15rem; margin-left: -7.5rem; padding: .45rem .8rem; } .stk-pop .stk-ic { font-size: 1.6rem; } }
+
+/* ---- Tidier first impression ---- */
+/* the stars now live inside the sticker book, so there's one button, and it only appears once you've earned something */
+.collect .star-count, .collect .star-count.show { display: none; }
+.book-btn { display: none; }
+.book-btn.show { display: inline-flex; }
+/* phones get a lighter room: no snack plate or hat rack (computers keep them) */
+@media (max-width: 720px) { .scene .snacks, .scene .hatrack { display: none; } }
+
+/* ===================================================================
+   TikTok-style phone: swipe up and down through videos (swipe.js)
+   =================================================================== */
+.videos .phones { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: clamp(1.5rem, 5vw, 4.5rem); grid-template-columns: none; perspective: none; }
+.tt { display: flex; align-items: center; gap: .9rem; }
+.tt-phone {
+  --pw: min(19rem, 74vw, calc(60svh * .462));
+  position: relative; width: var(--pw); flex: none; padding: .55rem; border-radius: 2.4rem;
+  background: var(--ink); box-shadow: 6px 6px 0 rgba(27,43,58,.35); rotate: -2deg;
+}
+.tt-phone::before { content: ""; position: absolute; top: .95rem; left: 50%; translate: -50% 0; width: 28%; height: .9rem; border-radius: 999px; background: var(--ink); z-index: 3; }
+.tt-track {
+  aspect-ratio: 469 / 1015; overflow-y: auto; overflow-x: hidden; scroll-snap-type: y mandatory; overscroll-behavior-y: auto;
+  border-radius: 1.9rem; background: #000; scrollbar-width: none; outline: none; -webkit-overflow-scrolling: touch;
+}
+.tt-track::-webkit-scrollbar { display: none; }
+.tt-track:focus-visible { box-shadow: 0 0 0 3px var(--mango); }
+.tt-slide { position: relative; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; overflow: hidden; cursor: pointer; }
+.tt-slide img { width: 100%; height: 100%; object-fit: cover; display: block; user-select: none; -webkit-user-select: none; }
+.tt-slide iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; z-index: 2; }
+.tt-play {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 3.6rem; height: 3.6rem; border-radius: 50%; border: 3px solid var(--white);
+  background: rgba(27,43,58,.45); color: var(--white); font-size: 1.4rem; padding-left: .25rem; cursor: pointer; backdrop-filter: blur(4px);
+  transition: scale .2s; animation: ttPulse 2.2s ease-in-out infinite;
+}
+.tt-play:hover { scale: 1.1; }
+@keyframes ttPulse { 50% { box-shadow: 0 0 0 10px rgba(255,255,255,.18); } }
+.tt-slide.playing .tt-play { display: none; }
+.tt-stop { position: absolute; top: 1.9rem; right: .6rem; z-index: 4; width: 2rem; height: 2rem; border-radius: 50%; border: 2px solid var(--white); background: rgba(27,43,58,.7); color: var(--white); font-size: .9rem; cursor: pointer; }
+.tt-count { position: absolute; top: 1.9rem; left: 1.3rem; z-index: 3; padding: .1rem .55rem; border-radius: 999px; background: rgba(27,43,58,.6); color: var(--white); font: 700 .85rem var(--hand); pointer-events: none; }
+.tt-hint {
+  position: absolute; left: 50%; bottom: 14%; translate: -50% 0; z-index: 3; padding: .35rem .8rem; border-radius: 999px; pointer-events: none;
+  background: var(--white); color: var(--ink); font: 700 .95rem var(--hand); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink);
+  animation: ttHint 1.6s ease-in-out infinite; transition: opacity .4s;
+}
+.tt-hint i { font-style: normal; display: inline-block; }
+.tt-hint.gone { opacity: 0; }
+@keyframes ttHint { 50% { transform: translateY(-8px); } }
+.tt-heart { position: absolute; z-index: 3; translate: -50% -50%; font-size: 4.5rem; color: #FF4D6D; -webkit-text-stroke: 2px var(--ink); pointer-events: none; animation: ttHeart .9s ease-out forwards; }
+@keyframes ttHeart { 0% { transform: scale(0) rotate(-15deg); } 30% { transform: scale(1.2) rotate(8deg); } 60% { transform: scale(1) rotate(0); opacity: 1; } 100% { transform: translateY(-60px) scale(.8); opacity: 0; } }
+.tt-side { display: flex; flex-direction: column; align-items: center; gap: .7rem; }
+.tt-arrow {
+  width: 2.8rem; height: 2.8rem; border-radius: 50%; border: 2.5px solid var(--ink); background: var(--white); color: var(--ink);
+  font: 700 1.3rem var(--body); cursor: pointer; box-shadow: 3px 3px 0 var(--ink); transition: transform .15s;
+}
+.tt-arrow:hover { transform: translateY(-2px); background: var(--mango); }
+.tt-arrow:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.tt-dots { display: flex; flex-direction: column; gap: .4rem; }
+.tt-dots i { width: .55rem; height: .55rem; border-radius: 999px; background: var(--ink); opacity: .25; transition: all .3s; }
+.tt-dots i.on { opacity: 1; height: 1.4rem; background: var(--ink); }
+.tt.at-end .tt-down { opacity: .35; }
+
+/* the words beside the phone on the Videos page */
+.tt-info { width: min(24rem, 100%); }
+.tt-stat { display: inline-flex; align-items: center; gap: .45rem; margin: 0 0 .6rem; padding: .3rem .9rem; border-radius: 999px; background: var(--white); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); font: 700 1.1rem var(--hand); }
+.tt-stat svg { width: 1.1rem; height: 1.1rem; }
+.tt-title { font-family: var(--display); font-size: var(--step-2); line-height: 1.05; margin: 0 0 .3rem; }
+.tt-from { font-weight: 700; opacity: .75; margin: 0 0 .6rem; }
+.tt-role { margin: 0 0 1rem; }
+.tt-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.tt-actions .btn { display: inline-flex; align-items: center; gap: .4rem; }
+.tt-actions .btn svg { width: 1.05rem; height: 1.05rem; }
+.tt-camp { background: var(--white); }
+.tt-tip { margin: 1rem 0 0; font: 700 .95rem var(--hand); opacity: .65; }
+@media (max-width: 720px) {
+  .videos .phones { flex-direction: column; gap: 1.4rem; }
+  .tt-info { text-align: center; }
+  .tt-actions { justify-content: center; }
+  .tt-tip { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .tt-play, .tt-hint { animation: none; } }
+
+/* campaign pages on phones: the phone screenshots become one swipeable phone */
+.case-tt { display: grid; justify-items: center; gap: .8rem; margin: 1.5rem auto 0; }
+.case-tt-cap { text-align: center; font: 700 1rem var(--hand); max-width: 22rem; min-height: 2.6em; margin: 0; }
+.tt-hide { display: none !important; }
+.tt-phone:has(.playing) .tt-count, .tt-phone:has(.playing) .tt-hint { display: none; }
+.tt-stop { top: 2.1rem; right: auto; left: 50%; translate: -50% 0; }
+.tt-hint { white-space: nowrap; }

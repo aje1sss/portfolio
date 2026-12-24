@@ -106,21 +106,22 @@ window.SITE = {
     { name: "birthday",  from: "",      to: "",      hat: "party", line: "it's angel's birthday!" }
   ],
 
-  /* Sticker book: one sticker for each fun thing. [id, sticker, name, hint] (the id must stay the same) */
+  /* Sticker book: one sticker for each fun thing. [id, sticker, name, hint, device] (the id must stay the same).
+     device: "phone" = only on phones, "computer" = only on computers, nothing = both. */
   stickerBook: [
     ["pet", "💕", "Pet Kimi", "stroke or tap Kimi"],
     ["dizzy", "😵", "Dizzy Kimi", "click Kimi lots, fast"],
     ["nap", "💤", "Nap time", "leave Kimi alone for a bit"],
     ["dance", "🎵", "Dance party", "turn on the music 🔊"],
     ["walk", "🐾", "Walkies", "tap the floor"],
-    ["fed", "🥟", "Snack time", "feed Kimi from the plate"],
-    ["hat", "🎩", "Dress up", "try the hat rack"],
+    ["fed", "🥟", "Snack time", "feed Kimi from the plate", "computer"],
+    ["hat", "🎩", "Dress up", "try the hat rack", "computer"],
     ["night", "🌙", "Lights out", "click the lamp"],
     ["stars", "⭐", "Star hunter", "find all 5 hidden stars"],
     ["campaign", "📁", "Story time", "open a campaign"],
     ["game", "🎮", "Gamer", "visit the game console"],
     ["letter", "💌", "Pen pal", "open the postbox"],
-    ["shake", "📳", "Earthquake!", "shake your phone in the room"]
+    ["shake", "📳", "Earthquake!", "shake your phone in the room", "phone"]
   ],
 
   /* Hidden stars: 5 little stars are hidden around the site */
@@ -143,6 +144,7 @@ window.SITE = {
   start: {
     prompt: "How would you like to visit?",
     room: "Explore the room",
+    work: "Just show me the work",
     game: "Play the game",
     resume: "Just the resume",
     hello: "Say hello"
@@ -309,7 +311,7 @@ window.SITE = {
     typing: ["hi angel, loved the blind date series...", "are you free for a chat this week?", "we have a summer internship that fits you!"],
     copied: "copied! now send it :)"
   },
-  videosIntro: "Short videos from my campaigns, with what I did on each. Tap a phone to watch it, or open the campaign for the full story.",
+  videosIntro: "Short videos from my campaigns, with what I did on each. Swipe up on the phone for the next one, tap to play it, or open the campaign for the full story.",
   videos: [
     { title: "Blind Date in CBD, episode 4", role: "I storyboarded and produced this episode for the restaurant.", campaign: "blind-date", from: "AJOOMMA Korean BBQ", platform: "tiktok", stat: "1.3M views", link: "https://www.tiktok.com/@ajoommabbq/video/7504641129237744903", file: "", cover: "images/ph-bd-ep4.jpg" },
     { title: "Blind Date in CBD, episode 1", role: "I storyboarded and produced this episode for the restaurant.", campaign: "blind-date", from: "AJOOMMA Korean BBQ", platform: "tiktok", stat: "836K views", link: "https://www.tiktok.com/@ajoommabbq/video/7520597712018967816", file: "", cover: "images/ph-bd-ep1.jpg" },

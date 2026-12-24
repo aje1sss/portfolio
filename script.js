@@ -33,26 +33,26 @@
   // Videos
   const I = window.ICONS || {}, N = window.ICON_NAMES || {};
   if (S.videosIntro) $('.videos-intro').textContent = S.videosIntro;
-  $('.phones').innerHTML = S.videos.map(v => {
-    const badge = v.stat || v.platform
-      ? `<span class="phone-stat">${I[v.platform] || ''}<b>${esc(v.stat || N[v.platform] || '')}</b></span>` : '';
-    const screen = v.file
-      ? `<video src="${esc(v.file)}" ${v.cover ? `poster="${esc(v.cover)}"` : ''} controls playsinline preload="none"></video>`
-      : (v.cover ? pic(v.cover, v.title, '') : `<div class="ph phone-big">${esc(v.stat || 'Add a video link')}</div>`)
-        + (v.link && !/\/ph-/.test(v.cover || '') ? '<span class="play" aria-hidden="true">▶</span>' : '') + badge;
-    const camp = v.campaign && S.work.find(w => w.id === v.campaign);
-    const watch = v.link && !v.file
-      ? `<a class="phone-screen" href="${esc(v.link)}" target="_blank" rel="noopener" data-cursor="watch" aria-label="Watch ${esc(v.title)} on ${esc(N[v.platform] || 'the web')}">${screen}</a>`
-      : `<div class="phone-screen">${screen}</div>`;
-    return `<article class="phone">${watch}
-      <div class="phone-info"><div class="phone-title">${esc(v.title)}${v.from ? `<small>${esc(v.from)}</small>` : ''}</div>
-      ${v.role ? `<p class="phone-role">${esc(v.role)}</p>` : ''}
-      <div class="phone-actions">
-        ${v.link ? `<a href="${esc(v.link)}" target="_blank" rel="noopener" data-cursor="watch">${I[v.platform] || ''}Watch</a>` : ''}
-        ${camp ? `<a href="case.html?c=${encodeURIComponent(camp.id)}" data-cursor="read">The campaign</a>` : ''}
-      </div></div>
-    </article>`;
-  }).join('');
+  // One TikTok-style phone: swipe up for the next video. The words beside it change with each video.
+  const vids = S.videos.filter(v => v.cover || v.file);
+  const vbox = $('.phones');
+  vbox.innerHTML = '<div class="tt-host"></div><div class="tt-info" aria-live="polite"></div>';
+  const info = $('.tt-info', vbox);
+  const showInfo = i => {
+    const v = vids[i], camp = v.campaign && S.work.find(w => w.id === v.campaign);
+    info.innerHTML = `
+      ${v.stat ? `<p class="tt-stat">${I[v.platform] || ''}<b>${esc(v.stat)}</b></p>` : ''}
+      <h3 class="tt-title">${esc(v.title)}</h3>
+      ${v.from ? `<p class="tt-from">${esc(v.from)}</p>` : ''}
+      ${v.role ? `<p class="tt-role">${esc(v.role)}</p>` : ''}
+      <div class="tt-actions">
+        ${v.link ? `<a class="btn" href="${esc(v.link)}" target="_blank" rel="noopener" data-cursor="watch">${I[v.platform] || ''} Open in ${esc(N[v.platform] || 'app')}</a>` : ''}
+        ${camp ? `<a class="btn tt-camp" href="case.html?c=${encodeURIComponent(camp.id)}" data-cursor="read">The campaign</a>` : ''}
+      </div>
+      <p class="tt-tip">Tap the video to play it, double-tap for hearts</p>`;
+    if (window.gsap && !matchMedia('(prefers-reduced-motion: reduce)').matches) gsap.from(info.children, { y: 12, opacity: 0, duration: .35, stagger: .04, ease: 'power2.out' });
+  };
+  if (window.ttSwiper && vids.length) window.ttSwiper($('.tt-host', vbox), vids.map(v => ({ src: v.cover, alt: v.title, id: window.tiktokId(v.link) })), showInfo);
 
   // About
   $('.about-photo').innerHTML = pic(S.about.photo, 'Photo of ' + S.name, 'Add your photo');

@@ -47,6 +47,25 @@
   $('.case-pics').innerHTML = extra.map(p => `<figure class="case-pic${isPhone(p.src) ? ' phone-pic' : ''}"><img src="${esc(p.src)}" alt="${esc(p.caption || w.title)}" loading="lazy">${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ''}</figure>`).join('');
   if (!extra.length) $('.case-pics').remove();
 
+  // On phones, two or more phone screenshots become one TikTok-style phone you swipe up through (swipe.js),
+  // instead of a long stack of phones. Big screens keep the picture that changes as you read.
+  const phoneShots = pics.filter(p => isPhone(p.src));
+  if (window.ttSwiper && phoneShots.length > 1 && matchMedia('(max-width: 720px)').matches) {
+    const box = document.createElement('div'); box.className = 'case-tt';
+    box.innerHTML = '<div class="case-tt-phone"></div><p class="case-tt-cap" aria-live="polite"></p>';
+    const stage = $('.story-stage');
+    if (stage) stage.after(box); else $('.case-story').appendChild(box);
+    $$('.story-pic.phone-shot').forEach(el => el.classList.add('tt-hide'));
+    $$('.case-pic.phone-pic').forEach(el => el.classList.add('tt-hide'));
+    if (stage && !$$('.story-pic:not(.tt-hide)').length) stage.classList.add('tt-hide');
+    const cp = $('.case-pics'); if (cp && !$$('.case-pic:not(.tt-hide)', cp).length) cp.classList.add('tt-hide');
+    const byCover = src => (S.videos || []).find(v => v.cover === src);
+    const capEl = $('.case-tt-cap', box);
+    window.ttSwiper($('.case-tt-phone', box), phoneShots.map(p => {
+      const v = byCover(p.src); return { src: p.src, alt: p.caption || w.title, id: v ? window.tiktokId(v.link) : '' };
+    }), n => { capEl.textContent = phoneShots[n].caption || ''; });
+  }
+
   // Which step are we on? Swap the picture and caption, and reshape the card to fit the picture
   const storyPics = $$('.story-pic'), storyN = $('.story-n'), frame = $('.story-frame'), cap = $('.story-cap');
   const ratio = el => { const im = el.tagName === 'IMG' ? el : $('img', el); return im && im.naturalWidth ? im.naturalWidth / im.naturalHeight : 4 / 5; };
