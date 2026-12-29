@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Opening Gmail</title>
+<!-- Used by the "Open Gmail" button in Angel's Telegram bot.
+     Phone: opens the Gmail app. Computer: opens the email in the browser.
+     To use another mail app, change APP below (Apple Mail is "message://"). -->
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-content: center; justify-items: center; gap: 16px; font: 17px/1.5 system-ui, sans-serif; background: #fff; color: #222; text-align: center; padding: 24px; box-sizing: border-box; }
+  a { background: #1a5fd0; color: #fff; text-decoration: none; padding: 16px 32px; border-radius: 999px; font-weight: 600; }
+  p { margin: 0; max-width: 28ch; color: #555; }
+  @media (prefers-color-scheme: dark) { body { background: #16181c; color: #eee; } p { color: #bbb; } }
+</style>
+</head>
+<body>
+<a id="open" href="googlegmail://">Open Gmail</a>
+<p>If Gmail didn't open by itself, tap the button.</p>
+<script>
+  const APP = 'googlegmail://';
+  const id = /^#[0-9a-f]+$/.test(location.hash) ? location.hash.slice(1) : '';
+  const iphone = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  const link = iphone ? APP : 'https://mail.google.com/mail/u/0/' + (id ? '#all/' + id : '');
+  document.getElementById('open').href = link;
+  if (iphone) location.href = link; else location.replace(link);
+</script>
+</body>
+</html>
